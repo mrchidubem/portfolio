@@ -47,4 +47,3 @@ const menu = document.querySelector<HTMLDetailsElement>("[data-menu]");
 menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => menu.removeAttribute("open")));
 addEventListener("keydown", (e) => { if (e.key === "Escape") menu?.removeAttribute("open"); });
 
-root.classList.add("ready");
