@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-ssr/
+.wrangler/
+assets-in/
+v1/
+*.log

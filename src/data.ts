@@ -1,0 +1,157 @@
+// Everything the site says lives here, so an update is one edit in one file. Every line must be true.
+
+export const person = {
+  name: "Joseph Chidubem Okafor",
+  first: "Joseph",
+  role: "Full-stack engineer",
+  city: "Lagos, Nigeria",
+  years: 4,
+  email: "mrchidubem8@gmail.com",
+  photo: "/img/joseph.webp",
+  cv: "/Joseph-Chidubem-Okafor-CV.pdf",
+  site: "https://portfolio.josephokafor.workers.dev",
+  now: "Building Kyrier at Yuniq Technologies",
+  links: {
+    github: "https://github.com/mrchidubem",
+    linkedin: "https://www.linkedin.com/in/dubicventures",
+    x: "https://x.com/ChidubemOkafo17",
+  },
+};
+
+export type Project = {
+  slug: "kyrier" | "world-book" | "ajo" | "beacon";
+  name: string;
+  year: string;
+  status: "At work" | "Live" | "In progress";
+  line: string; // one sentence for the work list
+  role: string;
+  stack: string[];
+  url?: string;
+  summary: string; // the opening of the case page
+  builtTitle: string;
+  built: { title: string; text: string }[];
+  hard: { title: string; text: string }[];
+  note?: string;
+  results?: [string, string][]; // true numbers only
+};
+
+export const projects: Project[] = [
+  {
+    slug: "kyrier",
+    name: "Kyrier",
+    year: "2026",
+    status: "At work",
+    line: "A unified email platform: Gmail, Outlook, Yahoo, Zoho and any IMAP account in one app.",
+    role: "Backend engineer: Auth, Setup and Mail services",
+    stack: ["TypeScript", "Hono", "Cloudflare Workers", "Node.js", "PostgreSQL", "Drizzle", "Redis", "Queues", "R2", "Vitest"],
+    summary:
+      "People connect every email account they have and read, send and organise all of it in one place. I build the services behind it: signing people in, connecting their accounts, syncing their mail and guiding them through setup.",
+    builtTitle: "What I built",
+    built: [
+      { title: "The Setup service, end to end", text: "Onboarding state and an event pipeline with retries, contract-tested against its OpenAPI specification so the code and the documentation cannot drift apart." },
+      { title: "The Mail service", text: "Connecting accounts by OAuth and by password, then syncing and sending across five kinds of provider, with slow work moved onto queues and made safe to run twice." },
+      { title: "Sign-in hardening", text: "Bound the OAuth hand-off to the browser that started it, added bot protection on sign-up, and fixed sign-out so a session truly ends." },
+      { title: "One codebase, two runtimes", text: "Every service runs on Cloudflare Workers at the edge and on Node in Docker from the same code, so the product is never tied to one platform." },
+    ],
+    hard: [
+      { title: "Five providers, one model", text: "Gmail, Outlook, Yahoo, Zoho and plain IMAP/SMTP all behave differently. The service turns them into one shape the app can trust." },
+      { title: "Work that may run twice", text: "Queues deliver at least once, so every job carries an id and checks it before acting. A retry never sends or syncs twice." },
+      { title: "Services that trust each other safely", text: "Mail and Setup ask Auth who a user is through a direct service binding: never a public address, never a copy of its data." },
+    ],
+    note: "Shared with care: no code, keys or internal addresses from Kyrier appear on this site.",
+    results: [["3", "services I work on"], ["2", "runtimes from one codebase"], ["5", "kinds of email provider"], ["24/24", "live checks passed when Setup launched"]],
+  },
+  {
+    slug: "world-book",
+    name: "The World Book",
+    year: "2026",
+    status: "Live",
+    line: "A 631-page engineering field guide I wrote, with its own reader for the web.",
+    role: "Author, design and build",
+    stack: ["Node.js", "Python", "PDF.js", "PyMuPDF", "Cloudflare Workers"],
+    url: "https://worldbook.josephokafor.workers.dev",
+    summary:
+      "448 checks across 22 areas of building software, from Git and processes to queues and memory, each explained in seven steps. 330 of them were proven by running the tool live; the rest are marked as documentation or as rules. It ships as a linked PDF and as a fast reader on the web.",
+    builtTitle: "What I built",
+    built: [
+      { title: "448 checks, 330 proven live", text: "Each check is explained the same seven ways. Where a tool can be run, it was run on a real machine and its real output went in; the rest are clearly marked as documentation or rules." },
+      { title: "A build that refuses mistakes", text: "The book is generated from data by a Node build with gates: every cross-reference must resolve and every code line must fit the printed page, or the build stops." },
+      { title: "1,844 links added to a finished PDF", text: "Links were placed by matching the text of the exported PDF, then all 631 pages were rendered again and proved pixel-identical to the original." },
+      { title: "A reader for the web", text: "A static app on PDF.js with back and forward, a contents panel and full-text search, served from Cloudflare's edge." },
+    ],
+    hard: [
+      { title: "Too big for Google Docs", text: "Google's own scripting service timed out reading a 600-page document, so the linking moved to the PDF stage, where size is no limit." },
+      { title: "Never move a pixel", text: "Links are invisible areas over the existing text. Every page was rendered before and after and compared." },
+      { title: "Search that stays put", text: "The browser's find only sees drawn pages, so the reader searches the whole book itself and stops following matches the moment you jump elsewhere." },
+    ],
+    results: [["448", "checks across 22 areas"], ["330", "proven by running them live"], ["1,844", "internal links added"], ["631/631", "pages pixel-identical after linking"]],
+  },
+  {
+    slug: "ajo",
+    name: "Ajo",
+    year: "2026",
+    status: "In progress",
+    line: "Group savings you can check: monthly contributions, a ledger, and payouts that happen exactly once.",
+    role: "Design, frontend and backend",
+    stack: ["React", "TypeScript", "Hono", "Zod", "PostgreSQL", "Redis", "BullMQ", "Paystack"],
+    summary:
+      "Members of a group pay a fixed share every month and one member receives the whole pot. Trust in a savings circle breaks when nobody can prove who paid, so Ajo keeps a ledger where every naira in and out can be proven.",
+    builtTitle: "How it works",
+    built: [
+      { title: "A member pays their share by card", text: "Through Paystack. The amount comes from the server, never from the browser, so nobody can pay ₦1 and be marked as paid." },
+      { title: "Paystack confirms with a signed webhook", text: "Ajo verifies the signature, stores the event id and answers at once. A duplicate delivery changes nothing." },
+      { title: "The ledger records it in pairs", text: "Double-entry: every movement is two entries that must balance, so the pool can be checked to the kobo." },
+      { title: "The payout runs exactly once", text: "One scheduled job, not one per server, and safe to run twice. A retry can never pay the recipient again." },
+    ],
+    hard: [
+      { title: "The amount is never trusted", text: "The server decides what each member owes. The browser only says who is paying." },
+      { title: "Webhooks arrive twice", text: "Each Paystack event is stored by its id before it is applied, so a second delivery does nothing." },
+      { title: "Payouts happen once", text: "The payout and its ledger entries are written in one transaction behind a unique key." },
+    ],
+    note: "Ajo runs in Paystack test mode and never holds anyone's money. A live launch would need a licensed payments partner.",
+  },
+  {
+    slug: "beacon",
+    name: "Beacon",
+    year: "2026",
+    status: "In progress",
+    line: "Uptime monitoring and public status pages, with alerts that are sent once and only once.",
+    role: "Design, frontend and backend",
+    stack: ["React", "TypeScript", "Hono", "PostgreSQL", "Redis", "BullMQ"],
+    summary:
+      "Teams add the sites and APIs they depend on. Beacon checks them on a schedule, opens an incident when one goes down, alerts the right people once, and keeps a public status page their users can trust.",
+    builtTitle: "One outage, start to finish",
+    built: [
+      { title: "A scheduled check", text: "GET https://shop.example/health with a 10-second timeout." },
+      { title: "Three failures open an incident", text: "Each result is stored. On the third failure in a row, the incident and an outbox entry are written in one transaction." },
+      { title: "The alert goes out once", text: "A worker reads the outbox, sends the email and a signed webhook, records each delivery and retries failures with backoff." },
+      { title: "Two passes close it", text: "The incident resolves, a recovery message goes out and the status page history updates." },
+    ],
+    hard: [
+      { title: "No requests into private networks", text: "Users give Beacon URLs to fetch, so private and loopback addresses are refused, checked again after DNS resolves and on every redirect." },
+      { title: "Secrets stay secret", text: "Each webhook is signed with the customer's secret, stored encrypted with AES-GCM, never in plain text." },
+      { title: "One team never sees another", text: "Every query carries the organisation, and a test proves one organisation cannot read another's data." },
+    ],
+  },
+];
+
+// `todo: true` entries are not published: they wait for the real company names and dates.
+export const experience = [
+  { period: "2026 — Now", role: "Engineer, Kyrier platform", company: "Yuniq Technologies", text: "Building the backend of Kyrier, a unified email platform: the Setup service end to end, the Mail service and sign-in hardening, on Cloudflare Workers and Node.", stack: ["TypeScript", "Hono", "Cloudflare", "PostgreSQL"], todo: false },
+  { period: "2024 — 2025", role: "Role (to fill)", company: "Company (to fill)", text: "To fill.", stack: [], todo: true },
+  { period: "2022 — 2024", role: "Role (to fill)", company: "Company (to fill)", text: "To fill.", stack: [], todo: true },
+];
+
+export const education = [
+  { name: "ALX Software Engineering", text: "C and memory, Python, Linux, system engineering and DevOps" },
+  { name: "PLP Academy (Power Learn Project)", text: "Full-stack software development" },
+];
+
+export const toolbox: [string, string[]][] = [
+  ["Languages", ["TypeScript", "JavaScript", "Python", "SQL", "PHP", "C"]],
+  ["Frontend", ["React", "Next.js", "Vue", "Tailwind CSS", "shadcn/ui"]],
+  ["Backend", ["Node.js", "Hono", "Express", "Django", "Flask"]],
+  ["Data", ["PostgreSQL", "Drizzle", "MySQL", "MongoDB", "Supabase", "Redis"]],
+  ["Infrastructure", ["Cloudflare Workers", "Queues", "R2", "Docker", "Linux", "Git"]],
+  ["Design and quality", ["Figma", "Vitest", "OpenAPI contracts"]],
+];

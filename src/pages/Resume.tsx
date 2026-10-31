@@ -1,0 +1,78 @@
+import type { ReactNode } from "react";
+import { education, experience, person, projects, toolbox } from "../data";
+import { Container, Label } from "../components/ui";
+
+// The CV: one page that reads well on screen and prints cleanly on paper (index.css, @media print).
+// The build prints it to /Joseph-Chidubem-Okafor-CV.pdf (scripts/cv-pdf.mjs), so the PDF can never drift from it.
+export default function Resume() {
+  const jobs = experience.filter((e) => !e.todo);
+  return (
+    <section className="resume pt-36 pb-24 md:pt-44 print:pt-0 print:pb-0">
+      <Container className="max-w-[860px]">
+        <div className="flex flex-wrap items-start justify-between gap-6">
+          <div>
+            <h1 className="text-[clamp(36px,5vw,52px)] leading-[1.05] font-medium tracking-[-0.04em]">{person.name}</h1>
+            <p className="mt-2 text-[18px] text-fg-2">{person.role} · {person.city}</p>
+          </div>
+          <a href={person.cv} download data-noprint className="rounded-full bg-fg px-5 py-2.5 text-[14px] font-medium text-bg transition-opacity hover:opacity-85">Download PDF</a>
+        </div>
+        <p className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-[14px] text-fg-2 print:mt-3">
+          <a href={`mailto:${person.email}`}>{person.email}</a>
+          <a href={person.site}>{person.site.replace("https://", "")}</a>
+          <a href={person.links.github}>github.com/mrchidubem</a>
+          <a href={person.links.linkedin}>linkedin.com/in/dubicventures</a>
+        </p>
+
+        <Block title="Profile">
+          <p className="leading-relaxed text-fg-2">Full-stack engineer with {person.years} years of building for the web. I design in Figma, build interfaces in React, and work mostly on the backend: APIs, data, queues and services that run on Cloudflare Workers and Node from one codebase.</p>
+        </Block>
+
+        <Block title="Experience">
+          {jobs.map((e) => (
+            <div key={e.company} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6">
+              <p className="font-mono text-[13px] text-muted">{e.period}</p>
+              <div><p className="font-medium">{e.role} · {e.company}</p><p className="mt-1 leading-relaxed text-fg-2">{e.text}</p></div>
+            </div>
+          ))}
+        </Block>
+
+        <Block title="Selected projects">
+          <div className="space-y-4 print:space-y-2">
+            {projects.map((p) => (
+              <div key={p.slug} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6">
+                <p className="font-mono text-[13px] text-muted">{p.year} · {p.status}</p>
+                <div><p className="font-medium">{p.name}{p.url && <span className="font-normal text-muted"> · {p.url.replace("https://", "")}</span>}</p><p className="mt-1 leading-relaxed text-fg-2">{p.line}</p><p className="mt-1 font-mono text-[12px] text-muted">{p.stack.join(" · ")}</p></div>
+              </div>
+            ))}
+          </div>
+        </Block>
+
+        <Block title="Education">
+          {education.map((ed) => (
+            <div key={ed.name} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6">
+              <p className="font-mono text-[13px] text-muted">Training</p>
+              <div><p className="font-medium">{ed.name}</p><p className="mt-1 text-fg-2">{ed.text}</p></div>
+            </div>
+          ))}
+        </Block>
+
+        <Block title="Skills">
+          <dl className="grid gap-x-8 gap-y-2 text-[14px] sm:grid-cols-2">
+            {toolbox.map(([group, items]) => (
+              <div key={group} className="flex gap-3"><dt className="w-32 shrink-0 text-muted">{group}</dt><dd className="text-fg-2">{items.join(", ")}</dd></div>
+            ))}
+          </dl>
+        </Block>
+      </Container>
+    </section>
+  );
+}
+
+function Block({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="mt-12 border-t border-line pt-8 break-inside-avoid print:mt-4 print:pt-3">
+      <Label className="mb-5 print:mb-2">{title}</Label>
+      <div className="space-y-5 print:space-y-2.5">{children}</div>
+    </div>
+  );
+}

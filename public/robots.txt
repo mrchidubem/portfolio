@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://portfolio.josephokafor.workers.dev/sitemap.xml
