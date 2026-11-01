@@ -7,6 +7,7 @@ import { capabilities, education, experience, person, projects } from "../data";
 import { AreaIcon, Mark } from "../components/icons";
 import { Icon, icon } from "../components/layout";
 import { ProjectVisual } from "../components/visuals";
+import { articles } from "../articles";
 import { delay } from "../components/ui";
 
 const tools = ["TypeScript", "Go", "Node.js", "Hono", "React", "Next.js", "Tailwind CSS", "Figma", "PostgreSQL", "Redis", "Drizzle", "Cloudflare Workers", "Docker", "Kubernetes", "Linux", "GitHub Actions"];
@@ -147,6 +148,15 @@ export default function PhoneHome() {
           </div>
           <p className="mt-3 text-[13.5px] leading-relaxed text-fg-2">I like owning a feature from the first screen in Figma to the last row in the database, and making it fast, safe and simple to change. When something breaks, I trace it to the first step that fails and fix the cause. I write down what I learn: <Link to="/work/world-book" className="text-fg underline decoration-line-strong underline-offset-2">The World Book</Link>, my 631-page field guide.</p>
         </div>
+      </section>
+
+      {/* writing */}
+      <section>
+        <Title>Writing</Title>
+        <Link to={`/writing/${articles[0].slug}`} className="flex items-center gap-3 rounded-2xl border border-line bg-raised p-4 active:scale-[0.99]">
+          <span className="min-w-0 flex-1"><span className="block text-[15px] font-semibold">{articles[0].title}</span><span className="mt-1 block line-clamp-2 text-[12.5px] leading-snug text-muted">{articles[0].dek}</span></span>
+          <Icon d={icon.arrow} className="size-[18px] shrink-0 text-muted" />
+        </Link>
       </section>
 
       {/* contact: rows like settings */}

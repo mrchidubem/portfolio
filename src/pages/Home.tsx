@@ -5,6 +5,7 @@ import { Arrow, Container, Label, Rise, Status, delay } from "../components/ui";
 import { ProjectVisual } from "../components/visuals";
 import { AreaIcon, Mark } from "../components/icons";
 import PhoneHome from "./PhoneHome";
+import { articles } from "../articles";
 
 const display = "font-medium tracking-[-0.05em]";
 const two = (n: number) => String(n).padStart(2, "0");
@@ -160,6 +161,10 @@ function About() {
             <p>I worked on Community Shield at International Justice Mission, built web applications at Chemical and Allied Products (CAP), and today I build the backend of Kyrier at Yuniq Technologies.</p>
             <p>When something breaks, I trace it to the first step that fails and fix the cause, not the symptom. And I write down what I learn: <Link to="/work/world-book" className="ulink text-fg">The World Book</Link>, my 631-page field guide, holds 448 checks, 330 of them proven by running them live.</p>
           </div>
+          <Link to={`/writing/${articles[0].slug}`} data-reveal className="group mt-10 flex items-center justify-between gap-6 rounded-[24px] border border-line bg-raised p-6 transition-colors hover:border-line-strong">
+            <span><span className="block font-mono text-[12px] tracking-[0.08em] text-muted uppercase">Writing · {articles[0].minutes} min read</span><span className="mt-2 block text-[20px] font-medium tracking-[-0.02em]">{articles[0].title}</span><span className="mt-1 block text-[14px] leading-relaxed text-fg-2">{articles[0].dek}</span></span>
+            <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line-strong transition-colors group-hover:bg-fg group-hover:text-bg"><Arrow /></span>
+          </Link>
         </div>
       </Container>
     </section>
