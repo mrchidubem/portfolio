@@ -41,7 +41,7 @@ export default function Resume() {
             {projects.map((p) => (
               <div key={p.slug} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6 print:grid-cols-[150px_1fr] print:gap-4">
                 <p className="font-mono text-[13px] text-muted">{p.year} · {p.status}</p>
-                <div><p className="font-medium">{p.name}{p.url && <span className="font-normal text-muted"> · {p.url.replace("https://", "")}</span>}</p><p className="mt-1 leading-relaxed text-fg-2">{p.line}</p><p className="mt-1 font-mono text-[12px] text-muted print:hidden">{p.stack.join(" · ")}</p></div>
+                <div><p className="font-medium print:inline">{p.name}{p.url && <span className="font-normal text-muted"> · {p.url.replace("https://", "")}</span>}</p><span className="hidden print:inline"> — </span><p className="mt-1 leading-relaxed text-fg-2 print:mt-0 print:inline">{p.line}</p><p className="mt-1 font-mono text-[12px] text-muted print:hidden">{p.stack.join(" · ")}</p></div>
               </div>
             ))}
           </div>
@@ -54,7 +54,7 @@ export default function Resume() {
         </Block>
 
         <Block title="Skills">
-          <dl className="grid gap-y-1.5 text-[14px] print:gap-y-1 print:text-[12px]">
+          <dl className="grid gap-y-1.5 text-[14px] print:gap-y-0.5 print:text-[11px]">
             {toolbox.map(([group, items]) => (
               <div key={group} className="flex flex-col gap-0.5 sm:flex-row sm:gap-3 print:flex-row print:gap-3"><dt className="text-muted sm:w-48 sm:shrink-0 print:w-[150px]">{group}</dt><dd className="text-fg-2">{items.join(", ")}</dd></div>
             ))}
@@ -67,9 +67,9 @@ export default function Resume() {
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="mt-12 border-t border-line pt-8 break-inside-avoid print:mt-3 print:pt-2.5">
+    <div className="mt-12 border-t border-line pt-8 break-inside-avoid print:mt-2 print:pt-2">
       <Label className="mb-5 print:mb-2">{title}</Label>
-      <div className="space-y-5 print:space-y-2.5">{children}</div>
+      <div className="space-y-5 print:space-y-1.5">{children}</div>
     </div>
   );
 }
