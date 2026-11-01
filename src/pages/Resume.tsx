@@ -50,16 +50,16 @@ export default function Resume() {
         <Block title="Education">
           {education.map((ed) => (
             <div key={ed.name} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6">
-              <p className="font-mono text-[13px] text-muted">Training</p>
+              <p className="font-mono text-[13px] text-muted">Education</p>
               <div><p className="font-medium">{ed.name}</p><p className="mt-1 text-fg-2">{ed.text}</p></div>
             </div>
           ))}
         </Block>
 
         <Block title="Skills">
-          <dl className="grid gap-x-8 gap-y-2 text-[14px] sm:grid-cols-2">
+          <dl className="grid gap-y-1.5 text-[14px]">
             {toolbox.map(([group, items]) => (
-              <div key={group} className="flex gap-3"><dt className="w-32 shrink-0 text-muted">{group}</dt><dd className="text-fg-2">{items.join(", ")}</dd></div>
+              <div key={group} className="flex gap-3"><dt className="w-44 shrink-0 text-muted">{group}</dt><dd className="text-fg-2">{items.join(", ")}</dd></div>
             ))}
           </dl>
         </Block>

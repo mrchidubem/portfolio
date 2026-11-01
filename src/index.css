@@ -66,9 +66,10 @@
 
 /* printing (and the CV PDF): white paper, dark ink, only the content */
 @media print {
-  /* no page margin area (Edge would paint it with the site's dark background): the spacing lives inside the page */
-  @page { size: A4; margin: 0; }
-  .resume { padding: 12mm 15mm !important; }
+  /* the paper is light: without this the dark colour scheme paints the page margins dark */
+  @page { size: A4; margin: 12mm 0; }
+  :root, html { color-scheme: light !important; }
+  .resume { padding: 0 15mm !important; }
   html, body { background: #fff !important; color: #111 !important; font-size: 9.5pt; }
   .resume p, .resume dd { line-height: 1.42 !important; }
   .resume h1 { font-size: 26pt !important; }

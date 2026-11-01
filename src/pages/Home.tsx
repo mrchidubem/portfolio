@@ -118,14 +118,14 @@ function Toolbox() {
     <section className="border-t border-line py-24 md:py-32">
       <Container>
         <Reveal><Label>Toolbox</Label></Reveal>
-        <div className="mt-10 grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-3 lg:grid-cols-6">
+        <dl className="mt-10">
           {toolbox.map(([group, items], i) => (
-            <Reveal key={group} delay={i * 0.04}>
-              <h3 className="text-[14px] font-medium">{group}</h3>
-              <ul className="mt-4 space-y-2 text-[14px] text-fg-2">{items.map((t) => <li key={t}>{t}</li>)}</ul>
+            <Reveal key={group} delay={i * 0.03} className="grid gap-2 border-t border-line py-5 md:grid-cols-12 md:gap-8">
+              <dt className="text-[15px] font-medium md:col-span-3">{group}</dt>
+              <dd className="flex flex-wrap gap-x-6 gap-y-1.5 text-[15px] text-fg-2 md:col-span-9">{items.map((t) => <span key={t}>{t}</span>)}</dd>
             </Reveal>
           ))}
-        </div>
+        </dl>
       </Container>
     </section>
   );

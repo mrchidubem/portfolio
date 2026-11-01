@@ -135,23 +135,30 @@ export const projects: Project[] = [
   },
 ];
 
-// `todo: true` entries are not published: they wait for the real company names and dates.
+// `todo: true` entries are not published: they wait for the exact dates and details.
 export const experience = [
-  { period: "2026 — Now", role: "Engineer, Kyrier platform", company: "Yuniq Technologies", text: "Building the backend of Kyrier, a unified email platform: the Setup service end to end, the Mail service and sign-in hardening, on Cloudflare Workers and Node.", stack: ["TypeScript", "Hono", "Cloudflare", "PostgreSQL"], todo: false },
-  { period: "2024 — 2025", role: "Role (to fill)", company: "Company (to fill)", text: "To fill.", stack: [], todo: true },
-  { period: "2022 — 2024", role: "Role (to fill)", company: "Company (to fill)", text: "To fill.", stack: [], todo: true },
+  { period: "2026 — Now", role: "Backend Engineer", company: "Yuniq Technologies", text: "Building the backend of Kyrier, a unified email platform: the Setup service end to end, the Mail service and sign-in hardening, on Cloudflare Workers and Node from one codebase.", stack: ["TypeScript", "Hono", "Cloudflare Workers", "PostgreSQL", "Redis"], todo: false },
+  { period: "(to fill)", role: "Backend Engineer", company: "Chemical and Allied Products Plc (CAP)", text: "(to fill)", stack: [], todo: true },
+  { period: "(to fill)", role: "(to fill)", company: "One Way (exact name to fill)", text: "(to fill)", stack: [], todo: true },
 ];
 
 export const education = [
+  { name: "University of Nigeria, Nsukka", text: "B.Eng. Electronic Engineering · 2018" },
   { name: "ALX Software Engineering", text: "C and memory, Python, Linux, system engineering and DevOps" },
   { name: "PLP Academy (Power Learn Project)", text: "Full-stack software development" },
 ];
 
+// grouped the way the work is done, from the code to running it in production
 export const toolbox: [string, string[]][] = [
-  ["Languages", ["TypeScript", "JavaScript", "Python", "SQL", "PHP", "C"]],
-  ["Frontend", ["React", "Next.js", "Vue", "Tailwind CSS", "shadcn/ui"]],
-  ["Backend", ["Node.js", "Hono", "Express", "Django", "Flask"]],
-  ["Data", ["PostgreSQL", "Drizzle", "MySQL", "MongoDB", "Supabase", "Redis"]],
-  ["Infrastructure", ["Cloudflare Workers", "Queues", "R2", "Docker", "Linux", "Git"]],
-  ["Design and quality", ["Figma", "Vitest", "OpenAPI contracts"]],
+  ["Languages", ["TypeScript", "JavaScript", "Go", "Python", "SQL", "Bash"]],
+  ["Frontend", ["React", "Next.js", "Vue", "Vite", "Tailwind CSS", "shadcn/ui"]],
+  ["Backend and APIs", ["Node.js", "Hono", "Express", "REST", "OpenAPI", "Zod", "OAuth 2.0", "Webhooks"]],
+  ["Data", ["PostgreSQL", "Drizzle ORM", "Redis", "MySQL", "MongoDB", "Supabase", "Neon"]],
+  ["Background work", ["Cloudflare Queues", "BullMQ", "Cron jobs", "Outbox pattern", "Idempotent jobs"]],
+  ["Cloud and infrastructure", ["Cloudflare Workers", "R2", "Hyperdrive", "Docker", "Kubernetes", "Linux"]],
+  ["Delivery and testing", ["Git", "GitHub Actions", "Wrangler", "Vitest", "Playwright", "Contract tests"]],
+  ["Observability", ["Sentry", "Structured logs", "Request tracing", "Health checks", "Alerts"]],
+  ["Security", ["Sessions and CSRF", "Rate limiting", "Cloudflare Turnstile", "AES-GCM encryption", "SSRF protection", "Content-Security-Policy"]],
+  ["Integrations", ["Paystack", "Gmail API", "Microsoft Graph", "IMAP / SMTP", "Transactional email"]],
+  ["Design", ["Figma", "Prototyping", "Design systems"]],
 ];
