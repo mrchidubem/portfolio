@@ -35,10 +35,23 @@ function Hero() {
         <div data-hero-inner className="flex flex-1 flex-col justify-end">
           <div className="grid items-end gap-10 lg:grid-cols-[1fr_auto] lg:gap-14">
             <div>
-              <p data-fade style={delay(0)} className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[13px] text-fg-2 backdrop-blur-md"><img src="/img/joseph-avatar.webp" alt="" width={144} height={144} className="-ml-2 size-6 rounded-full object-cover" /><span className="text-fg">{person.role}</span><span className="text-muted">·</span>Lagos <span className="font-mono text-[12px] text-muted" data-clock>--:--</span><span className="text-muted">·</span><span className="live-dot size-2 rounded-full bg-live" />Open to roles and freelance</p>
+              <p data-fade style={delay(0)} className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[13px] text-fg-2 backdrop-blur-md"><img src="/img/joseph-avatar.webp" alt="" width={144} height={144} className="-ml-2 size-6 rounded-full object-cover lg:hidden" /><span className="text-fg">{person.role}</span><span className="text-muted">·</span>Lagos <span className="font-mono text-[12px] text-muted" data-clock>--:--</span><span className="text-muted">·</span><span className="live-dot size-2 rounded-full bg-live" />Open to roles and freelance</p>
               <h1 aria-label={person.name} className={`hero-name mt-6 leading-[0.88] ${display}`}>
                 <span className="block"><Rise text="Joseph Chidubem" /></span> <Rise text="Okafor" start={14} block className="serif" />
               </h1>
+            </div>
+            {/* the portrait, floating in front of the wall of project screens (laptops and up) */}
+            <div data-fade style={delay(0.35)} className="hidden lg:block">
+              <figure data-tilt className="relative w-[280px] overflow-hidden rounded-[28px] border border-white/15 bg-raised shadow-[0_50px_120px_-30px_rgb(0_0_0/0.95)] xl:w-[300px]">
+                <picture>
+                  <source media="(max-width: 1023.98px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+                  <img src={person.photo} alt={`Portrait of ${person.name}`} width={460} height={460} className="aspect-[4/5] w-full object-cover object-[72%_50%]" fetchPriority="high" />
+                </picture>
+                <figcaption className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-bg/70 px-4 py-3 text-[13px] backdrop-blur-xl">
+                  <span className="flex items-center gap-2.5"><span className="live-dot size-2 shrink-0 rounded-full bg-live" />Building Kyrier</span>
+                  <span className="font-mono text-[12px] text-fg-2">Lagos <span data-clock>--:--</span></span>
+                </figcaption>
+              </figure>
             </div>
           </div>
 

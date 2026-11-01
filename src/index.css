@@ -81,6 +81,9 @@ html.lenis, html.lenis body { height: auto; }
   .hero-name { font-size: clamp(40px, calc((100vw - 48px) / 4.75), 132px); }
   /* tablets and up: two lines, "Joseph Chidubem" (about 7.6 times the font size wide) and "Okafor"; at most 112 px */
   @media (min-width: 48rem) { .hero-name { font-size: clamp(64px, min(calc((min(100vw, 1280px) - 80px) / 8), calc((100svh - 400px) / 1.9)), 112px); } }
+  /* laptops and up: the portrait (280 or 300 px) and a 56 px gap sit beside the name */
+  @media (min-width: 64rem) { .hero-name { font-size: clamp(60px, min(calc((min(100vw, 1280px) - 416px) / 8), calc((100svh - 400px) / 1.9)), 112px); } }
+  @media (min-width: 80rem) { .hero-name { font-size: clamp(60px, min(calc((min(100vw, 1280px) - 436px) / 8), calc((100svh - 400px) / 1.9)), 112px); } }
 }
 
 /* The hero's light. Phones: three soft colour fields drifting slowly; only their position animates, which the

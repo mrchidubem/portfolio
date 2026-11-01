@@ -43,7 +43,8 @@ export default function PhoneHome() {
           <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(13_13_21)_8%,rgb(13_13_21/0.8)_35%,rgb(13_13_21/0.15)_80%)]" />
         </div>
         <p data-fade style={delay(0)} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-bg/40 px-3 py-1 text-[12px] text-fg-2 backdrop-blur-md"><span className="live-dot size-1.5 rounded-full bg-live" />Open to roles and freelance</p>
-        <h1 data-fade style={delay(0.05)} className="mt-24 text-[30px] leading-[1.08] font-semibold tracking-[-0.035em]">Joseph Chidubem <span className="serif text-[1.08em] font-normal">Okafor</span></h1>
+        <img data-fade style={delay(0.02)} src="/img/joseph-avatar.webp" alt={`Portrait of ${person.name}`} width={144} height={144} className="mt-14 size-[84px] rounded-full object-cover ring-4 ring-raised shadow-[0_10px_30px_-10px_rgb(0_0_0/0.8)]" />
+        <h1 data-fade style={delay(0.05)} className="mt-3 text-[30px] leading-[1.08] font-semibold tracking-[-0.035em]">Joseph Chidubem <span className="serif text-[1.08em] font-normal">Okafor</span></h1>
         <p data-fade style={delay(0.1)} className="mt-2 text-[15px] text-fg-2">{person.role} · Backend, cloud and data</p>
         <p data-fade style={delay(0.1)} className="mt-1 text-[13px] text-muted">Lagos, Nigeria · <span data-clock>--:--</span> WAT · {person.years} years</p>
         <div data-fade style={delay(0.15)} className="mt-6 grid grid-cols-4 gap-2">
