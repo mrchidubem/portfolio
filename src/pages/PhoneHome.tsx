@@ -4,7 +4,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { capabilities, education, experience, person, projects } from "../data";
-import { Mark } from "../components/icons";
+import { AreaIcon, Mark } from "../components/icons";
 import { Icon, icon } from "../components/layout";
 import { ProjectVisual } from "../components/visuals";
 import { delay } from "../components/ui";
@@ -88,7 +88,7 @@ export default function PhoneHome() {
           {capabilities.map((c) => (
             <details key={c.title} className="group">
               <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3.5 active:bg-surface [&::-webkit-details-marker]:hidden">
-                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-surface text-fg-2"><Mark name={c.marks[0]} size={17} hidden /></span>
+                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent"><AreaIcon title={c.title} className="size-[18px]" /></span>
                 <span className="flex-1 text-[15px] font-medium">{c.title}</span>
                 <Icon d={icon.arrow} className="size-[18px] text-muted transition-transform duration-300 group-open:rotate-90" />
               </summary>

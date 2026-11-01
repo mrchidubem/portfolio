@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { capabilities, education, experience, person, projects } from "../data";
 import { Arrow, Container, Label, Rise, Status, delay } from "../components/ui";
 import { ProjectVisual } from "../components/visuals";
-import { Mark } from "../components/icons";
+import { AreaIcon, Mark } from "../components/icons";
 import PhoneHome from "./PhoneHome";
 
 const display = "font-medium tracking-[-0.05em]";
@@ -178,7 +178,7 @@ function Capabilities() {
           {capabilities.map((c, i) => (
             <article key={c.title} data-reveal data-spot className={`spot-card flex flex-col rounded-[24px] border border-line bg-raised p-7 md:p-8 ${span(i)}`}>
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-4 text-fg-2">{c.marks.map((m) => <Mark key={m} name={m} size={22} />)}</div>
+                <span className="grid size-12 place-items-center rounded-2xl border border-accent/25 bg-accent/10 text-accent"><AreaIcon title={c.title} /></span>
                 <span className="font-mono text-[12px] text-muted">{two(i + 1)}</span>
               </div>
               <h3 className="mt-10 text-[24px] font-medium tracking-[-0.025em]">{c.title}</h3>

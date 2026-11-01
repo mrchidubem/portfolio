@@ -28,7 +28,7 @@ export function Reveal({ children, delay = 0, className = "", as: Tag = "div" }:
 }
 
 export function Label({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <p className={`font-mono text-[12px] tracking-[0.08em] text-muted uppercase ${className}`}>{children}</p>;
+  return <p className={`flex items-center gap-2.5 font-mono text-[12px] tracking-[0.08em] text-muted uppercase ${className}`}><span aria-hidden className="h-px w-5 bg-accent" />{children}</p>;
 }
 
 export function Status({ value }: { value: string }) {
