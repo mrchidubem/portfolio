@@ -38,7 +38,8 @@ export default function Resume() {
 
         <Block title="Selected projects">
           <div className="space-y-4 print:space-y-2">
-            {projects.map((p) => (
+            {/* the hospital project joins the CV once its case study (my exact part) is written */}
+            {projects.filter((p) => p.slug !== "hospital").map((p) => (
               <div key={p.slug} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6 print:grid-cols-[150px_1fr] print:gap-4">
                 <p className="font-mono text-[13px] text-muted">{p.year} · {p.status}</p>
                 <div><p className="font-medium print:inline">{p.name}{p.url && <span className="font-normal text-muted"> · {p.url.replace("https://", "")}</span>}</p><span className="hidden print:inline"> — </span><p className="mt-1 leading-relaxed text-fg-2 print:mt-0 print:inline">{p.line}</p><p className="mt-1 font-mono text-[12px] text-muted print:hidden">{p.stack.join(" · ")}</p></div>

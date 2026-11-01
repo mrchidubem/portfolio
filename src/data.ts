@@ -19,7 +19,7 @@ export const person = {
 };
 
 export type Project = {
-  slug: "kyrier" | "world-book" | "fransunisoft" | "movieverse" | "ajo" | "beacon";
+  slug: "kyrier" | "world-book" | "fransunisoft" | "movieverse" | "hospital" | "ajo" | "beacon";
   name: string;
   year: string;
   status: "At work" | "Live" | "In progress";
@@ -129,6 +129,27 @@ export const projects: Project[] = [
       { title: "Two parts, one product", text: "The React client and the Express API live in one repository and are deployed separately." },
     ],
     note: "An earlier project, live as it is today. A rebuild to the standard of my recent work is planned.",
+  },
+  {
+    slug: "hospital",
+    name: "Hospital Management System",
+    year: "Team",
+    status: "Live",
+    line: "One platform for patients and clinics: book appointments, consult experts and manage care in one place.",
+    role: "Team member",
+    stack: ["React", "Vercel"],
+    url: "https://hospital-management-app-web.vercel.app",
+    summary:
+      "A healthcare platform where patients book appointments, consult with experts and manage their health journey in one place. I worked on it as part of a team; a full case study of my part is coming.",
+    builtTitle: "What it does",
+    built: [
+      { title: "Book an appointment", text: "Patients choose a service and book from the first screen." },
+      { title: "Accounts", text: "Sign up and log in to manage appointments and care." },
+      { title: "Information for patients", text: "About, contact and a blog." },
+    ],
+    hard: [
+      { title: "Case study coming", text: "The detail of my part in this team project will be added here." },
+    ],
   },
   {
     slug: "ajo",

@@ -6,6 +6,7 @@ const tint: Record<Project["slug"], string> = {
   kyrier: "bg-[linear-gradient(140deg,#0a1530_0%,#14318a_100%)]",
   "world-book": "bg-[linear-gradient(140deg,#1b1206_0%,#7a4a12_100%)]",
   fransunisoft: "bg-[linear-gradient(140deg,#0a1a33_0%,#c2410c_100%)]",
+  hospital: "bg-[linear-gradient(140deg,#062a52_0%,#1d6fb8_100%)]",
   movieverse: "bg-[linear-gradient(140deg,#061226_0%,#0e5a7a_100%)]",
   ajo: "bg-[linear-gradient(140deg,#04201a_0%,#0b5e4b_100%)]",
   beacon: "bg-[linear-gradient(140deg,#160f24_0%,#4a2a86_100%)]",
@@ -16,6 +17,7 @@ export const glow: Record<Project["slug"], string> = {
   kyrier: "bg-[radial-gradient(55%_75%_at_75%_0%,rgb(46_92_255/0.34),transparent_70%)]",
   "world-book": "bg-[radial-gradient(55%_75%_at_75%_0%,rgb(214_140_40/0.30),transparent_70%)]",
   fransunisoft: "bg-[radial-gradient(55%_75%_at_75%_0%,rgb(249_115_22/0.26),transparent_70%)]",
+  hospital: "bg-[radial-gradient(55%_75%_at_75%_0%,rgb(29_111_184/0.26),transparent_70%)]",
   movieverse: "bg-[radial-gradient(55%_75%_at_75%_0%,rgb(14_165_233/0.28),transparent_70%)]",
   ajo: "bg-[radial-gradient(55%_75%_at_75%_0%,rgb(16_185_129/0.26),transparent_70%)]",
   beacon: "bg-[radial-gradient(55%_75%_at_75%_0%,rgb(139_92_246/0.32),transparent_70%)]",
@@ -30,6 +32,7 @@ export function ProjectVisual({ p, priority = false, fill = false }: { p: Projec
       {p.slug === "world-book" && <Shot src="/img/worldbook-reader-1440.webp" w={1440} h={900} alt="The World Book reader in a browser: the contents panel on the left, the book on the right, search at the top." priority={priority} />}
       {p.slug === "fransunisoft" && <Shot src="/img/fransunisoft.webp" w={1440} h={900} alt="Fransunisoft home page: Helping African Organizations Transform With AI, with Book an AI Session and Explore Ecosystem buttons." priority={priority} />}
       {p.slug === "movieverse" && <Shot src="/img/movieverse.webp" w={1440} h={900} alt="MovieVerse home page: a trending film with View Details and Watch Trailer, then new releases below." priority={priority} />}
+      {p.slug === "hospital" && <Shot src="/img/hospital.webp" w={1440} h={900} alt="Hospital Management System home page: One Platform for all Your Healthcare Needs, with Book Appointment and Watch Video." priority={priority} />}
       {p.slug === "ajo" && <AjoScreen />}
       {p.slug === "beacon" && <BeaconScreen />}
     </div>
