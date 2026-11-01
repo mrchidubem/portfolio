@@ -79,9 +79,8 @@ html.lenis, html.lenis body { height: auto; }
    laptop and up, the page is at most 1280 px and the portrait (290 or 320 px) and its 56 px gap sit beside it. */
 @layer components {
   .hero-name { font-size: clamp(40px, calc((100vw - 48px) / 4.75), 132px); }
-  @media (min-width: 48rem) { .hero-name { font-size: clamp(88px, calc((100vw - 80px) / 4.75), 136px); } }
-  @media (min-width: 64rem) { .hero-name { font-size: clamp(80px, min(calc((min(100vw, 1280px) - 426px) / 4.75), calc((100svh - 400px) / 2.64)), 144px); } }
-  @media (min-width: 80rem) { .hero-name { font-size: clamp(80px, min(calc((min(100vw, 1280px) - 456px) / 4.75), calc((100svh - 400px) / 2.64)), 144px); } }
+  /* tablets and up: two lines, "Joseph Chidubem" (about 7.6 times the font size wide) and "Okafor"; at most 112 px */
+  @media (min-width: 48rem) { .hero-name { font-size: clamp(64px, min(calc((min(100vw, 1280px) - 80px) / 8), calc((100svh - 400px) / 1.9)), 112px); } }
 }
 
 /* The hero's light. Phones: three soft colour fields drifting slowly; only their position animates, which the

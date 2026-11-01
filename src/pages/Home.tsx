@@ -19,7 +19,7 @@ function Hero() {
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-bg" />
 
       {/* the wall: real screens from my projects, tilted and drifting slowly behind the text (CSS only) */}
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 -z-[5] hidden w-[64%] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_48%)] md:block">
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 -z-[5] hidden w-[64%] overflow-hidden [mask-image:linear-gradient(to_right,transparent_8%,black_62%)] md:block">
         <div className="absolute -top-[30%] -right-[10%] flex h-[160%] w-[125%] rotate-[-9deg] gap-5">
           {[["kyrier-signin", "movieverse", "hospital"], ["worldbook-reader-1440", "fransunisoft", "kyrier-signin"], ["movieverse", "hospital", "worldbook-reader-1440"]].map((col, c) => (
             <div key={c} className={`wall-col flex flex-1 flex-col gap-5 ${c === 1 ? "down" : ""}`}>
@@ -35,13 +35,9 @@ function Hero() {
         <div data-hero-inner className="flex flex-1 flex-col justify-end">
           <div className="grid items-end gap-10 lg:grid-cols-[1fr_auto] lg:gap-14">
             <div>
-              <p data-fade style={delay(0)} className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[13px] text-fg-2 backdrop-blur-md"><span className="live-dot size-2 rounded-full bg-live" />Open to roles and freelance · Lagos <span className="font-mono text-[12px] text-muted" data-clock>--:--</span></p>
-              <p data-fade style={delay(0.05)} className="flex items-center gap-3 font-mono text-[12px] tracking-[0.14em] text-fg-2 uppercase">
-                <img src="/img/joseph-avatar.webp" alt="" width={144} height={144} className="size-9 rounded-full object-cover ring-1 ring-line-strong lg:hidden" />
-                <span>{person.role} <span className="text-muted">/</span> Lagos<span className="hidden sm:inline">, Nigeria</span></span>
-              </p>
+              <p data-fade style={delay(0)} className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[13px] text-fg-2 backdrop-blur-md"><img src="/img/joseph-avatar.webp" alt="" width={144} height={144} className="-ml-2 size-6 rounded-full object-cover" /><span className="text-fg">{person.role}</span><span className="text-muted">·</span>Lagos <span className="font-mono text-[12px] text-muted" data-clock>--:--</span><span className="text-muted">·</span><span className="live-dot size-2 rounded-full bg-live" />Open to roles and freelance</p>
               <h1 aria-label={person.name} className={`hero-name mt-6 leading-[0.88] ${display}`}>
-                <Rise text="Joseph" block /> <Rise text="Chidubem" start={6} block /> <Rise text="Okafor" start={14} block className="serif" />
+                <span className="block"><Rise text="Joseph Chidubem" /></span> <Rise text="Okafor" start={14} block className="serif" />
               </h1>
             </div>
           </div>
