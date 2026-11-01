@@ -136,7 +136,7 @@ if (fine && !still) import("./desktop");
 // data). Phones keep the CSS light: preparing a shader can freeze a phone for a moment, and that is never worth it.
 const canvas = document.querySelector<HTMLCanvasElement>("[data-aurora]");
 const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-if (canvas && fine && !still && !saveData && getComputedStyle(document.documentElement).colorScheme === "dark") { // the WebGL light is drawn for a dark page only
+if (canvas && fine && !still && !saveData) {
   const go = () => import("./aurora").then((m) => m.aurora(canvas));
   const idle = () => ("requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 2000 }) : setTimeout(go, 300));
   if (document.readyState === "complete") idle(); else addEventListener("load", idle, { once: true });

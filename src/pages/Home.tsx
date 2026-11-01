@@ -31,13 +31,13 @@ function Hero() {
               </h1>
             </div>
             <div data-fade style={delay(0.35)} className="hidden lg:block">
-              <figure data-tilt className="relative w-[290px] overflow-hidden rounded-[28px] border border-line-strong bg-raised shadow-[0_40px_90px_-30px_rgb(11_27_51/0.35)] xl:w-[320px]">
+              <figure data-tilt className="relative w-[290px] overflow-hidden rounded-[28px] border border-line-strong bg-raised shadow-[0_50px_120px_-30px_rgb(0_0_0/0.95)] xl:w-[320px]">
                 {/* shown only on laptops and up: smaller screens get an empty 1 x 1 picture, so phones never download it */}
                 <picture>
                   <source media="(max-width: 1023.98px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
                   <img src={person.photo} alt={`Portrait of ${person.name}`} width={460} height={460} className="aspect-[4/5] w-full object-cover object-[72%_50%]" fetchPriority="high" />
                 </picture>
-                <figcaption className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl border border-line bg-raised/80 px-4 py-3 text-[13px] backdrop-blur-xl">
+                <figcaption className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-bg/60 px-4 py-3 text-[13px] backdrop-blur-xl">
                   <span className="flex items-center gap-2.5"><span className="live-dot size-2 shrink-0 rounded-full bg-live" />Open to roles and freelance</span>
                   <span className="font-mono text-[12px] text-fg-2" data-clock>--:--</span>
                 </figcaption>
@@ -45,13 +45,13 @@ function Hero() {
             </div>
           </div>
 
-          <div className="mt-10 grid items-end gap-7 border-t border-line pt-7 md:mt-14 md:grid-cols-[1fr_auto] md:pt-8">
+          <div className="mt-10 grid items-end gap-7 border-t border-white/10 pt-7 md:mt-14 md:grid-cols-[1fr_auto] md:pt-8">
             <p data-fade style={delay(0.45)} className="max-w-[540px] text-[17px] leading-relaxed text-fg-2 md:text-[19px]">
               I design products and build the <span className="serif text-[1.12em] text-fg">systems</span> behind them. Today I build the backend of Kyrier at Yuniq Technologies, on Cloudflare Workers and Node.
             </p>
             <div data-fade style={delay(0.55)} className="flex flex-wrap gap-3">
               <a href="#work" data-magnetic className="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3.5 text-[15px] font-medium text-bg">View work <Arrow className="rotate-135" /></a>
-              <a href={person.cv} download data-magnetic className="inline-flex items-center rounded-full border border-line-strong bg-raised px-6 py-3.5 text-[15px] font-medium">Download CV</a>
+              <a href={person.cv} download data-magnetic className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.05] px-6 py-3.5 text-[15px] font-medium backdrop-blur-md">Download CV</a>
             </div>
           </div>
         </div>
@@ -97,7 +97,7 @@ function Work() {
           {projects.map((p, i) => (
             <article key={p.slug} data-stack data-next={i < projects.length - 1 ? "" : undefined} className="sticky mb-5 md:mb-8"
               style={{ top: `${88 + i * 14}px`, ...(i > 0 && { "--self": `--s${i}` }), ...(i < projects.length - 1 && { "--next": `--s${i + 1}` }) } as CSSProperties}>
-              <Link to={`/work/${p.slug}`} data-cursor-label="View" data-stack-inner className="group relative grid origin-top overflow-hidden rounded-[28px] border border-line-strong bg-raised shadow-[0_24px_60px_-30px_rgb(11_27_51/0.25)] md:h-[min(560px,calc(100svh-150px))] md:grid-cols-[0.9fr_1.1fr]">
+              <Link to={`/work/${p.slug}`} data-cursor-label="View" data-stack-inner className="group relative grid origin-top overflow-hidden rounded-[28px] border border-line-strong bg-raised shadow-[0_-24px_70px_-30px_rgb(0_0_0/0.95)] md:h-[min(560px,calc(100svh-150px))] md:grid-cols-[0.9fr_1.1fr]">
                 <div className="flex flex-col justify-between gap-8 p-6 md:p-10">
                   <div className="flex items-center justify-between font-mono text-[12px] text-muted"><span>{two(i + 1)} / {two(projects.length)}</span><Status value={p.status} /></div>
                   <div>
@@ -186,7 +186,7 @@ function Capabilities() {
               </div>
               <h3 className="mt-10 text-[24px] font-medium tracking-[-0.025em]">{c.title}</h3>
               <p className="mt-2 max-w-[46ch] text-[15px] leading-relaxed text-fg-2">{c.text}</p>
-              <ul className="mt-auto flex flex-wrap gap-2 pt-8">{c.tools.map((t) => <li key={t} className="rounded-full border border-line bg-surface px-3 py-1 text-[12px] text-fg-2">{t}</li>)}</ul>
+              <ul className="mt-auto flex flex-wrap gap-2 pt-8">{c.tools.map((t) => <li key={t} className="rounded-full border border-line bg-white/[0.02] px-3 py-1 text-[12px] text-fg-2">{t}</li>)}</ul>
             </article>
           ))}
         </div>

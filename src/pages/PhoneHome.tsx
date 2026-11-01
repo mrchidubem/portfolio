@@ -20,7 +20,7 @@ function Title({ children, id, note }: { children: string; id?: string; note?: s
 function Action({ href, label, children, download, external }: { href: string; label: string; children: ReactNode; download?: boolean; external?: boolean }) {
   return (
     <a href={href} {...(download ? { download: true } : {})} {...(external ? { target: "_blank", rel: "me noopener" } : {})} className="flex flex-col items-center gap-2 text-[12px] text-fg-2 active:scale-95">
-      <span className="grid size-[52px] place-items-center rounded-full border border-line-strong bg-raised text-fg shadow-[0_6px_16px_-8px_rgb(11_27_51/0.25)]">{children}</span>{label}
+      <span className="grid size-[52px] place-items-center rounded-full border border-white/12 bg-white/[0.06] text-fg backdrop-blur-md">{children}</span>{label}
     </a>
   );
 }
@@ -32,7 +32,7 @@ export default function PhoneHome() {
       {/* profile card: who, what, where, and the four things people do next */}
       <section id="p-top" className="relative isolate overflow-hidden rounded-2xl border border-line-strong bg-raised p-5">
         <div aria-hidden className="glow absolute inset-0 -z-10"><span className="a" /><span className="b" /><span className="c" /></div>
-        <p data-fade style={delay(0)} className="inline-flex items-center gap-2 rounded-full border border-line bg-raised/70 px-3 py-1 text-[12px] text-fg-2 backdrop-blur-md"><span className="live-dot size-1.5 rounded-full bg-live" />Open to roles and freelance</p>
+        <p data-fade style={delay(0)} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-bg/40 px-3 py-1 text-[12px] text-fg-2 backdrop-blur-md"><span className="live-dot size-1.5 rounded-full bg-live" />Open to roles and freelance</p>
         <h1 data-fade style={delay(0.05)} className="mt-4 text-[30px] leading-[1.08] font-semibold tracking-[-0.035em]">Joseph Chidubem <span className="serif text-[1.08em] font-normal">Okafor</span></h1>
         <p data-fade style={delay(0.1)} className="mt-2 text-[15px] text-fg-2">{person.role} · Backend, cloud and data</p>
         <p data-fade style={delay(0.1)} className="mt-1 text-[13px] text-muted">Lagos, Nigeria · <span data-clock>--:--</span> WAT · {person.years} years</p>
