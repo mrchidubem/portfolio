@@ -18,8 +18,8 @@ export function Rise({ text, start = 0, block = false, className = "" }: { text:
   ));
 }
 
-export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-[1120px] px-[max(24px,env(safe-area-inset-left))] ${className}`}>{children}</div>;
+export function Container({ children, className = "", narrow = false }: { children: ReactNode; className?: string; narrow?: boolean }) {
+  return <div className={`mx-auto w-full ${narrow ? "max-w-[860px]" : "max-w-[1280px]"} px-[max(24px,env(safe-area-inset-left))] md:px-10 ${className}`}>{children}</div>;
 }
 
 // a block that rises in as it scrolls into view (client.ts); `delay` staggers neighbours

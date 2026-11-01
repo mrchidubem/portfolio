@@ -38,6 +38,7 @@ document.addEventListener("click", (e) => {
   const target = id && id !== "main" && location.pathname === "/" ? document.getElementById(id) : null;
   if (!target) return;
   e.preventDefault();
+  root.classList.add("all-rendered"); // lay out every section first, so the jump lands exactly on the target
   if (window.__glide) window.__glide(target);
   else target.scrollIntoView({ behavior: still ? "auto" : "smooth" });
   history.pushState(null, "", `#${id}`);
@@ -115,11 +116,12 @@ if (fine) {
 // with a mouse: smooth scrolling, the cursor, magnetic buttons
 if (fine && !still) import("./desktop");
 
-// the hero's light field starts once the page has finished loading, unless the visitor saves data
+// With a mouse, the hero's WebGL light field starts once the page has finished loading (unless the visitor saves
+// data). Phones keep the CSS light: preparing a shader can freeze a phone for a moment, and that is never worth it.
 const canvas = document.querySelector<HTMLCanvasElement>("[data-aurora]");
 const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-if (canvas && !still && !saveData) {
-  const go = () => import("./aurora").then((m) => m.aurora(canvas, fine));
+if (canvas && fine && !still && !saveData) {
+  const go = () => import("./aurora").then((m) => m.aurora(canvas));
   const idle = () => ("requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 2000 }) : setTimeout(go, 300));
   if (document.readyState === "complete") idle(); else addEventListener("load", idle, { once: true });
 }

@@ -10,8 +10,8 @@ Source of [portfolio.josephokafor.workers.dev](https://portfolio.josephokafor.wo
 | Styling | Tailwind CSS 4 | design tokens in one place (`src/index.css`) |
 | Browser script | `src/client.ts`, about 2.5 KB compressed | copy email, Lagos time, glass header, phone tab bar, count-up results |
 | Scroll motion | CSS scroll-driven animations (`src/index.css`) | word-by-word statement, stacking project cards, reveals: run by the browser, no script; plain fades where unsupported |
-| Desktop extras | Lenis smooth scroll, cursor, magnetic buttons (`src/desktop.ts`) | loaded only with a mouse, skipped when the visitor asks for reduced motion |
-| Light field | WebGL shader (`src/aurora.ts`), started after the page loads | only on a real graphics chip; low resolution, 30 fps on phones, paused off screen; a CSS gradient stands in otherwise |
+| Desktop extras | Lenis smooth scroll, a "View" label over projects, magnetic buttons (`src/desktop.ts`) | loaded only with a mouse; the normal pointer is never hidden; skipped when the visitor asks for reduced motion |
+| Hero light | phones: three CSS colour fields drifting (compositor only); with a mouse: a WebGL shader (`src/aurora.ts`) started after load | WebGL only on a real graphics chip, half resolution, paused off screen; preparing a shader can freeze a phone, so phones never run it |
 | Entrances | CSS only (letters rising, fades) and cross-page view transitions | the first paint never waits for a script |
 | Fonts | Geist, Geist Mono, Instrument Serif, self-hosted | no third-party requests |
 | Hosting | Cloudflare Workers static assets | pre-built pages at the edge; a real 404 status for unknown paths |

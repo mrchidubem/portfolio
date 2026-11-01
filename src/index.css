@@ -22,8 +22,6 @@
   --font-sans: "Geist", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, Consolas, monospace;
   --font-serif: "Instrument Serif", Georgia, serif;
-  --animate-marquee: marquee 40s linear infinite;
-  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 }
 
 @layer base {
@@ -39,8 +37,8 @@
 @view-transition { navigation: auto; }
 @keyframes vt-out { to { opacity: 0; transform: translateY(-16px); } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(24px); } }
-::view-transition-old(root) { animation: vt-out 0.3s cubic-bezier(0.4, 0, 1, 1) both; }
-::view-transition-new(root) { animation: vt-in 0.7s cubic-bezier(0.19, 1, 0.22, 1) both; }
+::view-transition-old(root) { animation: vt-out 0.18s cubic-bezier(0.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-in 0.45s cubic-bezier(0.19, 1, 0.22, 1) both; }
 header { view-transition-name: site-header; }
 [data-tabbar] { view-transition-name: tab-bar; }
 
@@ -55,28 +53,49 @@ html.lenis, html.lenis body { height: auto; }
 .grain { position: fixed; inset: 0; z-index: 70; pointer-events: none; opacity: 0.05;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 
-/* outlined display text for the marquee */
-.stroke { color: transparent; -webkit-text-stroke: 1px rgb(242 239 232 / 0.32); }
-
 /* Sections below the first screen are laid out only when they come near the screen, so a phone does a fraction
    of the work at load. The size given is a first guess; the browser remembers the real one ("auto"). */
-@layer components { .later { content-visibility: auto; contain-intrinsic-size: auto 1600px; } }
+@layer components {
+  .later { content-visibility: auto; contain-intrinsic-size: auto 1600px; }
+  /* set by client.ts when a menu link is used: every section gets its real size, so the jump lands exactly */
+  .all-rendered .later { content-visibility: visible; }
+}
 
 /* ---- Entrances: CSS only, so the first paint never waits for a script ----
    A word sits in a mask and its letters rise into view one after another (--i is the letter's place).
    Fades start at 1% opacity, not 0, so the browser counts the text as painted from the first frame. */
 @keyframes rise { from { transform: translateY(108%); } }
 @keyframes fade-up { from { opacity: 0.01; transform: translateY(26px); } }
-.mask, .mask-i { overflow: hidden; padding: 0.1em 0.05em 0.16em; margin: -0.1em -0.05em -0.16em; }
+.mask, .mask-i { overflow-x: visible; overflow-y: clip; white-space: nowrap; padding: 0.1em 0.05em 0.16em; margin: -0.1em -0.05em -0.16em; }
 .mask { display: block; }
 .mask-i { display: inline-block; vertical-align: top; }
 .mask.serif, .mask-i.serif { padding-right: 0.12em; margin-right: -0.12em; }
-.char { display: inline-block; animation: rise 1.2s cubic-bezier(0.19, 1, 0.22, 1) both; animation-delay: calc(0.1s + var(--i, 0) * 0.034s); }
-[data-fade] { animation: fade-up 1.2s cubic-bezier(0.19, 1, 0.22, 1) both; animation-delay: var(--d, 0.5s); }
+.char { display: inline-block; animation: rise 0.9s cubic-bezier(0.19, 1, 0.22, 1) both; animation-delay: calc(0.05s + var(--i, 0) * 0.02s); }
+[data-fade] { animation: fade-up 0.9s cubic-bezier(0.19, 1, 0.22, 1) both; animation-delay: var(--d, 0.3s); }
 
-/* the hero's light field fades in once its first frame is drawn (aurora.ts) */
+/* The hero name. Its longest word, "Chidubem", is 4.4 times the font size wide, so the size is the column width
+   divided by 4.75 (a little room to spare) on every screen. On laptops it is also capped by the screen height,
+   so the name and the buttons below it fit on the first screen. Columns: phone 24 px sides; tablet 40 px sides;
+   laptop and up, the page is at most 1280 px and the portrait (290 or 320 px) and its 56 px gap sit beside it. */
+@layer components {
+  .hero-name { font-size: clamp(40px, calc((100vw - 48px) / 4.75), 132px); }
+  @media (min-width: 48rem) { .hero-name { font-size: clamp(88px, calc((100vw - 80px) / 4.75), 136px); } }
+  @media (min-width: 64rem) { .hero-name { font-size: clamp(80px, min(calc((min(100vw, 1280px) - 426px) / 4.75), calc((100svh - 400px) / 2.64)), 176px); } }
+  @media (min-width: 80rem) { .hero-name { font-size: clamp(80px, min(calc((min(100vw, 1280px) - 456px) / 4.75), calc((100svh - 400px) / 2.64)), 176px); } }
+}
+
+/* The hero's light. Phones: three soft colour fields drifting slowly; only their position animates, which the
+   graphics chip does on its own. With a mouse, the WebGL light field (aurora.ts) fades in over them, then they stop. */
+@keyframes drift-a { 50% { transform: translate3d(-14%, 10%, 0) scale(1.18); } }
+@keyframes drift-b { 50% { transform: translate3d(12%, -8%, 0) scale(1.12); } }
+@keyframes drift-c { 50% { transform: translate3d(-10%, -12%, 0) scale(0.88); } }
+.glow span { position: absolute; border-radius: 9999px; }
+.glow .a { width: 125vmax; height: 125vmax; left: 10%; top: -70%; background: radial-gradient(closest-side, rgb(108 76 255 / 0.42), transparent); animation: drift-a 22s ease-in-out infinite; }
+.glow .b { width: 110vmax; height: 110vmax; left: -70%; top: -5%; background: radial-gradient(closest-side, rgb(38 42 150 / 0.55), transparent); animation: drift-b 27s ease-in-out infinite; }
+.glow .c { width: 80vmax; height: 80vmax; left: 35%; top: 30%; background: radial-gradient(closest-side, rgb(255 122 60 / 0.2), transparent); animation: drift-c 25s ease-in-out infinite; }
 [data-aurora] { opacity: 0; transition: opacity 2s ease; }
 [data-aurora][data-on] { opacity: 1; }
+[data-hero]:has([data-aurora][data-on]) .glow { display: none; }
 
 /* ---- Scroll-linked motion, run by the browser itself: no script, nothing on the main thread ----
    Chrome, Edge, Brave and Safari 26 support it. Elsewhere blocks simply fade in (client.ts) and the rest stays still. */
@@ -117,16 +136,15 @@ html.lenis, html.lenis body { height: auto; }
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
 .spot-card:hover::before { opacity: 1; }
 
-/* with a mouse (desktop.ts): a cursor that says what a click does, buttons that lean toward it, a portrait that tilts */
-.cursor { position: fixed; left: 0; top: 0; z-index: 80; pointer-events: none; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 999px; background: var(--color-fg); mix-blend-mode: difference; opacity: 0;
-  transition: width 0.4s cubic-bezier(0.19, 1, 0.22, 1), height 0.4s cubic-bezier(0.19, 1, 0.22, 1), margin 0.4s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.3s; display: grid; place-items: center; }
-.cursor span { font: 500 12px/1 var(--font-mono); color: #07070c; opacity: 0; transition: opacity 0.2s; letter-spacing: 0.04em; white-space: nowrap; }
-.cursor[data-label] { width: 92px; height: 92px; margin: -46px 0 0 -46px; mix-blend-mode: normal; }
-.cursor[data-label] span { opacity: 1; }
-.cursor[data-hover] { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+/* with a mouse (desktop.ts): over a project a round "View" label follows the pointer; everywhere else
+   the normal pointer is untouched. Buttons lean toward the pointer and the hero portrait tilts. */
+.cursor { position: fixed; left: 0; top: 0; z-index: 80; pointer-events: none; width: 88px; height: 88px; margin: -44px 0 0 -44px; border-radius: 999px;
+  background: var(--color-fg); display: grid; place-items: center; opacity: 0; scale: 0.3;
+  transition: opacity 0.25s, scale 0.45s cubic-bezier(0.19, 1, 0.22, 1); }
+.cursor span { font: 500 12px/1 var(--font-mono); color: #07070c; letter-spacing: 0.04em; white-space: nowrap; }
+.cursor[data-label] { opacity: 1; scale: 1; }
 @media (pointer: coarse) { .cursor { display: none; } }
 @media (pointer: fine) {
-  .has-cursor, .has-cursor a, .has-cursor button { cursor: none; }
   [data-magnetic] { transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1); }
   [data-tilt] { transition: transform 0.9s cubic-bezier(0.19, 1, 0.22, 1); }
 }
@@ -140,7 +158,7 @@ html.lenis, html.lenis body { height: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
-  .char, [data-fade], .live-dot, .animate-marquee { animation: none !important; }
+  .char, [data-fade], .live-dot, .glow span { animation: none !important; }
 }
 
 /* the old static version and the raw assets are not part of this site */

@@ -8,7 +8,7 @@ export default function Resume() {
   const jobs = experience.filter((e) => !e.todo);
   return (
     <section className="resume pt-36 pb-24 md:pt-44 print:pt-0 print:pb-0">
-      <Container className="max-w-[860px]">
+      <Container narrow>
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div>
             <h1 className="text-[clamp(36px,5vw,52px)] leading-[1.05] font-medium tracking-[-0.04em]">{person.name}</h1>
