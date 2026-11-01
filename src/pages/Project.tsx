@@ -72,7 +72,7 @@ export default function Project() {
         <section className="border-t border-line py-14 md:py-28">
           <Container>
             <Reveal className="max-w-[720px]"><Label>Architecture</Label><h2 className="mt-5 text-[clamp(32px,4.4vw,56px)] leading-[1.05] font-medium tracking-[-0.04em]">One codebase, two runtimes, <span className="serif">three services.</span></h2></Reveal>
-            <Reveal className="mt-12 overflow-x-auto rounded-[24px] border border-line bg-raised p-6 md:p-12"><KyrierArchitecture /></Reveal>
+            <Reveal className="mt-12 overflow-x-auto rounded-[24px] border border-line bg-[#0d0d15] p-6 md:p-12"><KyrierArchitecture /></Reveal>
           </Container>
         </section>
       )}

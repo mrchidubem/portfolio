@@ -36,8 +36,8 @@ export function Header() {
           <span aria-hidden className="grid size-9 place-items-center rounded-full bg-fg text-[13px] font-semibold tracking-[-0.02em] text-bg transition-transform duration-500 group-hover:rotate-[-8deg]">JO</span>
           <span className="text-[15px] font-medium tracking-tight">{person.name}</span>
         </Link>
-        <nav aria-label="Sections" className="ml-auto flex items-center gap-1 rounded-full border border-line bg-white/[0.03] p-1 backdrop-blur-md">
-          {nav.map(([label, href]) => <a key={label} href={href} className="rounded-full px-4 py-1.5 text-[14px] text-fg-2 transition-colors hover:bg-white/[0.07] hover:text-fg">{label}</a>)}
+        <nav aria-label="Sections" className="ml-auto flex items-center gap-1 rounded-full border border-line bg-raised/70 p-1 backdrop-blur-md">
+          {nav.map(([label, href]) => <a key={label} href={href} className="rounded-full px-4 py-1.5 text-[14px] text-fg-2 transition-colors hover:bg-surface hover:text-fg">{label}</a>)}
         </nav>
         <a href="/#contact" data-magnetic className="ml-4 inline-flex rounded-full bg-fg px-5 py-2.5 text-[14px] font-medium text-bg">Let's talk</a>
       </Container>
