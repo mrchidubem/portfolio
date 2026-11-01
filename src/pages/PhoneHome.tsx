@@ -30,10 +30,20 @@ export default function PhoneHome() {
   return (
     <div className="space-y-7 px-4 pt-[84px] pb-6">
       {/* profile card: who, what, where, and the four things people do next */}
-      <section id="p-top" className="relative isolate overflow-hidden rounded-2xl border border-line-strong bg-raised p-5">
-        <div aria-hidden className="glow absolute inset-0 -z-10"><span className="a" /><span className="b" /><span className="c" /></div>
+      <section id="p-top" className="relative isolate overflow-hidden rounded-2xl border border-line-strong bg-raised bg-[radial-gradient(90%_60%_at_0%_100%,rgb(255_138_76/0.14),transparent_60%)] p-5">
+        {/* behind the card: a small tilted wall of real project screens, faded into the card, with a warm light */}
+        <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-44 overflow-hidden">
+          <div className="absolute -top-20 -right-20 flex w-[115%] rotate-[-12deg] gap-3 opacity-90">
+            {[["kyrier-signin", "fransunisoft", "movieverse"], ["worldbook-reader-1440", "hospital", "kyrier-signin"]].map((col, c) => (
+              <div key={c} className={`flex flex-1 flex-col gap-3 ${c ? "mt-10" : ""}`}>
+                {col.map((img, k) => <img key={k} src={`/img/${img}.webp`} alt="" loading="lazy" decoding="async" width={1440} height={900} className="aspect-[16/10] w-full rounded-lg object-cover object-top" />)}
+              </div>
+            ))}
+          </div>
+          <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(13_13_21)_8%,rgb(13_13_21/0.8)_35%,rgb(13_13_21/0.15)_80%)]" />
+        </div>
         <p data-fade style={delay(0)} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-bg/40 px-3 py-1 text-[12px] text-fg-2 backdrop-blur-md"><span className="live-dot size-1.5 rounded-full bg-live" />Open to roles and freelance</p>
-        <h1 data-fade style={delay(0.05)} className="mt-4 text-[30px] leading-[1.08] font-semibold tracking-[-0.035em]">Joseph Chidubem <span className="serif text-[1.08em] font-normal">Okafor</span></h1>
+        <h1 data-fade style={delay(0.05)} className="mt-24 text-[30px] leading-[1.08] font-semibold tracking-[-0.035em]">Joseph Chidubem <span className="serif text-[1.08em] font-normal">Okafor</span></h1>
         <p data-fade style={delay(0.1)} className="mt-2 text-[15px] text-fg-2">{person.role} · Backend, cloud and data</p>
         <p data-fade style={delay(0.1)} className="mt-1 text-[13px] text-muted">Lagos, Nigeria · <span data-clock>--:--</span> WAT · {person.years} years</p>
         <div data-fade style={delay(0.15)} className="mt-6 grid grid-cols-4 gap-2">
