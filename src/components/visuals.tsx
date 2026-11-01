@@ -5,6 +5,8 @@ import type { Project } from "../data";
 const tint: Record<Project["slug"], string> = {
   kyrier: "bg-[linear-gradient(140deg,#0a1530_0%,#14318a_100%)]",
   "world-book": "bg-[linear-gradient(140deg,#1b1206_0%,#7a4a12_100%)]",
+  fransunisoft: "bg-[linear-gradient(140deg,#0a1a33_0%,#c2410c_100%)]",
+  movieverse: "bg-[linear-gradient(140deg,#061226_0%,#0e5a7a_100%)]",
   ajo: "bg-[linear-gradient(140deg,#04201a_0%,#0b5e4b_100%)]",
   beacon: "bg-[linear-gradient(140deg,#160f24_0%,#4a2a86_100%)]",
 };
@@ -13,6 +15,8 @@ const tint: Record<Project["slug"], string> = {
 export const glow: Record<Project["slug"], string> = {
   kyrier: "bg-[radial-gradient(55%_75%_at_75%_0%,rgb(46_92_255/0.34),transparent_70%)]",
   "world-book": "bg-[radial-gradient(55%_75%_at_75%_0%,rgb(214_140_40/0.30),transparent_70%)]",
+  fransunisoft: "bg-[radial-gradient(55%_75%_at_75%_0%,rgb(249_115_22/0.26),transparent_70%)]",
+  movieverse: "bg-[radial-gradient(55%_75%_at_75%_0%,rgb(14_165_233/0.28),transparent_70%)]",
   ajo: "bg-[radial-gradient(55%_75%_at_75%_0%,rgb(16_185_129/0.26),transparent_70%)]",
   beacon: "bg-[radial-gradient(55%_75%_at_75%_0%,rgb(139_92_246/0.32),transparent_70%)]",
 };
@@ -24,6 +28,8 @@ export function ProjectVisual({ p, priority = false, fill = false }: { p: Projec
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(80%_60%_at_80%_0%,rgb(255_255_255/0.14),transparent_60%)]" />
       {p.slug === "kyrier" && <Shot src="/img/kyrier-signin.webp" w={1190} h={814} alt="Kyrier's sign-in screen, with Google, Outlook, SMTP and Zoho joining into one inbox." priority={priority} />}
       {p.slug === "world-book" && <Shot src="/img/worldbook-reader-1440.webp" w={1440} h={900} alt="The World Book reader in a browser: the contents panel on the left, the book on the right, search at the top." priority={priority} />}
+      {p.slug === "fransunisoft" && <Shot src="/img/fransunisoft.webp" w={1440} h={900} alt="Fransunisoft home page: Helping African Organizations Transform With AI, with Book an AI Session and Explore Ecosystem buttons." priority={priority} />}
+      {p.slug === "movieverse" && <Shot src="/img/movieverse.webp" w={1440} h={900} alt="MovieVerse home page: a trending film with View Details and Watch Trailer, then new releases below." priority={priority} />}
       {p.slug === "ajo" && <AjoScreen />}
       {p.slug === "beacon" && <BeaconScreen />}
     </div>

@@ -19,7 +19,7 @@ export const person = {
 };
 
 export type Project = {
-  slug: "kyrier" | "world-book" | "ajo" | "beacon";
+  slug: "kyrier" | "world-book" | "fransunisoft" | "movieverse" | "ajo" | "beacon";
   name: string;
   year: string;
   status: "At work" | "Live" | "In progress";
@@ -85,6 +85,50 @@ export const projects: Project[] = [
       { title: "Search that stays put", text: "The browser's find only sees drawn pages, so the reader searches the whole book itself and stops following matches the moment you jump elsewhere." },
     ],
     results: [["448", "checks across 22 areas"], ["330", "proven by running them live"], ["1,844", "internal links added"], ["631/631", "pages pixel-identical after linking"]],
+  },
+  {
+    slug: "fransunisoft",
+    name: "Fransunisoft",
+    year: "2025",
+    status: "Live",
+    line: "The website of Fransunisoft, an AI venture and talent studio helping African organisations adopt AI.",
+    role: "Website build in Next.js",
+    stack: ["Next.js", "React", "Framer Motion", "Vercel"],
+    url: "https://fransunisoft.com",
+    summary:
+      "Fransunisoft helps African organisations transform with AI: strategy, workforce training, technology and venture building. The website presents the studio, its FSX ecosystem, Root Builders and the Claude Accelerator, and books AI sessions.",
+    builtTitle: "What the site does",
+    built: [
+      { title: "A clear first screen", text: "What the studio does in one line, with two actions: book an AI session or explore the ecosystem." },
+      { title: "Every programme its own page", text: "About, the FSX ecosystem, Root Builders, the Claude Accelerator and contact." },
+      { title: "Motion with purpose", text: "Framer Motion for the hero slides and section entrances." },
+    ],
+    hard: [
+      { title: "One site, many programmes", text: "Several offers had to read as one company, with one navigation and one call to action." },
+    ],
+  },
+  {
+    slug: "movieverse",
+    name: "MovieVerse",
+    year: "2026",
+    status: "Live",
+    line: "A movie discovery app: trending films, search, trailers, favourites and reviews, with accounts.",
+    role: "Full-stack: React frontend and Node API",
+    stack: ["React", "Vite", "Tailwind CSS", "Node.js", "Express", "MongoDB", "JWT"],
+    url: "https://dubicventures-movie-discovery-app.vercel.app",
+    summary:
+      "People browse trending films, search by title, open a film for its story, cast and trailer, and keep favourites and reviews once they sign in. It runs as a React app on Vercel with a Node and Express API over MongoDB.",
+    builtTitle: "What it does",
+    built: [
+      { title: "Discover and search", text: "Trending films and new releases on the home page, and search by title." },
+      { title: "A page for every film", text: "Story, cast, trailer and reviews in one place." },
+      { title: "Accounts", text: "Register and sign in with JSON Web Tokens; favourites, reviews and a profile belong to each user." },
+      { title: "Any screen, either theme", text: "Built for phone, tablet and desktop, with light and dark mode." },
+    ],
+    hard: [
+      { title: "Two parts, one product", text: "The React client and the Express API live in one repository and are deployed separately." },
+    ],
+    note: "An earlier project, live as it is today. A rebuild to the standard of my recent work is planned.",
   },
   {
     slug: "ajo",
