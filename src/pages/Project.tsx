@@ -1,8 +1,7 @@
-import type { CSSProperties } from "react";
 import { Link, useParams } from "react-router";
 import { projects } from "../data";
-import { Arrow, Container, Label, Reveal, Status } from "../components/ui";
-import { KyrierArchitecture, ProjectVisual } from "../components/visuals";
+import { Arrow, Container, Label, Reveal, Rise, Status, delay } from "../components/ui";
+import { KyrierArchitecture, ProjectVisual, glow } from "../components/visuals";
 import NotFound from "./NotFound";
 
 export default function Project() {
@@ -15,12 +14,16 @@ export default function Project() {
 
   return (
     <>
-      <section className="pt-36 pb-16 md:pt-44">
+      <section className="relative isolate overflow-hidden pt-36 pb-14 md:pt-44 md:pb-16">
+        <div aria-hidden className={`absolute inset-x-0 top-0 -z-10 h-[90%] ${glow[p.slug]}`} />
         <Container>
-          <Link to="/#work" className="ulink text-[14px] text-muted hover:text-fg">← All work</Link>
-          <h1 className="arrive mt-10 text-[clamp(48px,8vw,104px)] leading-[0.98] font-medium tracking-[-0.05em]">{p.name}</h1>
-          <p className="arrive mt-8 max-w-[720px] text-[19px] leading-relaxed text-fg-2 md:text-[21px]" style={{ "--d": "0.08s" } as CSSProperties}>{p.summary}</p>
-          <dl className="arrive mt-12 grid gap-6 border-t border-line pt-8 text-[14px] sm:grid-cols-2 lg:grid-cols-4" style={{ "--d": "0.14s" } as CSSProperties}>
+          <div data-fade style={delay(0)} className="flex items-center justify-between gap-6 text-[14px]">
+            <Link to="/#work" className="ulink text-muted hover:text-fg">← All work</Link>
+            <span className="font-mono text-[12px] text-muted">{String(i + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>
+          </div>
+          <h1 aria-label={p.name} className="mt-12 text-[clamp(56px,10vw,136px)] leading-[0.92] font-medium tracking-[-0.055em]"><Rise text={p.name} /></h1>
+          <p data-fade style={delay(0.45)} className="mt-8 max-w-[720px] text-[19px] leading-relaxed text-fg-2 md:text-[21px]">{p.summary}</p>
+          <dl data-fade style={delay(0.55)} className="mt-12 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-line pt-8 text-[14px] lg:grid-cols-4">
             <div><dt className="text-muted">Role</dt><dd className="mt-2 text-fg-2">{p.role}</dd></div>
             <div><dt className="text-muted">Year</dt><dd className="mt-2 text-fg-2">{p.year}</dd></div>
             <div><dt className="text-muted">Status</dt><dd className="mt-2"><Status value={p.status} /></dd></div>
@@ -30,7 +33,7 @@ export default function Project() {
       </section>
 
       <Container>
-        <Reveal className="group"><ProjectVisual p={p} priority /></Reveal>
+        <div data-fade style={delay(0.65)} className="group"><ProjectVisual p={p} priority /></div>
         {concept && <p className="mt-4 font-mono text-[12px] text-muted">Product screens designed in code while the build is in progress.</p>}
       </Container>
 
@@ -40,7 +43,11 @@ export default function Project() {
             <Reveal><Label>Results</Label></Reveal>
             <dl className="mt-8 grid grid-cols-2 gap-y-10 border-t border-line pt-10 lg:grid-cols-4">
               {p.results.map(([n, label], k) => (
-                <Reveal key={label} delay={k * 0.05}><dt className="sr-only">{label}</dt><dd className="text-[clamp(36px,4.6vw,56px)] leading-none font-medium tracking-[-0.04em]">{n}</dd><p aria-hidden className="mt-3 max-w-[16ch] text-[14px] text-fg-2">{label}</p></Reveal>
+                <Reveal key={label} delay={k * 0.05}>
+                  <dt className="sr-only">{label}</dt>
+                  <dd className="text-[clamp(40px,5vw,64px)] leading-none font-medium tracking-[-0.045em]"><span className="sr-only">{n}</span><span aria-hidden data-count>{n}</span></dd>
+                  <p aria-hidden className="mt-3 max-w-[16ch] text-[14px] text-fg-2">{label}</p>
+                </Reveal>
               ))}
             </dl>
           </Container>
@@ -52,9 +59,9 @@ export default function Project() {
           <Reveal className="md:col-span-4"><Label>{p.builtTitle}</Label></Reveal>
           <ol className="md:col-span-8">
             {p.built.map((b, n) => (
-              <Reveal as="li" key={b.title} delay={n * 0.04} className="grid grid-cols-[3rem_1fr] gap-2 border-t border-line py-7 first:border-t-0 first:pt-0">
+              <Reveal as="li" key={b.title} className="grid grid-cols-[3rem_1fr] gap-2 border-t border-line py-8 first:border-t-0 first:pt-0">
                 <span className="font-mono text-[13px] text-muted">{String(n + 1).padStart(2, "0")}</span>
-                <div><h2 className="text-[20px] font-medium tracking-[-0.015em]">{b.title}</h2><p className="mt-2 leading-relaxed text-fg-2">{b.text}</p></div>
+                <div><h2 className="text-[22px] font-medium tracking-[-0.02em]">{b.title}</h2><p className="mt-2 leading-relaxed text-fg-2">{b.text}</p></div>
               </Reveal>
             ))}
           </ol>
@@ -64,8 +71,8 @@ export default function Project() {
       {p.slug === "kyrier" && (
         <section className="border-t border-line py-24 md:py-32">
           <Container>
-            <Reveal className="max-w-[640px]"><Label>Architecture</Label><h2 className="mt-4 text-[clamp(28px,3.6vw,40px)] leading-[1.15] font-medium tracking-[-0.03em]">One codebase, two runtimes, three services.</h2></Reveal>
-            <Reveal className="mt-12 overflow-x-auto rounded-[20px] border border-line bg-raised p-6 md:p-12"><KyrierArchitecture /></Reveal>
+            <Reveal className="max-w-[720px]"><Label>Architecture</Label><h2 className="mt-5 text-[clamp(32px,4.4vw,56px)] leading-[1.05] font-medium tracking-[-0.04em]">One codebase, two runtimes, <span className="serif">three services.</span></h2></Reveal>
+            <Reveal className="mt-12 overflow-x-auto rounded-[24px] border border-line bg-raised p-6 md:p-12"><KyrierArchitecture /></Reveal>
           </Container>
         </section>
       )}
@@ -74,8 +81,8 @@ export default function Project() {
         <Container className="grid gap-10 md:grid-cols-12 md:gap-16">
           <Reveal className="md:col-span-4"><Label>Hard problems</Label></Reveal>
           <div className="space-y-10 md:col-span-8">
-            {p.hard.map((h, n) => (
-              <Reveal key={h.title} delay={n * 0.04}><h2 className="text-[20px] font-medium tracking-[-0.015em]">{h.title}</h2><p className="mt-2 max-w-[620px] leading-relaxed text-fg-2">{h.text}</p></Reveal>
+            {p.hard.map((h) => (
+              <Reveal key={h.title}><h2 className="text-[22px] font-medium tracking-[-0.02em]">{h.title}</h2><p className="mt-2 max-w-[620px] leading-relaxed text-fg-2">{h.text}</p></Reveal>
             ))}
             <Reveal><p className="font-mono text-[12px] leading-relaxed text-muted">Stack: {p.stack.join(" · ")}</p></Reveal>
             {p.note && <Reveal><p className="max-w-[620px] border-l border-accent pl-4 text-[15px] leading-relaxed text-fg-2">{p.note}</p></Reveal>}
@@ -83,11 +90,12 @@ export default function Project() {
         </Container>
       </section>
 
-      <section className="border-t border-line py-20 md:py-28">
+      <section className="relative isolate overflow-hidden border-t border-line py-24 md:py-32">
+        <div aria-hidden className={`absolute inset-x-0 bottom-0 -z-10 h-full rotate-180 opacity-70 ${glow[next.slug]}`} />
         <Container>
-          <Link to={`/work/${next.slug}`} className="group flex items-end justify-between gap-6">
-            <div><Label>Next project</Label><p className="mt-4 text-[clamp(40px,6vw,72px)] leading-none font-medium tracking-[-0.045em] transition-colors group-hover:text-accent">{next.name}</p></div>
-            <Arrow className="mb-3 size-6 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+          <Link to={`/work/${next.slug}`} data-cursor-label="Next" className="group flex items-end justify-between gap-6">
+            <div><Label>Next project</Label><p className="mt-5 text-[clamp(48px,8vw,112px)] leading-[0.92] font-medium tracking-[-0.055em] transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-3">{next.name}</p></div>
+            <span className="mb-2 grid size-14 shrink-0 place-items-center rounded-full border border-line-strong transition-colors duration-300 group-hover:bg-fg group-hover:text-bg"><Arrow className="size-5" /></span>
           </Link>
         </Container>
       </section>

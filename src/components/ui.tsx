@@ -1,4 +1,22 @@
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
+
+// a delay for a CSS entrance (data-fade) or a reveal
+export const delay = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
+
+// Text whose letters rise out of a mask one after another. CSS only (index.css), so it never waits for a script.
+// `start` continues the count from text before it; `block` puts each word on its own line.
+// The parent heading carries the readable text in aria-label.
+export function Rise({ text, start = 0, block = false, className = "" }: { text: string; start?: number; block?: boolean; className?: string }) {
+  let i = start;
+  return text.split(" ").map((word, w) => (
+    <Fragment key={w}>
+      {w > 0 && " "}
+      <span aria-hidden className={`${block ? "mask" : "mask-i"} ${className}`}>
+        {[...word].map((c, k) => <span key={k} className="char" style={{ "--i": i++ } as CSSProperties}>{c}</span>)}
+      </span>
+    </Fragment>
+  ));
+}
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto w-full max-w-[1120px] px-[max(24px,env(safe-area-inset-left))] ${className}`}>{children}</div>;

@@ -12,11 +12,11 @@ export default function Resume() {
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div>
             <h1 className="text-[clamp(36px,5vw,52px)] leading-[1.05] font-medium tracking-[-0.04em]">{person.name}</h1>
-            <p className="mt-2 text-[18px] text-fg-2">{person.role} · {person.city}</p>
+            <p className="mt-2 text-[18px] text-fg-2 print:mt-1 print:text-[15px]">{person.role} · {person.city}</p>
           </div>
           <a href={person.cv} download data-noprint className="rounded-full bg-fg px-5 py-2.5 text-[14px] font-medium text-bg transition-opacity hover:opacity-85">Download PDF</a>
         </div>
-        <p className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-[14px] text-fg-2 print:mt-3">
+        <p className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-[14px] text-fg-2 print:mt-2 print:text-[12px]">
           <a href={`mailto:${person.email}`}>{person.email}</a>
           <a href={person.site}>{person.site.replace("https://", "")}</a>
           <a href={person.links.github}>github.com/mrchidubem</a>
@@ -29,7 +29,7 @@ export default function Resume() {
 
         <Block title="Experience">
           {jobs.map((e) => (
-            <div key={e.company} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6">
+            <div key={e.company} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6 print:grid-cols-[150px_1fr] print:gap-4">
               <p className="font-mono text-[13px] text-muted">{e.period}</p>
               <div><p className="font-medium">{e.role} · {e.company}</p><p className="mt-1 leading-relaxed text-fg-2">{e.text}</p></div>
             </div>
@@ -39,9 +39,9 @@ export default function Resume() {
         <Block title="Selected projects">
           <div className="space-y-4 print:space-y-2">
             {projects.map((p) => (
-              <div key={p.slug} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6">
+              <div key={p.slug} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6 print:grid-cols-[150px_1fr] print:gap-4">
                 <p className="font-mono text-[13px] text-muted">{p.year} · {p.status}</p>
-                <div><p className="font-medium">{p.name}{p.url && <span className="font-normal text-muted"> · {p.url.replace("https://", "")}</span>}</p><p className="mt-1 leading-relaxed text-fg-2">{p.line}</p><p className="mt-1 font-mono text-[12px] text-muted">{p.stack.join(" · ")}</p></div>
+                <div><p className="font-medium">{p.name}{p.url && <span className="font-normal text-muted"> · {p.url.replace("https://", "")}</span>}</p><p className="mt-1 leading-relaxed text-fg-2">{p.line}</p><p className="mt-1 font-mono text-[12px] text-muted print:hidden">{p.stack.join(" · ")}</p></div>
               </div>
             ))}
           </div>
@@ -49,17 +49,14 @@ export default function Resume() {
 
         <Block title="Education">
           {education.map((ed) => (
-            <div key={ed.name} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6">
-              <p className="font-mono text-[13px] text-muted">Education</p>
-              <div><p className="font-medium">{ed.name}</p><p className="mt-1 text-fg-2">{ed.text}</p></div>
-            </div>
+            <p key={ed.name}><span className="font-medium">{ed.name}</span><span className="text-fg-2"> · {ed.text}</span></p>
           ))}
         </Block>
 
         <Block title="Skills">
-          <dl className="grid gap-y-1.5 text-[14px]">
+          <dl className="grid gap-y-1.5 text-[14px] print:gap-y-1 print:text-[12px]">
             {toolbox.map(([group, items]) => (
-              <div key={group} className="flex gap-3"><dt className="w-44 shrink-0 text-muted">{group}</dt><dd className="text-fg-2">{items.join(", ")}</dd></div>
+              <div key={group} className="flex flex-col gap-0.5 sm:flex-row sm:gap-3 print:flex-row print:gap-3"><dt className="text-muted sm:w-48 sm:shrink-0 print:w-[150px]">{group}</dt><dd className="text-fg-2">{items.join(", ")}</dd></div>
             ))}
           </dl>
         </Block>
@@ -70,7 +67,7 @@ export default function Resume() {
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="mt-12 border-t border-line pt-8 break-inside-avoid print:mt-4 print:pt-3">
+    <div className="mt-12 border-t border-line pt-8 break-inside-avoid print:mt-3 print:pt-2.5">
       <Label className="mb-5 print:mb-2">{title}</Label>
       <div className="space-y-5 print:space-y-2.5">{children}</div>
     </div>

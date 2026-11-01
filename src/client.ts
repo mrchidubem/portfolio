@@ -1,62 +1,125 @@
-// The only script visitors download (about 1 KB): no framework runs in the browser. The pages are complete HTML
-// already; this adds the reveal on scroll, the copy button, the Lagos clock, the header state and the pointer light.
+// The only script every visitor runs. React rendered each page at build time and the scroll motion is CSS,
+// so this stays small. Extras load as their own files: desktop.ts with a mouse, aurora.ts once the page has loaded.
 import "./index.css";
 
+declare global { interface Window { __ready?: boolean; __glide?: (el: HTMLElement) => void } }
+window.__ready = true; // the page stops waiting (index.html shows everything if this script never arrives)
+
 const root = document.documentElement;
+const fine = matchMedia("(pointer: fine)").matches;
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// reveal on scroll
-const items = document.querySelectorAll<HTMLElement>("[data-reveal]");
-if (still || !("IntersectionObserver" in window)) items.forEach((el) => el.classList.add("in"));
-else {
-  const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-  items.forEach((el) => io.observe(el));
-}
-
-// header gets a backdrop once the page moves
-const header = document.querySelector("header");
-const onScroll = () => header?.toggleAttribute("data-scrolled", scrollY > 8);
-addEventListener("scroll", onScroll, { passive: true }); onScroll();
-
-// copy the email address, with a visible answer either way
-document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((btn) => btn.addEventListener("click", async () => {
-  const label = btn.textContent;
-  try { await navigator.clipboard.writeText(btn.dataset.copy!); btn.textContent = "Copied"; }
-  catch { btn.textContent = btn.dataset.copy!; }
-  setTimeout(() => (btn.textContent = label), 1800);
-}));
-
-// local time in Lagos
+// Lagos time, wherever the visitor is. Lagos is UTC+1 all year (no daylight saving), so plain arithmetic is exact
+// and skips the time-zone database, which costs a phone tens of milliseconds the first time.
 const clocks = document.querySelectorAll<HTMLElement>("[data-clock]");
-const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Lagos" });
-const tick = () => clocks.forEach((c) => (c.textContent = fmt.format(new Date())));
-if (clocks.length) { tick(); setInterval(tick, 30_000); }
+const two = (n: number) => String(n).padStart(2, "0");
+const tick = () => { const t = new Date(Date.now() + 3_600_000); clocks.forEach((c) => (c.textContent = `${two(t.getUTCHours())}:${two(t.getUTCMinutes())}`)); };
+if (clocks.length) { tick(); setInterval(tick, 15_000); }
 
-// a soft light that follows the pointer (desktop only), drawn once per frame at most
-const spot = document.querySelector<HTMLElement>(".spot");
-if (spot && !still && matchMedia("(pointer: fine)").matches) {
-  let frame = 0;
-  addEventListener("pointermove", (e) => {
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => { spot.style.setProperty("--x", e.clientX + "px"); spot.style.setProperty("--y", e.clientY + "px"); });
-  }, { passive: true });
+// the header turns to glass once the page moves (not read at start: that would force an early layout;
+// a page restored mid-scroll fires a scroll event anyway)
+const header = document.querySelector("header");
+addEventListener("scroll", () => header?.toggleAttribute("data-scrolled", scrollY > 8), { passive: true });
+
+// copy the email address
+for (const b of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+  const label = b.textContent;
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy!); b.textContent = "Copied"; }
+    catch { b.textContent = b.dataset.copy!; }
+    setTimeout(() => (b.textContent = label), 2000);
+  });
 }
 
-// dark (default) or light, remembered on this device
-document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
-  const light = root.dataset.theme !== "light";
-  if (light) root.dataset.theme = "light"; else delete root.dataset.theme;
-  try { localStorage.setItem("theme", light ? "light" : "dark"); } catch { /* private mode: the choice lasts this visit */ }
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", light ? "#fbfbfa" : "#08090a");
+// links to a part of this page glide there (desktop.ts swaps in its smooth scroll)
+document.addEventListener("click", (e) => {
+  const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"], a[href^="/#"]');
+  const id = a?.getAttribute("href")!.split("#")[1];
+  const target = id && id !== "main" && location.pathname === "/" ? document.getElementById(id) : null;
+  if (!target) return;
+  e.preventDefault();
+  if (window.__glide) window.__glide(target);
+  else target.scrollIntoView({ behavior: still ? "auto" : "smooth" });
+  history.pushState(null, "", `#${id}`);
 });
 
-// the phone tab bar lights the section you are reading (on the résumé page, the Résumé tab)
-const tabLinks = document.querySelectorAll<HTMLAnchorElement>("[data-tab]");
-const mark = (id: string) => tabLinks.forEach((a) => a.setAttribute("aria-current", String(a.dataset.tab === id)));
-if (location.pathname.startsWith("/resume")) mark("resume");
-else if (location.pathname === "/" && "IntersectionObserver" in window) {
-  const sections = ["work", "about", "contact"].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-  const seen = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) mark(e.target.id); }), { rootMargin: "-45% 0px -50% 0px" });
-  sections.forEach((s) => seen.observe(s));
+// phone tab bar: the tab for the part of the page on screen is lit
+const tabs = [...document.querySelectorAll<HTMLAnchorElement>("[data-tab]")];
+const light = (id: string) => tabs.forEach((t) => t.setAttribute("aria-current", String(t.dataset.tab === id)));
+if (location.pathname.startsWith("/resume")) light("resume");
+else if (location.pathname === "/") {
+  const tabFor: Record<string, string> = { work: "work", about: "about", capabilities: "about", experience: "about", contact: "contact" };
+  let current = "";
+  const seen = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const id = tabFor[e.target.id];
+      if (e.isIntersecting) current = id; else if (current === id) current = "";
+    }
+    light(current);
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  Object.keys(tabFor).forEach((id) => { const el = document.getElementById(id); if (el) seen.observe(el); });
 }
 
+// where the browser cannot link motion to the scroll itself, blocks fade in as they arrive
+if (!still && !CSS.supports("animation-timeline: view()")) {
+  const arrive = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.setAttribute("data-in", ""); arrive.unobserve(e.target); }
+  }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll("[data-reveal]").forEach((el) => arrive.observe(el));
+}
+
+// Results count up to their true value when they come into view. The real number is already in the page;
+// a number that is on screen from the start is left alone. (The observer reports positions after layout,
+// so nothing here forces the browser to lay the page out early.)
+const counters = document.querySelectorAll<HTMLElement>("[data-count]");
+if (!still && counters.length) {
+  const shown = (n: number, commas: boolean) => (commas ? n.toLocaleString("en-US") : String(n));
+  const parse = (el: HTMLElement) => {
+    const [, digits, rest] = el.textContent!.match(/^([\d,]+)(.*)$/) ?? [];
+    return digits ? { end: Number(digits.replaceAll(",", "")), rest, commas: digits.includes(",") } : null;
+  };
+  const targets = new Map<Element, NonNullable<ReturnType<typeof parse>>>();
+  const run = (el: Element) => {
+    const { end, rest, commas } = targets.get(el)!, t0 = performance.now();
+    const frame = (now: number) => {
+      const k = Math.min(1, (now - t0) / 1600);
+      el.textContent = shown(Math.round(end * (1 - (1 - k) ** 3)), commas) + rest;
+      if (k < 1) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  };
+  const seen = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!targets.has(e.target)) { // first report: decide whether this number will count up
+        const t = parse(e.target as HTMLElement);
+        if (!t || e.isIntersecting) { seen.unobserve(e.target); continue; }
+        targets.set(e.target, t);
+        e.target.textContent = shown(0, t.commas) + t.rest;
+      } else if (e.isIntersecting && e.intersectionRatio >= 0.6) { seen.unobserve(e.target); run(e.target); }
+    }
+  }, { threshold: [0, 0.6] });
+  counters.forEach((el) => seen.observe(el));
+}
+
+// cards whose border lights up under the pointer
+if (fine) {
+  for (const card of document.querySelectorAll<HTMLElement>("[data-spot]")) {
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  }
+}
+
+// with a mouse: smooth scrolling, the cursor, magnetic buttons
+if (fine && !still) import("./desktop");
+
+// the hero's light field starts once the page has finished loading, unless the visitor saves data
+const canvas = document.querySelector<HTMLCanvasElement>("[data-aurora]");
+const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+if (canvas && !still && !saveData) {
+  const go = () => import("./aurora").then((m) => m.aurora(canvas, fine));
+  const idle = () => ("requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 2000 }) : setTimeout(go, 300));
+  if (document.readyState === "complete") idle(); else addEventListener("load", idle, { once: true });
+}

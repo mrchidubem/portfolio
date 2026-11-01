@@ -9,9 +9,18 @@ const tint: Record<Project["slug"], string> = {
   beacon: "bg-[linear-gradient(140deg,#160f24_0%,#4a2a86_100%)]",
 };
 
-export function ProjectVisual({ p, priority = false }: { p: Project; priority?: boolean }) {
+// the soft coloured light at the top of each case page, in the project's own colour
+export const glow: Record<Project["slug"], string> = {
+  kyrier: "bg-[radial-gradient(55%_75%_at_75%_0%,rgb(46_92_255/0.34),transparent_70%)]",
+  "world-book": "bg-[radial-gradient(55%_75%_at_75%_0%,rgb(214_140_40/0.30),transparent_70%)]",
+  ajo: "bg-[radial-gradient(55%_75%_at_75%_0%,rgb(16_185_129/0.26),transparent_70%)]",
+  beacon: "bg-[radial-gradient(55%_75%_at_75%_0%,rgb(139_92_246/0.32),transparent_70%)]",
+};
+
+// `fill` makes the picture fill its parent (the stacked cards on the home page); otherwise it keeps its own shape
+export function ProjectVisual({ p, priority = false, fill = false }: { p: Project; priority?: boolean; fill?: boolean }) {
   return (
-    <div className={`relative aspect-[16/11] overflow-hidden rounded-[20px] border border-line ${tint[p.slug]}`}>
+    <div className={`overflow-hidden ${fill ? "absolute inset-0" : "relative aspect-[16/11] rounded-[20px] border border-line"} ${tint[p.slug]}`}>
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(80%_60%_at_80%_0%,rgb(255_255_255/0.14),transparent_60%)]" />
       {p.slug === "kyrier" && <Shot src="/img/kyrier-signin.webp" w={1190} h={814} alt="Kyrier's sign-in screen, with Google, Outlook, SMTP and Zoho joining into one inbox." priority={priority} />}
       {p.slug === "world-book" && <Shot src="/img/worldbook-reader.webp" w={2880} h={1800} alt="The World Book reader in a browser: the contents panel on the left, the book on the right, search at the top." priority={priority} />}
@@ -51,7 +60,7 @@ function AjoScreen() {
               <li key={m.n} className="flex items-center gap-[0.7em] border-b border-[#f0f0f2] px-[1.4em] py-[0.65em]">
                 <span className="grid size-[2em] place-items-center rounded-full text-[0.8em] font-semibold text-white" style={{ background: m.c }}>{m.n[0]}</span>
                 <span className="font-medium">{m.n}</span>
-                <span className={`ml-auto rounded-full px-[0.6em] py-[0.15em] text-[0.8em] font-semibold ${m.paid ? "bg-[#e7f6f0] text-[#0f9d76]" : "bg-[#fdf3e2] text-[#b26b00]"}`}>{m.paid ? "Paid" : "Due"}</span>
+                <span className={`ml-auto rounded-full px-[0.6em] py-[0.15em] text-[0.8em] font-semibold ${m.paid ? "bg-[#e7f6f0] text-[#0a7a5b]" : "bg-[#fdf3e2] text-[#8a5200]"}`}>{m.paid ? "Paid" : "Due"}</span>
               </li>
             ))}
           </ul>
@@ -78,7 +87,7 @@ function BeaconScreen() {
       </div>
       <div className="p-[1.6em] pr-[14%]">
         <div className="flex items-center justify-between"><p className="text-[1.3em] font-semibold">Shop status</p><span className="rounded-[0.4em] border border-[#e5e5e5] px-[0.8em] py-[0.3em] text-[0.85em]">Subscribe</span></div>
-        <div className="mt-[1em] rounded-[0.6em] bg-[#10b981] px-[1em] py-[0.8em] font-semibold text-white">All systems operational</div>
+        <div className="mt-[1em] rounded-[0.6em] bg-[#047857] px-[1em] py-[0.8em] font-semibold text-white">All systems operational</div>
         {[["Shop API", "99.95%"], ["Checkout", "100%"]].map(([name, up], row) => (
           <div key={name} className="mt-[1.2em]">
             <div className="mb-[0.4em] flex justify-between text-[0.9em]"><span className="font-medium">{name}</span><span className="text-[#6b7280]">{up} uptime</span></div>

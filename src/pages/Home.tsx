@@ -1,32 +1,77 @@
 import type { CSSProperties } from "react";
 import { Link } from "react-router";
 import { capabilities, education, experience, person, projects } from "../data";
-import { Arrow, Container, Label, Reveal, Status } from "../components/ui";
+import { Arrow, Container, Label, Rise, Status, delay } from "../components/ui";
 import { ProjectVisual } from "../components/visuals";
 import { Mark } from "../components/icons";
 
-const delay = (d: number) => ({ "--d": `${d}s` }) as CSSProperties;
+const display = "font-medium tracking-[-0.05em]";
+const two = (n: number) => String(n).padStart(2, "0");
 
 function Hero() {
   return (
-    <section className="pt-40 pb-28 md:pt-52 md:pb-36">
+    <section data-hero className="relative isolate flex min-h-svh flex-col overflow-hidden">
+      {/* the light field is a WebGL shader (aurora.ts); this gradient shows before it starts and wherever WebGL is missing */}
+      <div aria-hidden className="absolute inset-0 -z-20 bg-[radial-gradient(70%_60%_at_80%_15%,rgb(108_76_255/0.30),transparent_65%),radial-gradient(50%_45%_at_95%_70%,rgb(255_122_60/0.16),transparent_65%),radial-gradient(60%_50%_at_30%_30%,rgb(30_34_110/0.35),transparent_70%)]" />
+      <canvas data-aurora aria-hidden className="absolute inset-0 -z-10 size-full" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-bg" />
+
+      <Container className="flex flex-1 flex-col pt-28 pb-28 md:pb-12">
+        <div data-hero-inner className="flex flex-1 flex-col justify-end">
+          <div className="grid items-end gap-10 lg:grid-cols-[1fr_auto] lg:gap-14">
+            <div>
+              <p data-fade style={delay(0.05)} className="flex items-center gap-3 font-mono text-[12px] tracking-[0.14em] text-fg-2 uppercase">
+                <img src="/img/joseph-avatar.webp" alt="" width={144} height={144} className="size-9 rounded-full object-cover ring-1 ring-line-strong lg:hidden" />
+                <span>{person.role} <span className="text-muted">/</span> Lagos<span className="hidden sm:inline">, Nigeria</span></span>
+              </p>
+              <h1 aria-label={person.name} className={`mt-6 text-[clamp(64px,17.5vw,124px)] leading-[0.88] lg:text-[clamp(104px,10.6vw,158px)] ${display}`}>
+                <Rise text="Joseph" block /> <Rise text="Chidubem" start={6} block /> <Rise text="Okafor" start={14} block className="serif" />
+              </h1>
+            </div>
+            <div data-fade style={delay(0.75)} className="hidden lg:block">
+              <figure data-tilt className="relative w-[290px] overflow-hidden rounded-[28px] border border-line-strong bg-raised shadow-[0_50px_120px_-30px_rgb(0_0_0/0.95)] xl:w-[320px]">
+                <img src={person.photo} alt={`Portrait of ${person.name}`} width={460} height={460} className="aspect-[4/5] w-full object-cover object-[72%_50%]" fetchPriority="high" />
+                <figcaption className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-bg/60 px-4 py-3 text-[13px] backdrop-blur-xl">
+                  <span className="flex items-center gap-2.5"><span className="live-dot size-2 shrink-0 rounded-full bg-live" />Open to roles and freelance</span>
+                  <span className="font-mono text-[12px] text-fg-2" data-clock>--:--</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div className="mt-10 grid items-end gap-7 border-t border-white/10 pt-7 md:mt-14 md:grid-cols-[1fr_auto] md:pt-8">
+            <p data-fade style={delay(0.85)} className="max-w-[540px] text-[17px] leading-relaxed text-fg-2 md:text-[19px]">
+              I design products and build the <span className="serif text-[1.12em] text-fg">systems</span> behind them. Today I build the backend of Kyrier at Yuniq Technologies, on Cloudflare Workers and Node.
+            </p>
+            <div data-fade style={delay(0.95)} className="flex flex-wrap gap-3">
+              <a href="#work" data-magnetic className="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3.5 text-[15px] font-medium text-bg">View work <Arrow className="rotate-135" /></a>
+              <a href={person.cv} download data-magnetic className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.05] px-6 py-3.5 text-[15px] font-medium backdrop-blur-md">Download CV</a>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+// The statement lights up word by word as it scrolls past (index.css): each word gets its own slice of the
+// scroll, from --a to --b. *word* is set in the serif.
+const statement = "I like owning a feature from the first screen in *Figma* to the last row in the *database,* and making it fast, safe and simple to change.";
+
+function Statement() {
+  const words = statement.split(" ");
+  const slice = 34 / words.length;
+  return (
+    <section className="py-28 md:py-44">
       <Container>
-        <div className="arrive flex items-center gap-3" style={delay(0)}>
-          <img src="/img/joseph-avatar.webp" alt="" width={144} height={144} className="size-9 rounded-full object-cover ring-1 ring-line-strong" />
-          <p className="text-[15px] text-fg-2">{person.name} <span className="text-muted">· {person.role}</span></p>
-        </div>
-        <h1 className="arrive mt-10 max-w-[15ch] text-[clamp(44px,7.2vw,92px)] leading-[1.02] font-medium tracking-[-0.045em]" style={delay(0.06)}>
-          I design products and build the <span className="serif text-[1.08em]">systems</span> behind them.
-        </h1>
-        <p className="arrive mt-9 max-w-[580px] text-[18px] leading-relaxed text-fg-2 md:text-[19px]" style={delay(0.14)}>
-          {person.years} years of shipping for the web. Today I build the backend of Kyrier, a unified email platform at Yuniq Technologies, on services that run on Cloudflare Workers and Node from one codebase.
+        <Label>How I work</Label>
+        <p data-words className={`mt-8 max-w-[21ch] text-[clamp(34px,5.5vw,80px)] leading-[1.05] ${display}`}>
+          {words.map((w, i) => (
+            <span key={i} className={`word ${w.startsWith("*") ? "serif" : ""}`} style={{ "--a": `${(18 + i * slice).toFixed(2)}%`, "--b": `${(18 + (i + 1.6) * slice).toFixed(2)}%` } as CSSProperties}>
+              {w.replaceAll("*", "")}{" "}
+            </span>
+          ))}
         </p>
-        <div className="arrive mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 text-[15px]" style={delay(0.22)}>
-          <a href="#work" className="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 font-medium text-bg transition-opacity hover:opacity-85">Selected work</a>
-          <a href={`mailto:${person.email}`} className="ulink text-fg-2 hover:text-fg">{person.email}</a>
-          <a href="/resume" className="ulink text-fg-2 hover:text-fg">Résumé</a>
-          <span className="inline-flex items-center gap-2.5 text-muted"><span className="live-dot size-2 rounded-full bg-live" />{person.city} · <span data-clock>--:--</span></span>
-        </div>
       </Container>
     </section>
   );
@@ -34,52 +79,116 @@ function Hero() {
 
 function Work() {
   return (
-    <section id="work" className="border-t border-line py-24 md:py-32">
+    <section id="work" className="later pt-8 pb-16 md:pt-12 md:pb-24">
       <Container>
-        <Reveal className="mb-14 flex items-end justify-between gap-6 md:mb-20">
-          <div><Label>Selected work</Label><h2 className="mt-4 text-[clamp(32px,4.4vw,52px)] leading-[1.05] font-medium tracking-[-0.035em]">Things I have built</h2></div>
-          <span className="font-mono text-[13px] text-muted">{String(projects.length).padStart(2, "0")}</span>
-        </Reveal>
-        <ol className="space-y-24 md:space-y-32">
+        <div data-reveal className="mb-10 flex items-end justify-between gap-6 md:mb-14">
+          <div><Label>Selected work · 2026</Label><h2 className={`mt-5 text-[clamp(44px,6.4vw,92px)] leading-[0.95] ${display}`}>Recent <span className="serif">projects</span></h2></div>
+          <span className="pb-2 font-mono text-[13px] text-muted">({two(projects.length)})</span>
+        </div>
+        {/* Each card sticks a little lower than the one before, so they stack like a deck as you scroll.
+            A card's own scroll timeline is --s{i}; the card before it shrinks back along it (index.css). */}
+        <div data-stacks>
           {projects.map((p, i) => (
-            <Reveal as="li" key={p.slug}>
-              <Link to={`/work/${p.slug}`} className="group grid items-center gap-8 md:grid-cols-12 md:gap-12">
-                <div className={`md:col-span-7 ${i % 2 ? "md:order-2" : ""}`}><ProjectVisual p={p} priority={i === 0} /></div>
-                <div className={`md:col-span-5 ${i % 2 ? "md:order-1" : ""}`}>
-                  <div className="flex items-center gap-4 font-mono text-[12px] text-muted"><span>{String(i + 1).padStart(2, "0")}</span><span className="h-px w-8 bg-line-strong" /><span>{p.year}</span></div>
-                  <h3 className="mt-5 text-[34px] leading-tight font-medium tracking-[-0.03em]">{p.name}</h3>
-                  <p className="mt-3 text-[17px] leading-relaxed text-fg-2">{p.line}</p>
-                  <dl className="mt-7 space-y-2.5 border-t border-line pt-6 text-[14px]">
-                    <div className="flex gap-4"><dt className="w-16 shrink-0 text-muted">Role</dt><dd className="text-fg-2">{p.role}</dd></div>
-                    <div className="flex gap-4"><dt className="w-16 shrink-0 text-muted">Status</dt><dd><Status value={p.status} /></dd></div>
-                  </dl>
-                  <span className="mt-8 inline-flex items-center gap-2 text-[15px] font-medium transition-colors group-hover:text-accent">Read the case study <Arrow className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
+            <article key={p.slug} data-stack data-next={i < projects.length - 1 ? "" : undefined} className="sticky mb-5 md:mb-8"
+              style={{ top: `${88 + i * 14}px`, ...(i > 0 && { "--self": `--s${i}` }), ...(i < projects.length - 1 && { "--next": `--s${i + 1}` }) } as CSSProperties}>
+              <Link to={`/work/${p.slug}`} data-cursor-label="View" data-stack-inner className="group relative grid origin-top overflow-hidden rounded-[28px] border border-line-strong bg-raised shadow-[0_-24px_70px_-30px_rgb(0_0_0/0.95)] md:h-[min(640px,calc(100svh-150px))] md:grid-cols-[0.9fr_1.1fr]">
+                <div className="flex flex-col justify-between gap-8 p-6 md:p-10">
+                  <div className="flex items-center justify-between font-mono text-[12px] text-muted"><span>{two(i + 1)} / {two(projects.length)}</span><Status value={p.status} /></div>
+                  <div>
+                    <h3 className={`text-[clamp(40px,5.4vw,80px)] leading-[0.92] ${display}`}>{p.name}</h3>
+                    <p className="mt-4 max-w-[40ch] text-[16px] leading-relaxed text-fg-2 md:mt-5 md:text-[17px]">{p.line}</p>
+                  </div>
+                  <div className="flex items-end justify-between gap-6">
+                    <p className="max-w-[32ch] font-mono text-[12px] leading-relaxed text-muted">{p.stack.slice(0, 5).join(" · ")}</p>
+                    <span className="grid size-12 shrink-0 place-items-center rounded-full border border-line-strong transition-colors duration-300 group-hover:bg-fg group-hover:text-bg"><Arrow /></span>
+                  </div>
                 </div>
+                <div className="relative -order-1 aspect-[16/10] overflow-hidden md:order-none md:aspect-auto"><ProjectVisual p={p} fill priority={i === 0} /></div>
+                <span data-shade aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-bg opacity-0" />
               </Link>
-            </Reveal>
+            </article>
           ))}
-        </ol>
+        </div>
       </Container>
     </section>
   );
 }
 
-function About() {
+function Marquee() {
+  const words = ["Backend", "APIs", "Data", "Queues", "Cloud", "Reliability", "Design", "Security"];
   return (
-    <section id="about" className="border-t border-line py-24 md:py-32">
-      <Container className="grid gap-12 md:grid-cols-12 md:gap-16">
-        <Reveal className="md:col-span-4">
-          <Label>About</Label>
-          <img src={person.photo} alt={`Portrait of ${person.name}`} width={460} height={460} loading="lazy" className="mt-6 aspect-[4/5] w-full max-w-[320px] rounded-[18px] object-cover object-[72%_50%] ring-1 ring-line" />
-        </Reveal>
-        <Reveal className="md:col-span-8 md:pt-10" delay={0.08}>
-          <h2 className="text-[clamp(28px,3.6vw,42px)] leading-[1.15] font-medium tracking-[-0.03em]">I like owning a feature from the first screen to the last row in the database.</h2>
-          <div className="mt-8 space-y-5 text-[17px] leading-relaxed text-fg-2">
-            <p>I'm Joseph, a full-stack engineer in Lagos. I design in Figma, build interfaces in React, and spend most of my days on the backend: APIs, data, queues, and services at the edge.</p>
-            <p>I trained in software engineering at ALX, from C and memory up to Python, Linux and DevOps, and in full-stack development at PLP Academy. At Yuniq Technologies I build the backend of Kyrier on Cloudflare Workers and Node.</p>
-            <p>When something breaks, I find the first step that fails and fix the cause, not the symptom. I also write down how things really work: The World Book is the 631-page field guide I use on every project.</p>
+    <div aria-hidden className="later overflow-hidden py-14 [contain-intrinsic-size:auto_300px] md:py-20">
+      <div data-marquee className={`flex w-max animate-marquee items-center text-[clamp(56px,9vw,136px)] leading-[1.1] ${display}`}>
+        {[0, 1].map((half) => (
+          <div key={half} className="flex shrink-0 items-center">
+            {words.map((w, i) => (
+              <span key={w} className="flex items-center">
+                <span className={i % 2 ? "serif pr-[0.08em] text-fg" : "stroke"}>{w}</span>
+                <span className="mx-[0.4em] size-[0.14em] rounded-full bg-accent" />
+              </span>
+            ))}
           </div>
-        </Reveal>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function About() {
+  const facts = [["Based in", person.city], ["Experience", `${person.years} years`], ["Focus", "Backend, cloud and data"], ["Studied", "Electronic Engineering, UNN"]];
+  return (
+    <section id="about" className="later py-28 md:py-40">
+      <Container className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5">
+          <div data-reveal className="overflow-hidden rounded-[28px] border border-line-strong bg-raised lg:sticky lg:top-28">
+            <img src={person.photo} alt={`Portrait of ${person.name}`} width={460} height={460} loading="lazy" className="aspect-[4/3] w-full object-cover object-[72%_30%] lg:hidden" />
+            <div className="flex items-center gap-4 border-b border-line p-6">
+              <img src="/img/joseph-avatar.webp" alt="" width={144} height={144} loading="lazy" className="hidden size-14 rounded-full object-cover ring-1 ring-line-strong lg:block" />
+              <div><p className="text-[17px] font-medium">{person.name}</p><p className="text-[14px] text-fg-2">{person.role}</p></div>
+            </div>
+            <dl className="grid grid-cols-2">
+              {facts.map(([k, v], i) => (
+                <div key={k} className={`p-6 ${i % 2 === 0 ? "border-r border-line" : ""} ${i < 2 ? "border-b border-line" : ""}`}><dt className="text-[13px] text-muted">{k}</dt><dd className="mt-1.5 text-[15px] leading-snug">{v}</dd></div>
+              ))}
+            </dl>
+            <div className="flex items-center justify-between gap-4 border-t border-line p-6 text-[14px]">
+              <span className="flex items-center gap-2.5 text-fg-2"><span className="live-dot size-2 shrink-0 rounded-full bg-live" />Open to roles and freelance</span>
+              <span className="font-mono text-[13px] whitespace-nowrap text-muted">Lagos <span data-clock>--:--</span></span>
+            </div>
+          </div>
+        </div>
+        <div className="lg:col-span-7">
+          <div data-reveal><Label>About</Label><h2 className={`mt-5 text-[clamp(44px,6.4vw,92px)] leading-[0.95] ${display}`}>From circuits to the <span className="serif">cloud</span></h2></div>
+          <div data-reveal className="mt-10 space-y-6 text-[18px] leading-relaxed text-fg-2">
+            <p>I'm Joseph, a full-stack engineer in Lagos with {person.years} years of building for the web. I studied Electronic Engineering at the University of Nigeria, Nsukka, then trained in software engineering at ALX and in full-stack development at PLP Academy.</p>
+            <p>I worked on Community Shield at International Justice Mission, built web applications at Chemical and Allied Products (CAP), and today I build the backend of Kyrier at Yuniq Technologies.</p>
+            <p>When something breaks, I trace it to the first step that fails and fix the cause, not the symptom. And I write down what I learn: <Link to="/work/world-book" className="ulink text-fg">The World Book</Link>, my 631-page field guide, holds 448 checks, 330 of them proven by running them live.</p>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function Capabilities() {
+  const span = (i: number) => (i === 0 ? "md:col-span-2" : i === capabilities.length - 1 ? "lg:col-span-2" : "");
+  return (
+    <section id="capabilities" className="later py-24 md:py-32">
+      <Container>
+        <div data-reveal className="mb-12 md:mb-16"><Label>Capabilities</Label><h2 className={`mt-5 text-[clamp(44px,6.4vw,92px)] leading-[0.95] ${display}`}>What I bring to a <span className="serif">team</span></h2></div>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {capabilities.map((c, i) => (
+            <article key={c.title} data-reveal data-spot className={`spot-card flex flex-col rounded-[24px] border border-line bg-raised p-7 md:p-8 ${span(i)}`}>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-4 text-fg-2">{c.marks.map((m) => <Mark key={m} name={m} size={22} />)}</div>
+                <span className="font-mono text-[12px] text-muted">{two(i + 1)}</span>
+              </div>
+              <h3 className="mt-10 text-[24px] font-medium tracking-[-0.025em]">{c.title}</h3>
+              <p className="mt-2 max-w-[46ch] text-[15px] leading-relaxed text-fg-2">{c.text}</p>
+              <ul className="mt-auto flex flex-wrap gap-2 pt-8">{c.tools.map((t) => <li key={t} className="rounded-full border border-line bg-white/[0.02] px-3 py-1 text-[12px] text-fg-2">{t}</li>)}</ul>
+            </article>
+          ))}
+        </div>
       </Container>
     </section>
   );
@@ -88,25 +197,25 @@ function About() {
 function Experience() {
   const jobs = experience.filter((e) => !e.todo);
   return (
-    <section id="experience" className="border-t border-line py-24 md:py-32">
+    <section id="experience" className="later py-24 md:py-32">
       <Container>
-        <Reveal><Label>Experience</Label></Reveal>
-        <ul className="mt-10">
+        <div data-reveal className="mb-12 md:mb-16"><Label>Experience</Label><h2 className={`mt-5 text-[clamp(44px,6.4vw,92px)] leading-[0.95] ${display}`}>Where I have <span className="serif">worked</span></h2></div>
+        <ol className="border-b border-line">
           {jobs.map((e) => (
-            <Reveal as="li" key={e.company} className="grid gap-3 border-t border-line py-8 md:grid-cols-12 md:gap-8">
-              <p className="font-mono text-[13px] text-muted md:col-span-3 md:pt-1">{e.period}</p>
-              <div className="md:col-span-9">
-                <h3 className="text-[20px] font-medium tracking-[-0.015em]">{e.role} <span className="text-muted">· {e.company}</span></h3>
-                <p className="mt-3 max-w-[640px] leading-relaxed text-fg-2">{e.text}</p>
-                {e.stack.length > 0 && <p className="mt-4 font-mono text-[12px] text-muted">{e.stack.join("  ·  ")}</p>}
+            <li key={e.company} data-reveal className="group grid gap-3 border-t border-line py-9 md:grid-cols-12 md:gap-8 md:py-11">
+              <span className="font-mono text-[13px] text-muted md:col-span-2 md:pt-3">{e.period}<span className="md:hidden"> · {e.role}</span></span>
+              <div className="md:col-span-7">
+                <h3 className="text-[clamp(28px,3.4vw,46px)] leading-[1.05] font-medium tracking-[-0.035em] transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-2">{e.company}</h3>
+                <p className="mt-3 max-w-[56ch] leading-relaxed text-fg-2">{e.text}</p>
               </div>
-            </Reveal>
+              <span className="hidden text-[15px] text-fg-2 md:col-span-3 md:block md:pt-3 md:text-right">{e.role}</span>
+            </li>
           ))}
+        </ol>
+        <div data-reveal className="mt-16"><Label>Education</Label></div>
+        <ul className="mt-6 grid gap-4 md:grid-cols-3">
           {education.map((ed) => (
-            <Reveal as="li" key={ed.name} className="grid gap-3 border-t border-line py-8 md:grid-cols-12 md:gap-8">
-              <p className="font-mono text-[13px] text-muted md:col-span-3 md:pt-1">Education</p>
-              <div className="md:col-span-9"><h3 className="text-[20px] font-medium tracking-[-0.015em]">{ed.name}</h3><p className="mt-2 text-fg-2">{ed.text}</p></div>
-            </Reveal>
+            <li key={ed.name} data-reveal className="rounded-[20px] border border-line bg-raised p-6"><h3 className="text-[18px] font-medium tracking-[-0.02em]">{ed.name}</h3><p className="mt-2 text-[14px] leading-relaxed text-fg-2">{ed.text}</p></li>
           ))}
         </ul>
       </Container>
@@ -114,52 +223,31 @@ function Experience() {
   );
 }
 
-function Capabilities() {
-  // the core card and the last card span two columns, so seven cards fill three full rows
-  const wide = (i: number) => (i === 0 || i === capabilities.length - 1 ? "lg:col-span-2" : "");
-  return (
-    <section id="capabilities" className="border-t border-line py-24 md:py-32">
-      <Container>
-        <Reveal className="mb-14 max-w-[640px]"><Label>Capabilities</Label><h2 className="mt-4 text-[clamp(32px,4.4vw,52px)] leading-[1.05] font-medium tracking-[-0.035em]">What I bring to a team</h2></Reveal>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {capabilities.map((c, i) => (
-            <Reveal as="article" key={c.title} delay={(i % 3) * 0.05} className={`flex flex-col rounded-[20px] border border-line bg-raised p-7 transition-colors duration-300 hover:border-line-strong ${wide(i)}`}>
-              <div className="flex items-center gap-3.5 text-muted">{c.marks.map((m) => <Mark key={m} name={m} />)}</div>
-              <h3 className="mt-7 text-[19px] font-medium tracking-[-0.015em]">{c.title}</h3>
-              <p className="mt-2 max-w-[46ch] text-[15px] leading-relaxed text-fg-2">{c.text}</p>
-              <ul className="mt-auto flex flex-wrap gap-x-4 gap-y-1.5 pt-7 font-mono text-[12px] text-muted">{c.tools.map((t) => <li key={t}>{t}</li>)}</ul>
-            </Reveal>
-          ))}
-        </div>
-      </Container>
-    </section>
-  );
-}
-
 function Contact() {
+  const socials = [["GitHub", person.links.github], ["LinkedIn", person.links.linkedin], ["X", person.links.x], ["Résumé", "/resume"]];
   return (
-    <section id="contact" className="border-t border-line py-28 md:py-40">
+    <section id="contact" className="later relative isolate overflow-hidden pt-28 pb-24 [contain-intrinsic-size:auto_900px] md:pt-44 md:pb-32">
+      <div aria-hidden className="absolute -bottom-48 left-1/2 -z-10 h-[560px] w-[1200px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(139_108_255/0.26),rgb(255_138_76/0.10)_55%,transparent)] blur-2xl" />
       <Container>
-        <Reveal>
-          <Label>Contact</Label>
-          <h2 className="mt-6 max-w-[14ch] text-[clamp(40px,6.4vw,84px)] leading-[1.02] font-medium tracking-[-0.045em]">Have something worth <span className="serif">building?</span></h2>
-          <p className="mt-8 max-w-[520px] text-[18px] leading-relaxed text-fg-2">I'm open to new opportunities and select projects. The best way to reach me is email; I reply to every message.</p>
-          <div className="mt-12 flex flex-wrap items-center gap-4">
-            <a href={`mailto:${person.email}`} className="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3.5 text-[16px] font-medium text-bg transition-opacity hover:opacity-85">{person.email}</a>
-            <a href={person.cv} download className="rounded-full border border-line-strong px-5 py-3.5 text-[15px] text-fg-2 transition-colors hover:border-fg-2 hover:text-fg">Download CV</a>
-            <button type="button" data-copy={person.email} className="rounded-full border border-line-strong px-5 py-3.5 text-[15px] text-fg-2 transition-colors hover:border-fg-2 hover:text-fg">Copy email</button>
+        <Label>Contact</Label>
+        <h2 data-reveal className="mt-8 text-[clamp(56px,10.5vw,168px)] leading-[0.88] font-medium tracking-[-0.06em]">Have something<br />worth <span className="serif">building?</span></h2>
+        <div data-reveal className="mt-14 flex flex-col gap-8 border-t border-line pt-10 md:flex-row md:items-end md:justify-between">
+          <p className="max-w-[420px] text-[18px] leading-relaxed text-fg-2">Open to full-time roles and freelance projects. Email is the best way to reach me.</p>
+          <div className="grid gap-3 sm:flex sm:items-center">
+            <a href={`mailto:${person.email}`} data-magnetic className="rounded-full bg-fg px-7 py-4 text-center text-[16px] font-medium text-bg">{person.email}</a>
+            <button type="button" data-copy={person.email} aria-live="polite" className="rounded-full border border-line-strong px-6 py-4 text-[15px] text-fg-2 transition-colors hover:text-fg">Copy email</button>
           </div>
-          <ul className="mt-14 flex flex-wrap gap-x-10 gap-y-4 text-[15px]">
-            {[["GitHub", person.links.github], ["LinkedIn", person.links.linkedin], ["X", person.links.x]].map(([label, href]) => (
-              <li key={label}><a href={href} target="_blank" rel="me noopener" className="group inline-flex items-center gap-1.5 text-fg-2 hover:text-fg"><span className="ulink">{label}</span><Arrow className="opacity-60" /></a></li>
-            ))}
-          </ul>
-        </Reveal>
+        </div>
+        <ul className="mt-12 grid grid-cols-2 gap-x-10 gap-y-4 text-[15px] sm:flex sm:flex-wrap">
+          {socials.map(([label, href]) => (
+            <li key={label}><a href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "me noopener" } : {})} className="group inline-flex items-center gap-1.5 text-fg-2 hover:text-fg"><span className="ulink">{label}</span><Arrow className="opacity-60" /></a></li>
+          ))}
+        </ul>
       </Container>
     </section>
   );
 }
 
 export default function Home() {
-  return (<><Hero /><Work /><About /><Experience /><Capabilities /><Contact /></>);
+  return (<><Hero /><Statement /><Work /><Marquee /><About /><Capabilities /><Experience /><Contact /></>);
 }
