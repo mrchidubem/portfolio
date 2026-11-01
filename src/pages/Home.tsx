@@ -17,6 +17,8 @@ const slides = [
   { slug: "fransunisoft", name: "Fransunisoft", line: "AI venture studio website", img: "fransunisoft", w: 1440, h: 900 },
   { slug: "movieverse", name: "MovieVerse", line: "Movie discovery app", img: "movieverse", w: 1440, h: 900 },
   { slug: "hospital", name: "Hospital Management System", line: "Healthcare platform", img: "hospital", w: 1440, h: 900 },
+  { slug: "ajo", name: "Ajo", line: "Group savings with a ledger · in progress", img: "", w: 0, h: 0 },
+  { slug: "beacon", name: "Beacon", line: "Uptime monitoring and status pages · in progress", img: "", w: 0, h: 0 },
 ];
 
 function Hero() {
@@ -27,7 +29,7 @@ function Hero() {
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-bg" />
 
       <Container className="flex flex-1 flex-col justify-center pt-28 pb-16">
-        <div data-hero-inner className="grid items-center gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+        <div data-hero-inner className="grid items-center gap-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-16">
           <div>
             <p data-fade style={delay(0)} className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pr-4 pl-1.5 text-[13px] text-fg-2 backdrop-blur-md">
               <img src="/img/joseph-avatar.webp" alt="" width={144} height={144} className="size-7 rounded-full object-cover" />
@@ -46,16 +48,21 @@ function Hero() {
             </div>
           </div>
 
-          <div data-fade style={delay(0.4)} data-slides>
+          <div data-fade style={delay(0.4)} data-slides className="min-w-0">
             <div className="overflow-hidden rounded-[24px] border border-white/12 bg-raised shadow-[0_50px_120px_-40px_rgb(0_0_0/0.95)]">
               <div className="flex items-center gap-2 border-b border-white/8 px-4 py-3">
                 <span className="size-2.5 rounded-full bg-white/15" /><span className="size-2.5 rounded-full bg-white/15" /><span className="size-2.5 rounded-full bg-white/15" />
                 <span data-slide-name className="ml-3 truncate font-mono text-[12px] text-muted">{slides[0].name}</span>
               </div>
               <div className="relative aspect-[16/10] bg-surface">
-                {slides.map((sl, i) => (
+                {slides.map((sl, i) => sl.img ? (
                   <img key={sl.slug} data-slide={i} src={`/img/${sl.img}.webp`} alt={`${sl.name}: ${sl.line}`} width={sl.w} height={sl.h} loading={i ? "lazy" : "eager"} decoding="async"
                     className={`absolute inset-0 size-full object-cover object-top transition-opacity duration-1000 ${i ? "opacity-0" : "opacity-100"}`} />
+                ) : (
+                  // projects still being built show their designed product screens
+                  <div key={sl.slug} data-slide={i} className={`absolute inset-0 transition-opacity duration-1000 ${i ? "opacity-0" : "opacity-100"}`}>
+                    <ProjectVisual p={projects.find((x) => x.slug === sl.slug)!} fill />
+                  </div>
                 ))}
               </div>
             </div>
