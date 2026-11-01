@@ -54,7 +54,7 @@ export function TabBar() {
       <ul className="mx-auto grid h-[60px] max-w-[480px] grid-cols-4">
         {tabs.map(([id, label, href, d]) => (
           <li key={id}>
-            <a href={href} data-tab={id} className="flex h-full flex-col items-center justify-center gap-1 text-[11px] font-medium text-muted transition-colors active:scale-95 aria-[current=true]:text-accent">
+            <a href={href} data-tab={id} className="flex h-full flex-col items-center justify-center gap-1 text-[11px] font-medium text-fg-2 transition-colors active:scale-95 aria-[current=true]:text-accent">
               <Icon d={d} />{label}
             </a>
           </li>

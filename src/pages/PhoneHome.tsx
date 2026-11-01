@@ -50,12 +50,12 @@ export default function PhoneHome() {
       <section>
         <Title id="p-work" note={`${projects.length} projects`}>Work</Title>
         <ul className="grid grid-cols-2 gap-3">
-          {projects.map((p, i) => (
+          {projects.map((p) => (
             <li key={p.slug}>
               <Link to={`/work/${p.slug}`} className="block overflow-hidden rounded-2xl border border-line bg-raised transition-transform active:scale-[0.98]">
                 <div className="relative aspect-[4/3] overflow-hidden">
                   {/* the full-size picture laid out at twice the tile and scaled to half: a true thumbnail, nothing cropped wrongly */}
-                  <div className="absolute top-0 left-0 h-[200%] w-[200%] origin-top-left scale-50"><ProjectVisual p={p} fill priority={i < 2} /></div>
+                  <div className="absolute top-0 left-0 h-[200%] w-[200%] origin-top-left scale-50"><ProjectVisual p={p} fill /></div>
                   <span className="absolute top-2 left-2 z-10 inline-flex items-center gap-1.5 rounded-full bg-bg/75 px-2 py-0.5 text-[11px] text-fg-2 backdrop-blur-md"><span className={`size-1.5 rounded-full ${p.status === "In progress" ? "bg-[#e8b04b]" : "bg-live"}`} />{p.status}</span>
                 </div>
                 <div className="p-3">

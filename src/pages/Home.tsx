@@ -32,7 +32,11 @@ function Hero() {
             </div>
             <div data-fade style={delay(0.35)} className="hidden lg:block">
               <figure data-tilt className="relative w-[290px] overflow-hidden rounded-[28px] border border-line-strong bg-raised shadow-[0_50px_120px_-30px_rgb(0_0_0/0.95)] xl:w-[320px]">
-                <img src={person.photo} alt={`Portrait of ${person.name}`} width={460} height={460} className="aspect-[4/5] w-full object-cover object-[72%_50%]" fetchPriority="high" />
+                {/* shown only on laptops and up: smaller screens get an empty 1 x 1 picture, so phones never download it */}
+                <picture>
+                  <source media="(max-width: 1023.98px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+                  <img src={person.photo} alt={`Portrait of ${person.name}`} width={460} height={460} className="aspect-[4/5] w-full object-cover object-[72%_50%]" fetchPriority="high" />
+                </picture>
                 <figcaption className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-bg/60 px-4 py-3 text-[13px] backdrop-blur-xl">
                   <span className="flex items-center gap-2.5"><span className="live-dot size-2 shrink-0 rounded-full bg-live" />Open to roles and freelance</span>
                   <span className="font-mono text-[12px] text-fg-2" data-clock>--:--</span>
@@ -105,7 +109,7 @@ function Work() {
                     <span className="grid size-12 shrink-0 place-items-center rounded-full border border-line-strong transition-colors duration-300 group-hover:bg-fg group-hover:text-bg"><Arrow /></span>
                   </div>
                 </div>
-                <div className="relative -order-1 aspect-[16/10] overflow-hidden md:order-none md:aspect-auto"><ProjectVisual p={p} fill priority={i === 0} /></div>
+                <div className="relative -order-1 aspect-[16/10] overflow-hidden md:order-none md:aspect-auto"><ProjectVisual p={p} fill /></div>
                 <span data-shade aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-bg opacity-0" />
               </Link>
             </article>

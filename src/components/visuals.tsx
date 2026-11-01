@@ -23,7 +23,7 @@ export function ProjectVisual({ p, priority = false, fill = false }: { p: Projec
     <div className={`overflow-hidden ${fill ? "absolute inset-0" : "relative aspect-[16/11] rounded-[20px] border border-line"} ${tint[p.slug]}`}>
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(80%_60%_at_80%_0%,rgb(255_255_255/0.14),transparent_60%)]" />
       {p.slug === "kyrier" && <Shot src="/img/kyrier-signin.webp" w={1190} h={814} alt="Kyrier's sign-in screen, with Google, Outlook, SMTP and Zoho joining into one inbox." priority={priority} />}
-      {p.slug === "world-book" && <Shot src="/img/worldbook-reader.webp" w={2880} h={1800} alt="The World Book reader in a browser: the contents panel on the left, the book on the right, search at the top." priority={priority} />}
+      {p.slug === "world-book" && <Shot src="/img/worldbook-reader-1440.webp" w={1440} h={900} alt="The World Book reader in a browser: the contents panel on the left, the book on the right, search at the top." priority={priority} />}
       {p.slug === "ajo" && <AjoScreen />}
       {p.slug === "beacon" && <BeaconScreen />}
     </div>
