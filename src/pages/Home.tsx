@@ -4,6 +4,7 @@ import { capabilities, education, experience, person, projects } from "../data";
 import { Arrow, Container, Label, Rise, Status, delay } from "../components/ui";
 import { ProjectVisual } from "../components/visuals";
 import { Mark } from "../components/icons";
+import PhoneHome from "./PhoneHome";
 
 const display = "font-medium tracking-[-0.05em]";
 const two = (n: number) => String(n).padStart(2, "0");
@@ -63,10 +64,10 @@ function Statement() {
   const words = statement.split(" ");
   const slice = 34 / words.length;
   return (
-    <section className="py-28 md:py-44">
+    <section className="py-24 md:py-32">
       <Container>
         <Label>How I work</Label>
-        <p data-words className={`mt-8 max-w-[21ch] text-[clamp(34px,5.5vw,80px)] leading-[1.05] ${display}`}>
+        <p data-words className={`mt-8 max-w-[21ch] text-[clamp(32px,4.4vw,60px)] leading-[1.08] ${display}`}>
           {words.map((w, i) => (
             <span key={i} className={`word ${w.startsWith("*") ? "serif" : ""}`} style={{ "--a": `${(18 + i * slice).toFixed(2)}%`, "--b": `${(18 + (i + 1.6) * slice).toFixed(2)}%` } as CSSProperties}>
               {w.replaceAll("*", "")}{" "}
@@ -83,7 +84,7 @@ function Work() {
     <section id="work" className="later pt-8 pb-16 md:pt-12 md:pb-24">
       <Container>
         <div data-reveal className="mb-10 flex items-end justify-between gap-6 md:mb-14">
-          <div><Label>Selected work · 2026</Label><h2 className={`mt-5 text-[clamp(44px,6.4vw,92px)] leading-[0.95] ${display}`}>Recent <span className="serif">projects</span></h2></div>
+          <div><Label>Selected work · 2026</Label><h2 className={`mt-5 text-[clamp(40px,4.8vw,64px)] leading-[1] ${display}`}>Recent <span className="serif">projects</span></h2></div>
           <span className="pb-2 font-mono text-[13px] text-muted">({two(projects.length)})</span>
         </div>
         {/* Each card sticks a little lower than the one before, so they stack like a deck as you scroll.
@@ -92,11 +93,11 @@ function Work() {
           {projects.map((p, i) => (
             <article key={p.slug} data-stack data-next={i < projects.length - 1 ? "" : undefined} className="sticky mb-5 md:mb-8"
               style={{ top: `${88 + i * 14}px`, ...(i > 0 && { "--self": `--s${i}` }), ...(i < projects.length - 1 && { "--next": `--s${i + 1}` }) } as CSSProperties}>
-              <Link to={`/work/${p.slug}`} data-cursor-label="View" data-stack-inner className="group relative grid origin-top overflow-hidden rounded-[28px] border border-line-strong bg-raised shadow-[0_-24px_70px_-30px_rgb(0_0_0/0.95)] md:h-[min(640px,calc(100svh-150px))] md:grid-cols-[0.9fr_1.1fr]">
+              <Link to={`/work/${p.slug}`} data-cursor-label="View" data-stack-inner className="group relative grid origin-top overflow-hidden rounded-[28px] border border-line-strong bg-raised shadow-[0_-24px_70px_-30px_rgb(0_0_0/0.95)] md:h-[min(560px,calc(100svh-150px))] md:grid-cols-[0.9fr_1.1fr]">
                 <div className="flex flex-col justify-between gap-8 p-6 md:p-10">
                   <div className="flex items-center justify-between font-mono text-[12px] text-muted"><span>{two(i + 1)} / {two(projects.length)}</span><Status value={p.status} /></div>
                   <div>
-                    <h3 className={`text-[clamp(40px,5.4vw,80px)] leading-[0.92] ${display}`}>{p.name}</h3>
+                    <h3 className={`text-[clamp(36px,4vw,60px)] leading-[0.95] ${display}`}>{p.name}</h3>
                     <p className="mt-4 max-w-[40ch] text-[16px] leading-relaxed text-fg-2 md:mt-5 md:text-[17px]">{p.line}</p>
                   </div>
                   <div className="flex items-end justify-between gap-6">
@@ -118,7 +119,7 @@ function Work() {
 function About() {
   const facts = [["Based in", person.city], ["Experience", `${person.years} years`], ["Focus", "Backend, cloud and data"], ["Studied", "Electronic Engineering, UNN"]];
   return (
-    <section id="about" className="later py-28 md:py-40">
+    <section id="about" className="later py-24 md:py-28">
       <Container className="grid gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <div data-reveal className="overflow-hidden rounded-[28px] border border-line-strong bg-raised lg:sticky lg:top-28">
@@ -139,7 +140,7 @@ function About() {
           </div>
         </div>
         <div className="lg:col-span-7">
-          <div data-reveal><Label>About</Label><h2 className={`mt-5 text-[clamp(44px,6.4vw,92px)] leading-[0.95] ${display}`}>From circuits to the <span className="serif">cloud</span></h2></div>
+          <div data-reveal><Label>About</Label><h2 className={`mt-5 text-[clamp(40px,4.8vw,64px)] leading-[1] ${display}`}>From circuits to the <span className="serif">cloud</span></h2></div>
           <div data-reveal className="mt-10 space-y-6 text-[18px] leading-relaxed text-fg-2">
             <p>I'm Joseph, a full-stack engineer in Lagos with {person.years} years of building for the web. I studied Electronic Engineering at the University of Nigeria, Nsukka, then trained in software engineering at ALX and in full-stack development at PLP Academy.</p>
             <p>I worked on Community Shield at International Justice Mission, built web applications at Chemical and Allied Products (CAP), and today I build the backend of Kyrier at Yuniq Technologies.</p>
@@ -157,9 +158,9 @@ const tools = ["TypeScript", "Go", "Node.js", "Hono", "React", "Next.js", "Tailw
 function Capabilities() {
   const span = (i: number) => (i === 0 ? "md:col-span-2" : i === capabilities.length - 1 ? "lg:col-span-2" : "");
   return (
-    <section id="capabilities" className="later py-24 md:py-32">
+    <section id="capabilities" className="later py-20 md:py-24">
       <Container>
-        <div data-reveal className="mb-12 md:mb-16"><Label>Capabilities</Label><h2 className={`mt-5 text-[clamp(44px,6.4vw,92px)] leading-[0.95] ${display}`}>What I bring to a <span className="serif">team</span></h2></div>
+        <div data-reveal className="mb-12 md:mb-16"><Label>Capabilities</Label><h2 className={`mt-5 text-[clamp(40px,4.8vw,64px)] leading-[1] ${display}`}>What I bring to a <span className="serif">team</span></h2></div>
         {/* every main tool at a glance: nothing moves, nothing to wait for */}
         <div data-reveal>
           <Label className="mb-5">Tools I work with</Label>
@@ -193,15 +194,15 @@ function Capabilities() {
 function Experience() {
   const jobs = experience.filter((e) => !e.todo);
   return (
-    <section id="experience" className="later py-24 md:py-32">
+    <section id="experience" className="later py-20 md:py-24">
       <Container>
-        <div data-reveal className="mb-12 md:mb-16"><Label>Experience</Label><h2 className={`mt-5 text-[clamp(44px,6.4vw,92px)] leading-[0.95] ${display}`}>Where I have <span className="serif">worked</span></h2></div>
+        <div data-reveal className="mb-12 md:mb-16"><Label>Experience</Label><h2 className={`mt-5 text-[clamp(40px,4.8vw,64px)] leading-[1] ${display}`}>Where I have <span className="serif">worked</span></h2></div>
         <ol className="border-b border-line">
           {jobs.map((e) => (
             <li key={e.company} data-reveal className="group grid gap-3 border-t border-line py-9 md:grid-cols-12 md:gap-8 md:py-11">
               <span className="font-mono text-[13px] text-muted md:col-span-2 md:pt-3">{e.period}<span className="md:hidden"> · {e.role}</span></span>
               <div className="md:col-span-7">
-                <h3 className="text-[clamp(28px,3.4vw,46px)] leading-[1.05] font-medium tracking-[-0.035em] transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-2">{e.company}</h3>
+                <h3 className="text-[clamp(24px,2.6vw,36px)] leading-[1.1] font-medium tracking-[-0.035em] transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-2">{e.company}</h3>
                 <p className="mt-3 max-w-[56ch] leading-relaxed text-fg-2">{e.text}</p>
               </div>
               <span className="hidden text-[15px] text-fg-2 md:col-span-3 md:block md:pt-3 md:text-right">{e.role}</span>
@@ -222,11 +223,11 @@ function Experience() {
 function Contact() {
   const socials = [["GitHub", person.links.github], ["LinkedIn", person.links.linkedin], ["X", person.links.x], ["Résumé", "/resume"]];
   return (
-    <section id="contact" className="later relative isolate overflow-hidden pt-28 pb-24 [contain-intrinsic-size:auto_900px] md:pt-44 md:pb-32">
+    <section id="contact" className="later relative isolate overflow-hidden pt-24 pb-20 [contain-intrinsic-size:auto_900px] md:pt-32 md:pb-24">
       <div aria-hidden className="absolute -bottom-48 left-1/2 -z-10 h-[560px] w-[1200px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(139_108_255/0.26),rgb(255_138_76/0.10)_55%,transparent)] blur-2xl" />
       <Container>
         <Label>Contact</Label>
-        <h2 data-reveal className="mt-8 text-[clamp(56px,10.5vw,168px)] leading-[0.88] font-medium tracking-[-0.06em]">Have something<br />worth <span className="serif">building?</span></h2>
+        <h2 data-reveal className="mt-8 text-[clamp(48px,7vw,112px)] leading-[0.92] font-medium tracking-[-0.055em]">Have something<br />worth <span className="serif">building?</span></h2>
         <div data-reveal className="mt-14 flex flex-col gap-8 border-t border-line pt-10 md:flex-row md:items-end md:justify-between">
           <p className="max-w-[420px] text-[18px] leading-relaxed text-fg-2">Open to full-time roles and freelance projects. Email is the best way to reach me.</p>
           <div className="grid gap-3 sm:flex sm:items-center">
@@ -245,5 +246,10 @@ function Contact() {
 }
 
 export default function Home() {
-  return (<><Hero /><Statement /><Work /><About /><Capabilities /><Experience /><Contact /></>);
+  return (
+    <>
+      <div className="md:hidden"><PhoneHome /></div>
+      <div className="hidden md:block"><Hero /><Statement /><Work /><About /><Capabilities /><Experience /><Contact /></div>
+    </>
+  );
 }

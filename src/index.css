@@ -80,8 +80,8 @@ html.lenis, html.lenis body { height: auto; }
 @layer components {
   .hero-name { font-size: clamp(40px, calc((100vw - 48px) / 4.75), 132px); }
   @media (min-width: 48rem) { .hero-name { font-size: clamp(88px, calc((100vw - 80px) / 4.75), 136px); } }
-  @media (min-width: 64rem) { .hero-name { font-size: clamp(80px, min(calc((min(100vw, 1280px) - 426px) / 4.75), calc((100svh - 400px) / 2.64)), 176px); } }
-  @media (min-width: 80rem) { .hero-name { font-size: clamp(80px, min(calc((min(100vw, 1280px) - 456px) / 4.75), calc((100svh - 400px) / 2.64)), 176px); } }
+  @media (min-width: 64rem) { .hero-name { font-size: clamp(80px, min(calc((min(100vw, 1280px) - 426px) / 4.75), calc((100svh - 400px) / 2.64)), 144px); } }
+  @media (min-width: 80rem) { .hero-name { font-size: clamp(80px, min(calc((min(100vw, 1280px) - 456px) / 4.75), calc((100svh - 400px) / 2.64)), 144px); } }
 }
 
 /* The hero's light. Phones: three soft colour fields drifting slowly; only their position animates, which the

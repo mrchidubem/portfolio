@@ -31,34 +31,50 @@ for (const b of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
   });
 }
 
-// links to a part of this page glide there (desktop.ts swaps in its smooth scroll)
+// On phones the home page is the app layout, whose parts have their own ids (p-work, p-contact…): a link to #work
+// finds them too. Links to a part of the page glide there (desktop.ts swaps in its smooth scroll); "Home" on the
+// home page glides to the top.
+const phone = matchMedia("(max-width: 767.98px)");
+const alias: Record<string, string> = { work: "p-work", about: "p-about", contact: "p-contact", experience: "p-experience", capabilities: "p-what" };
+const find = (id: string) => document.getElementById(phone.matches && alias[id] ? alias[id] : id);
+const glide = (el: HTMLElement) => {
+  root.classList.add("all-rendered"); // lay out every section first, so the jump lands exactly on the target
+  if (window.__glide) window.__glide(el);
+  else el.scrollIntoView({ behavior: still ? "auto" : "smooth" });
+};
 document.addEventListener("click", (e) => {
-  const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"], a[href^="/#"]');
-  const id = a?.getAttribute("href")!.split("#")[1];
-  const target = id && id !== "main" && location.pathname === "/" ? document.getElementById(id) : null;
+  const a = (e.target as Element).closest<HTMLAnchorElement>("a[href]");
+  if (!a || location.pathname !== "/") return;
+  const href = a.getAttribute("href")!;
+  if (href === "/") { e.preventDefault(); glide(document.body); history.pushState(null, "", "/"); return; }
+  if (!href.startsWith("#") && !href.startsWith("/#")) return;
+  const id = href.split("#")[1];
+  const target = id && id !== "main" ? find(id) : null;
   if (!target) return;
   e.preventDefault();
-  root.classList.add("all-rendered"); // lay out every section first, so the jump lands exactly on the target
-  if (window.__glide) window.__glide(target);
-  else target.scrollIntoView({ behavior: still ? "auto" : "smooth" });
+  glide(target);
   history.pushState(null, "", `#${id}`);
 });
+if (location.pathname === "/" && location.hash && phone.matches) {
+  const t = find(location.hash.slice(1));
+  if (t) requestAnimationFrame(() => t.scrollIntoView());
+}
 
-// phone tab bar: the tab for the part of the page on screen is lit
+// phone tab bar: the tab for the page, or the part of the home page, on screen is lit
 const tabs = [...document.querySelectorAll<HTMLAnchorElement>("[data-tab]")];
 const light = (id: string) => tabs.forEach((t) => t.setAttribute("aria-current", String(t.dataset.tab === id)));
-if (location.pathname.startsWith("/resume")) light("resume");
+if (location.pathname.startsWith("/resume")) light("cv");
+else if (location.pathname.startsWith("/work/")) light("work");
 else if (location.pathname === "/") {
-  const tabFor: Record<string, string> = { work: "work", about: "about", capabilities: "about", experience: "about", contact: "contact" };
-  let current = "";
+  light("home");
+  const tabOf = new Map<Element, string>();
+  for (const [id, tab] of [["p-work", "work"], ["p-contact", "contact"]]) { const s = document.getElementById(id)?.closest("section"); if (s) tabOf.set(s, tab); }
+  let current = "home";
   const seen = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      const id = tabFor[e.target.id];
-      if (e.isIntersecting) current = id; else if (current === id) current = "";
-    }
+    for (const e of entries) { const tab = tabOf.get(e.target)!; if (e.isIntersecting) current = tab; else if (current === tab) current = "home"; }
     light(current);
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  Object.keys(tabFor).forEach((id) => { const el = document.getElementById(id); if (el) seen.observe(el); });
+  }, { rootMargin: "-35% 0px -55% 0px" });
+  tabOf.forEach((_, s) => seen.observe(s));
 }
 
 // where the browser cannot link motion to the scroll itself, blocks fade in as they arrive

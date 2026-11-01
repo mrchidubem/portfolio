@@ -2,13 +2,14 @@
 import {
   siTypescript, siGo, siNodedotjs, siHono, siPostgresql, siRedis, siDrizzle, siSupabase, siCloudflare, siCloudflareworkers,
   siDocker, siKubernetes, siLinux, siGithubactions, siVitest, siSentry, siFigma, siReact, siNextdotjs, siTailwindcss, siGmail,
+  siGithub, siX,
 } from "simple-icons";
 
 const marks: Record<string, { path: string }> = {
   TypeScript: siTypescript, Go: siGo, "Node.js": siNodedotjs, Hono: siHono, PostgreSQL: siPostgresql, Redis: siRedis,
   Drizzle: siDrizzle, Supabase: siSupabase, Cloudflare: siCloudflare, "Cloudflare Workers": siCloudflareworkers, Docker: siDocker,
   Kubernetes: siKubernetes, Linux: siLinux, "GitHub Actions": siGithubactions, Vitest: siVitest, Sentry: siSentry, Figma: siFigma,
-  React: siReact, "Next.js": siNextdotjs, "Tailwind CSS": siTailwindcss, Gmail: siGmail,
+  React: siReact, "Next.js": siNextdotjs, "Tailwind CSS": siTailwindcss, Gmail: siGmail, GitHub: siGithub, X: siX,
 };
 
 // `hidden`: the name is written next to the mark, so screen readers skip the picture

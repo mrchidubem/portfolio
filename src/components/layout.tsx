@@ -5,41 +5,57 @@ import { Container } from "./ui";
 
 const nav = [["Work", "/#work"], ["About", "/#about"], ["Experience", "/#experience"], ["Résumé", "/resume"]] as const;
 
+// line icons used by the phone top bar, the quick actions and the tab bar (24 x 24, drawn with a stroke)
+export const icon = {
+  mail: "M4 6h16v12H4zM4 7l8 6 8-6",
+  cv: "M12 4v11m0 0-4-4m4 4 4-4M5 19h14",
+  home: "M4 11 12 4l8 7v9h-5v-6H9v6H4z",
+  work: "M4 8h16v11H4zM9 8V5h6v3M4 13h16",
+  doc: "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6",
+  arrow: "M9 6l6 6-6 6",
+};
+export function Icon({ d, className = "size-[22px]" }: { d: string; className?: string }) {
+  return <svg aria-hidden viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>;
+}
+
 export function Header() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-transparent pt-[env(safe-area-inset-top)] transition-[background-color,border-color,backdrop-filter] duration-500 data-[scrolled]:border-line data-[scrolled]:bg-bg/70 data-[scrolled]:backdrop-blur-xl">
-      <Container className="flex h-[72px] items-center">
-        <Link to="/" className="group flex items-center gap-3" data-hover>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-transparent pt-[env(safe-area-inset-top)] transition-[background-color,border-color,backdrop-filter] duration-500 data-[scrolled]:border-line data-[scrolled]:bg-bg/80 data-[scrolled]:backdrop-blur-xl">
+      {/* phones: an app bar (photo, name, role, two quick buttons) */}
+      <div className="flex h-16 items-center gap-3 px-4 md:hidden">
+        <Link to="/" className="flex min-w-0 flex-1 items-center gap-3">
+          <img src="/img/joseph-avatar.webp" alt="" width={144} height={144} className="size-9 shrink-0 rounded-full object-cover ring-1 ring-line-strong" />
+          <span className="min-w-0 leading-tight"><span className="block truncate text-[15px] font-semibold tracking-[-0.01em]">Joseph Okafor</span><span className="block truncate text-[12px] text-muted">{person.role}</span></span>
+        </Link>
+        <a href={`mailto:${person.email}`} aria-label="Email Joseph" className="grid size-10 place-items-center rounded-full bg-surface text-fg-2 active:scale-95"><Icon d={icon.mail} className="size-[19px]" /></a>
+        <a href={person.cv} download aria-label="Download CV" className="grid size-10 place-items-center rounded-full bg-surface text-fg-2 active:scale-95"><Icon d={icon.cv} className="size-[19px]" /></a>
+      </div>
+      {/* tablets and up */}
+      <Container className="hidden h-[72px] items-center md:flex">
+        <Link to="/" className="group flex items-center gap-3">
           <span aria-hidden className="grid size-9 place-items-center rounded-full bg-fg text-[13px] font-semibold tracking-[-0.02em] text-bg transition-transform duration-500 group-hover:rotate-[-8deg]">JO</span>
           <span className="text-[15px] font-medium tracking-tight">{person.name}</span>
         </Link>
-        <nav aria-label="Sections" className="ml-auto hidden items-center gap-1 rounded-full border border-line bg-white/[0.03] p-1 backdrop-blur-md md:flex">
-          {nav.map(([label, href]) => <a key={label} href={href} data-hover className="rounded-full px-4 py-1.5 text-[14px] text-fg-2 transition-colors hover:bg-white/[0.07] hover:text-fg">{label}</a>)}
+        <nav aria-label="Sections" className="ml-auto flex items-center gap-1 rounded-full border border-line bg-white/[0.03] p-1 backdrop-blur-md">
+          {nav.map(([label, href]) => <a key={label} href={href} className="rounded-full px-4 py-1.5 text-[14px] text-fg-2 transition-colors hover:bg-white/[0.07] hover:text-fg">{label}</a>)}
         </nav>
-        <a href="/#contact" data-magnetic className="ml-auto hidden rounded-full bg-fg px-5 py-2.5 text-[14px] font-medium text-bg md:ml-4 md:inline-flex">Let's talk</a>
+        <a href="/#contact" data-magnetic className="ml-4 inline-flex rounded-full bg-fg px-5 py-2.5 text-[14px] font-medium text-bg">Let's talk</a>
       </Container>
     </header>
   );
 }
 
-// On phones the sections sit in a floating tab bar at the bottom, within thumb's reach, like a native app.
-const tabs = [
-  ["Work", "/#work", "M4 6h16M4 12h16M4 18h10"],
-  ["About", "/#about", "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"],
-  ["Résumé", "/resume", "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"],
-  ["Contact", "/#contact", "M4 6h16v12H4zM4 7l8 6 8-6"],
-] as const;
+// Phones: a full-width tab bar, flat like a native app's; the active tab is amber (client.ts lights it).
+const tabs = [["home", "Home", "/", icon.home], ["work", "Work", "/#p-work", icon.work], ["cv", "CV", "/resume", icon.doc], ["contact", "Contact", "/#p-contact", icon.mail]] as const;
 
 export function TabBar() {
   return (
-    <nav aria-label="Sections" className="fixed inset-x-0 bottom-0 z-50 flex justify-center px-4 pb-[max(14px,env(safe-area-inset-bottom))] md:hidden">
-      {/* the page-transition name sits on the bar itself: on the nav it would stop the blur from seeing the page */}
-      <ul data-tabbar className="flex w-full max-w-[400px] items-center justify-between rounded-full border border-line-strong bg-raised/75 p-1.5 shadow-[0_16px_50px_-12px_rgb(0_0_0/0.7)] backdrop-blur-xl backdrop-saturate-150">
-        {tabs.map(([label, href, d]) => (
-          <li key={label} className="flex-1">
-            <a href={href} data-tab={href.split("#")[1] ?? "resume"} className="flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full text-[11px] font-medium text-muted transition-[color,background-color,transform] duration-200 active:scale-95 aria-[current=true]:bg-fg aria-[current=true]:text-bg">
-              <svg aria-hidden viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
-              {label}
+    <nav aria-label="Sections" data-tabbar className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-raised/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150 md:hidden">
+      <ul className="mx-auto grid h-[60px] max-w-[480px] grid-cols-4">
+        {tabs.map(([id, label, href, d]) => (
+          <li key={id}>
+            <a href={href} data-tab={id} className="flex h-full flex-col items-center justify-center gap-1 text-[11px] font-medium text-muted transition-colors active:scale-95 aria-[current=true]:text-accent">
+              <Icon d={d} />{label}
             </a>
           </li>
         ))}
@@ -50,7 +66,7 @@ export function TabBar() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-line pt-10 pb-32 md:pb-10">
+    <footer className="border-t border-line pt-8 pb-28 md:pt-10 md:pb-10">
       <Container className="flex flex-col gap-3 text-[13px] text-muted sm:flex-row sm:items-center sm:justify-between">
         <span>© {new Date().getFullYear()} {person.name}</span>
         <span className="flex flex-wrap gap-x-6 gap-y-1">
