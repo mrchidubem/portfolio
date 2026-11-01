@@ -27,4 +27,4 @@ npx vite preview   # look at the built site on http://localhost:4173
 npx wrangler deploy
 ```
 
-Building the CV PDF needs Microsoft Edge (Windows) installed.
+Building the CV PDF needs Google Chrome (or Microsoft Edge) installed.

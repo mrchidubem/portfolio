@@ -15,8 +15,9 @@ const server = createServer(async (req, res) => {
 }).listen(0, "127.0.0.1");
 await new Promise((r) => server.once("listening", r));
 const port = server.address().port;
-const edge = ["C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Microsoft/Edge/Application/msedge.exe"].find(existsSync);
-if (!edge) throw new Error("Microsoft Edge not found: the CV PDF needs it");
+// any Chromium browser can print the page: Chrome first, Edge as a fallback
+const edge = ["C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Microsoft/Edge/Application/msedge.exe"].find(existsSync);
+if (!edge) throw new Error("Chrome or Edge is needed to print the CV PDF");
 const out = resolve("dist/Joseph-Chidubem-Okafor-CV.pdf");
 // waits without blocking, so this same process can keep serving the pages Edge asks for
 await new Promise((ok, fail) => {

@@ -50,8 +50,13 @@ document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", light ? "#fbfbfa" : "#08090a");
 });
 
-// the phone menu closes after a choice, or on Escape
-const menu = document.querySelector<HTMLDetailsElement>("[data-menu]");
-menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => menu.removeAttribute("open")));
-addEventListener("keydown", (e) => { if (e.key === "Escape") menu?.removeAttribute("open"); });
+// the phone tab bar lights the section you are reading (on the résumé page, the Résumé tab)
+const tabLinks = document.querySelectorAll<HTMLAnchorElement>("[data-tab]");
+const mark = (id: string) => tabLinks.forEach((a) => a.setAttribute("aria-current", String(a.dataset.tab === id)));
+if (location.pathname.startsWith("/resume")) mark("resume");
+else if (location.pathname === "/" && "IntersectionObserver" in window) {
+  const sections = ["work", "about", "contact"].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+  const seen = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) mark(e.target.id); }), { rootMargin: "-45% 0px -50% 0px" });
+  sections.forEach((s) => seen.observe(s));
+}
 

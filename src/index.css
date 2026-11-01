@@ -40,6 +40,7 @@
   body { background: var(--color-bg); color: var(--color-fg); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-feature-settings: "ss01", "cv11"; }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
+  a, button, summary { -webkit-tap-highlight-color: transparent; }
   ::selection { background: var(--color-accent); color: #08090a; }
   :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; border-radius: 6px; }
 }
