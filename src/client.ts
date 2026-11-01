@@ -118,6 +118,27 @@ if (!still && counters.length) {
   counters.forEach((el) => seen.observe(el));
 }
 
+// the hero showcase: a new project every 5 seconds (paused while the pointer is on it), dots to jump
+const show = document.querySelector<HTMLElement>("[data-slides]");
+if (show) {
+  const data = JSON.parse(show.querySelector("[data-slide-data]")!.textContent!) as { slug: string; name: string; line: string }[];
+  const imgs = [...show.querySelectorAll<HTMLImageElement>("[data-slide]")], dots = [...show.querySelectorAll<HTMLButtonElement>("[data-slide-dot]")];
+  const title = show.querySelector("[data-slide-title]")!, line = show.querySelector("[data-slide-line]")!, bar = show.querySelector("[data-slide-name]")!, link = show.querySelector<HTMLAnchorElement>("[data-slide-link]")!;
+  let at = 0, hold = false;
+  const go = (n: number) => {
+    at = (n + imgs.length) % imgs.length;
+    imgs.forEach((im, k) => { im.loading = "eager"; im.classList.toggle("opacity-0", k !== at); im.classList.toggle("opacity-100", k === at); });
+    dots.forEach((d, k) => d.setAttribute("aria-pressed", String(k === at)));
+    title.textContent = bar.textContent = data[at].name;
+    line.textContent = `${data[at].line} · View case study`;
+    link.href = `/work/${data[at].slug}`;
+  };
+  dots.forEach((d, k) => d.addEventListener("click", () => go(k)));
+  show.addEventListener("pointerenter", () => (hold = true));
+  show.addEventListener("pointerleave", () => (hold = false));
+  if (!still) setInterval(() => { if (!hold && !document.hidden) go(at + 1); }, 5000);
+}
+
 // cards whose border lights up under the pointer
 if (fine) {
   for (const card of document.querySelectorAll<HTMLElement>("[data-spot]")) {

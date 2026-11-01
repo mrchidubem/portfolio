@@ -10,60 +10,65 @@ import { articles } from "../articles";
 const display = "font-medium tracking-[-0.05em]";
 const two = (n: number) => String(n).padStart(2, "0");
 
+// the showcase: one real project at a time, crossfading (client.ts turns the slides)
+const slides = [
+  { slug: "kyrier", name: "Kyrier", line: "Unified email platform", img: "kyrier-signin", w: 1190, h: 814 },
+  { slug: "world-book", name: "The World Book", line: "631-page engineering field guide", img: "worldbook-reader-1440", w: 1440, h: 900 },
+  { slug: "fransunisoft", name: "Fransunisoft", line: "AI venture studio website", img: "fransunisoft", w: 1440, h: 900 },
+  { slug: "movieverse", name: "MovieVerse", line: "Movie discovery app", img: "movieverse", w: 1440, h: 900 },
+  { slug: "hospital", name: "Hospital Management System", line: "Healthcare platform", img: "hospital", w: 1440, h: 900 },
+];
+
 function Hero() {
   return (
     <section data-hero className="relative isolate flex min-h-svh flex-col overflow-hidden">
-      {/* The light: on phones, three soft colour fields drifting in CSS (no script, no freeze); with a mouse, the
-          WebGL light field (aurora.ts) fades in over them once ready and they stop. */}
       <div aria-hidden className="glow absolute inset-0 -z-20 overflow-hidden"><span className="a" /><span className="b" /><span className="c" /></div>
       <canvas data-aurora aria-hidden className="absolute inset-0 -z-10 size-full" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-bg" />
 
-      {/* the wall: real screens from my projects, tilted and drifting slowly behind the text (CSS only) */}
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 -z-[5] hidden w-[64%] overflow-hidden [mask-image:linear-gradient(to_right,transparent_8%,black_62%)] md:block">
-        <div className="absolute -top-[30%] -right-[10%] flex h-[160%] w-[125%] rotate-[-9deg] gap-5">
-          {[["kyrier-signin", "movieverse", "hospital"], ["worldbook-reader-1440", "fransunisoft", "kyrier-signin"], ["movieverse", "hospital", "worldbook-reader-1440"]].map((col, c) => (
-            <div key={c} className={`wall-col flex flex-1 flex-col gap-5 ${c === 1 ? "down" : ""}`}>
-              {[...col, ...col].map((img, k) => (
-                <img key={k} src={`/img/${img}.webp`} alt="" loading="lazy" decoding="async" width={1440} height={900} className="aspect-[16/10] w-full rounded-2xl border border-white/10 object-cover object-top opacity-70 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.9)]" />
-              ))}
-            </div>
-          ))}
-        </div>
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(7_7_12/0.92),rgb(7_7_12/0.2)_22%,transparent_60%,rgb(7_7_12/0.9))]" />
-      </div>
-      <Container className="flex flex-1 flex-col pt-28 pb-28 md:pb-12">
-        <div data-hero-inner className="flex flex-1 flex-col justify-end">
-          <div className="grid items-end gap-10 lg:grid-cols-[1fr_auto] lg:gap-14">
-            <div>
-              <p data-fade style={delay(0)} className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[13px] text-fg-2 backdrop-blur-md"><img src="/img/joseph-avatar.webp" alt="" width={144} height={144} className="-ml-2 size-6 rounded-full object-cover lg:hidden" /><span className="text-fg">{person.role}</span><span className="text-muted">·</span>Lagos <span className="font-mono text-[12px] text-muted" data-clock>--:--</span><span className="text-muted">·</span><span className="live-dot size-2 rounded-full bg-live" />Open to roles and freelance</p>
-              <h1 aria-label={person.name} className={`hero-name mt-6 leading-[0.88] ${display}`}>
-                <span className="block"><Rise text="Joseph Chidubem" /></span> <Rise text="Okafor" start={14} block className="serif" />
-              </h1>
-            </div>
-            {/* the portrait, floating in front of the wall of project screens (laptops and up) */}
-            <div data-fade style={delay(0.35)} className="hidden lg:block">
-              <figure data-tilt className="relative w-[280px] overflow-hidden rounded-[28px] border border-white/15 bg-raised shadow-[0_50px_120px_-30px_rgb(0_0_0/0.95)] xl:w-[300px]">
-                <picture>
-                  <source media="(max-width: 1023.98px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
-                  <img src={person.photo} alt={`Portrait of ${person.name}`} width={460} height={460} className="aspect-[4/5] w-full object-cover object-[72%_50%]" fetchPriority="high" />
-                </picture>
-                <figcaption className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-bg/70 px-4 py-3 text-[13px] backdrop-blur-xl">
-                  <span className="flex items-center gap-2.5"><span className="live-dot size-2 shrink-0 rounded-full bg-live" />Building Kyrier</span>
-                  <span className="font-mono text-[12px] text-fg-2">Lagos <span data-clock>--:--</span></span>
-                </figcaption>
-              </figure>
+      <Container className="flex flex-1 flex-col justify-center pt-28 pb-16">
+        <div data-hero-inner className="grid items-center gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+          <div>
+            <p data-fade style={delay(0)} className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pr-4 pl-1.5 text-[13px] text-fg-2 backdrop-blur-md">
+              <img src="/img/joseph-avatar.webp" alt="" width={144} height={144} className="size-7 rounded-full object-cover" />
+              <span className="text-fg">{person.name}</span><span className="text-muted">·</span>{person.role}, Lagos
+            </p>
+            <h1 aria-label="I design products and build the systems behind them." className="mt-7 text-[clamp(44px,5.2vw,80px)] leading-[1.04] font-medium tracking-[-0.045em]">
+              <Rise text="I design products and build the" /> <Rise text="systems" start={26} className="serif" /> <Rise text="behind them." start={33} />
+            </h1>
+            <p data-fade style={delay(0.5)} className="mt-7 max-w-[520px] text-[17px] leading-relaxed text-fg-2 md:text-[18px]">
+              Full-stack engineer with {person.years} years of building for the web. Today I build the backend of Kyrier at Yuniq Technologies, on Cloudflare Workers and Node.
+            </p>
+            <div data-fade style={delay(0.6)} className="mt-9 flex flex-wrap items-center gap-3">
+              <a href="#work" data-magnetic className="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3.5 text-[15px] font-medium text-bg">View work <Arrow className="rotate-135" /></a>
+              <a href={person.cv} download data-magnetic className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.05] px-6 py-3.5 text-[15px] font-medium backdrop-blur-md">Download CV</a>
+              <span className="ml-2 flex items-center gap-2 text-[13px] text-fg-2"><span className="live-dot size-2 rounded-full bg-live" />Open to roles and freelance</span>
             </div>
           </div>
 
-          <div className="mt-10 grid items-end gap-7 border-t border-white/10 pt-7 md:mt-14 md:grid-cols-[1fr_auto] md:pt-8">
-            <p data-fade style={delay(0.45)} className="max-w-[540px] text-[17px] leading-relaxed text-fg-2 md:text-[19px]">
-              I design products and build the <span className="serif text-[1.12em] text-fg">systems</span> behind them. Today I build the backend of Kyrier at Yuniq Technologies, on Cloudflare Workers and Node.
-            </p>
-            <div data-fade style={delay(0.55)} className="flex flex-wrap gap-3">
-              <a href="#work" data-magnetic className="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3.5 text-[15px] font-medium text-bg">View work <Arrow className="rotate-135" /></a>
-              <a href={person.cv} download data-magnetic className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.05] px-6 py-3.5 text-[15px] font-medium backdrop-blur-md">Download CV</a>
+          <div data-fade style={delay(0.4)} data-slides>
+            <div className="overflow-hidden rounded-[22px] border border-white/12 bg-raised shadow-[0_50px_120px_-40px_rgb(0_0_0/0.95)]">
+              <div className="flex items-center gap-2 border-b border-white/8 px-4 py-3">
+                <span className="size-2.5 rounded-full bg-white/15" /><span className="size-2.5 rounded-full bg-white/15" /><span className="size-2.5 rounded-full bg-white/15" />
+                <span data-slide-name className="ml-3 truncate font-mono text-[12px] text-muted">{slides[0].name}</span>
+              </div>
+              <div className="relative aspect-[16/10] bg-surface">
+                {slides.map((sl, i) => (
+                  <img key={sl.slug} data-slide={i} src={`/img/${sl.img}.webp`} alt={`${sl.name}: ${sl.line}`} width={sl.w} height={sl.h} loading={i ? "lazy" : "eager"} decoding="async"
+                    className={`absolute inset-0 size-full object-cover object-top transition-opacity duration-1000 ${i ? "opacity-0" : "opacity-100"}`} />
+                ))}
+              </div>
             </div>
+            <div className="mt-5 flex items-center justify-between gap-6">
+              <Link data-slide-link to={`/work/${slides[0].slug}`} className="group min-w-0">
+                <span data-slide-title className="block truncate text-[16px] font-medium">{slides[0].name}</span>
+                <span data-slide-line className="block truncate text-[14px] text-muted group-hover:text-fg-2">{slides[0].line} · View case study</span>
+              </Link>
+              <div className="flex shrink-0 items-center gap-2" aria-label="Projects">
+                {slides.map((sl, i) => <button key={sl.slug} type="button" data-slide-dot={i} aria-label={`Show ${sl.name}`} aria-pressed={i === 0} className="h-1.5 w-6 rounded-full bg-white/15 transition-[width,background-color] duration-500 aria-pressed:w-10 aria-pressed:bg-accent" />)}
+              </div>
+            </div>
+            <script type="application/json" data-slide-data dangerouslySetInnerHTML={{ __html: JSON.stringify(slides.map(({ slug, name, line }) => ({ slug, name, line }))) }} />
           </div>
         </div>
       </Container>
