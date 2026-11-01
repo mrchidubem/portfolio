@@ -93,6 +93,10 @@ html.lenis, html.lenis body { height: auto; }
 .glow .a { width: 125vmax; height: 125vmax; left: 10%; top: -70%; background: radial-gradient(closest-side, rgb(108 76 255 / 0.42), transparent); animation: drift-a 22s ease-in-out infinite; }
 .glow .b { width: 110vmax; height: 110vmax; left: -70%; top: -5%; background: radial-gradient(closest-side, rgb(38 42 150 / 0.55), transparent); animation: drift-b 27s ease-in-out infinite; }
 .glow .c { width: 80vmax; height: 80vmax; left: 35%; top: 30%; background: radial-gradient(closest-side, rgb(255 122 60 / 0.2), transparent); animation: drift-c 25s ease-in-out infinite; }
+/* the hero wall of project screens: columns drift up (the middle one down), forever */
+@keyframes wall-up { to { transform: translateY(-50%); } }
+.wall-col { animation: wall-up 70s linear infinite; will-change: transform; }
+.wall-col.down { animation-direction: reverse; }
 [data-aurora] { opacity: 0; transition: opacity 2s ease; }
 [data-aurora][data-on] { opacity: 1; }
 [data-hero]:has([data-aurora][data-on]) .glow { display: none; }
@@ -158,7 +162,7 @@ html.lenis, html.lenis body { height: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
-  .char, [data-fade], .live-dot, .glow span { animation: none !important; }
+  .char, [data-fade], .live-dot, .glow span, .wall-col { animation: none !important; }
 }
 
 /* the old static version and the raw assets are not part of this site */

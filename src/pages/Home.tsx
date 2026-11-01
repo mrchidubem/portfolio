@@ -18,10 +18,24 @@ function Hero() {
       <canvas data-aurora aria-hidden className="absolute inset-0 -z-10 size-full" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-bg" />
 
+      {/* the wall: real screens from my projects, tilted and drifting slowly behind the text (CSS only) */}
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 -z-[5] hidden w-[64%] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_48%)] md:block">
+        <div className="absolute -top-[30%] -right-[10%] flex h-[160%] w-[125%] rotate-[-9deg] gap-5">
+          {[["kyrier-signin", "movieverse", "hospital"], ["worldbook-reader-1440", "fransunisoft", "kyrier-signin"], ["movieverse", "hospital", "worldbook-reader-1440"]].map((col, c) => (
+            <div key={c} className={`wall-col flex flex-1 flex-col gap-5 ${c === 1 ? "down" : ""}`}>
+              {[...col, ...col].map((img, k) => (
+                <img key={k} src={`/img/${img}.webp`} alt="" loading="lazy" decoding="async" width={1440} height={900} className="aspect-[16/10] w-full rounded-2xl border border-white/10 object-cover object-top opacity-70 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.9)]" />
+              ))}
+            </div>
+          ))}
+        </div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(7_7_12/0.92),rgb(7_7_12/0.2)_22%,transparent_60%,rgb(7_7_12/0.9))]" />
+      </div>
       <Container className="flex flex-1 flex-col pt-28 pb-28 md:pb-12">
         <div data-hero-inner className="flex flex-1 flex-col justify-end">
           <div className="grid items-end gap-10 lg:grid-cols-[1fr_auto] lg:gap-14">
             <div>
+              <p data-fade style={delay(0)} className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[13px] text-fg-2 backdrop-blur-md"><span className="live-dot size-2 rounded-full bg-live" />Open to roles and freelance · Lagos <span className="font-mono text-[12px] text-muted" data-clock>--:--</span></p>
               <p data-fade style={delay(0.05)} className="flex items-center gap-3 font-mono text-[12px] tracking-[0.14em] text-fg-2 uppercase">
                 <img src="/img/joseph-avatar.webp" alt="" width={144} height={144} className="size-9 rounded-full object-cover ring-1 ring-line-strong lg:hidden" />
                 <span>{person.role} <span className="text-muted">/</span> Lagos<span className="hidden sm:inline">, Nigeria</span></span>
@@ -29,19 +43,6 @@ function Hero() {
               <h1 aria-label={person.name} className={`hero-name mt-6 leading-[0.88] ${display}`}>
                 <Rise text="Joseph" block /> <Rise text="Chidubem" start={6} block /> <Rise text="Okafor" start={14} block className="serif" />
               </h1>
-            </div>
-            <div data-fade style={delay(0.35)} className="hidden lg:block">
-              <figure data-tilt className="relative w-[290px] overflow-hidden rounded-[28px] border border-line-strong bg-raised shadow-[0_50px_120px_-30px_rgb(0_0_0/0.95)] xl:w-[320px]">
-                {/* shown only on laptops and up: smaller screens get an empty 1 x 1 picture, so phones never download it */}
-                <picture>
-                  <source media="(max-width: 1023.98px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
-                  <img src={person.photo} alt={`Portrait of ${person.name}`} width={460} height={460} className="aspect-[4/5] w-full object-cover object-[72%_50%]" fetchPriority="high" />
-                </picture>
-                <figcaption className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-bg/60 px-4 py-3 text-[13px] backdrop-blur-xl">
-                  <span className="flex items-center gap-2.5"><span className="live-dot size-2 shrink-0 rounded-full bg-live" />Open to roles and freelance</span>
-                  <span className="font-mono text-[12px] text-fg-2" data-clock>--:--</span>
-                </figcaption>
-              </figure>
             </div>
           </div>
 
