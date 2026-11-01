@@ -47,7 +47,7 @@ function Hero() {
           </div>
 
           <div data-fade style={delay(0.4)} data-slides>
-            <div className="overflow-hidden rounded-[22px] border border-white/12 bg-raised shadow-[0_50px_120px_-40px_rgb(0_0_0/0.95)]">
+            <div className="overflow-hidden rounded-[24px] border border-white/12 bg-raised shadow-[0_50px_120px_-40px_rgb(0_0_0/0.95)]">
               <div className="flex items-center gap-2 border-b border-white/8 px-4 py-3">
                 <span className="size-2.5 rounded-full bg-white/15" /><span className="size-2.5 rounded-full bg-white/15" /><span className="size-2.5 rounded-full bg-white/15" />
                 <span data-slide-name className="ml-3 truncate font-mono text-[12px] text-muted">{slides[0].name}</span>
@@ -113,7 +113,7 @@ function Work() {
           {projects.map((p, i) => (
             <article key={p.slug} data-stack data-next={i < projects.length - 1 ? "" : undefined} className="sticky mb-5 md:mb-8"
               style={{ top: `${88 + i * 14}px`, ...(i > 0 && { "--self": `--s${i}` }), ...(i < projects.length - 1 && { "--next": `--s${i + 1}` }) } as CSSProperties}>
-              <Link to={`/work/${p.slug}`} data-cursor-label="View" data-stack-inner className="group relative grid origin-top overflow-hidden rounded-[28px] border border-line-strong bg-raised shadow-[0_-24px_70px_-30px_rgb(0_0_0/0.95)] md:h-[min(560px,calc(100svh-150px))] md:grid-cols-[0.9fr_1.1fr]">
+              <Link to={`/work/${p.slug}`} data-cursor-label="View" data-stack-inner className="group relative grid origin-top overflow-hidden rounded-[24px] border border-line-strong bg-raised shadow-[0_-24px_70px_-30px_rgb(0_0_0/0.95)] md:h-[min(560px,calc(100svh-150px))] md:grid-cols-[0.9fr_1.1fr]">
                 <div className="flex flex-col justify-between gap-8 p-6 md:p-10">
                   <div className="flex items-center justify-between font-mono text-[12px] text-muted"><span>{two(i + 1)} / {two(projects.length)}</span><Status value={p.status} /></div>
                   <div>
@@ -142,7 +142,7 @@ function About() {
     <section id="about" className="later py-24 md:py-28">
       <Container className="grid gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
-          <div data-reveal className="overflow-hidden rounded-[28px] border border-line-strong bg-raised lg:sticky lg:top-28">
+          <div data-reveal className="overflow-hidden rounded-[24px] border border-line-strong bg-raised lg:sticky lg:top-28">
             <img src={person.photo} alt={`Portrait of ${person.name}`} width={460} height={460} loading="lazy" className="aspect-[4/3] w-full object-cover object-[72%_30%] lg:hidden" />
             <div className="flex items-center gap-4 border-b border-line p-6">
               <img src="/img/joseph-avatar.webp" alt="" width={144} height={144} loading="lazy" className="hidden size-14 rounded-full object-cover ring-1 ring-line-strong lg:block" />
@@ -251,7 +251,7 @@ function Contact() {
       <div aria-hidden className="absolute -bottom-48 left-1/2 -z-10 h-[560px] w-[1200px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(139_108_255/0.26),rgb(255_138_76/0.10)_55%,transparent)] blur-2xl" />
       <Container>
         <Label>Contact</Label>
-        <h2 data-reveal className="mt-8 text-[clamp(48px,7vw,112px)] leading-[0.92] font-medium tracking-[-0.055em]">Have something<br />worth <span className="serif">building?</span></h2>
+        <h2 data-reveal className="mt-8 text-[clamp(44px,5.2vw,80px)] leading-[1] font-medium tracking-[-0.045em]">Have something<br />worth <span className="serif">building?</span></h2>
         <div data-reveal className="mt-14 flex flex-col gap-8 border-t border-line pt-10 md:flex-row md:items-end md:justify-between">
           <p className="max-w-[420px] text-[18px] leading-relaxed text-fg-2">Open to full-time roles and freelance projects. Email is the best way to reach me.</p>
           <div className="grid gap-3 sm:flex sm:items-center">
