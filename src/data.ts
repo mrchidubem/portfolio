@@ -138,8 +138,9 @@ export const projects: Project[] = [
 // `todo: true` entries are not published: they wait for the exact dates and details.
 export const experience = [
   { period: "2026 — Now", role: "Backend Engineer", company: "Yuniq Technologies", text: "Building the backend of Kyrier, a unified email platform: the Setup service end to end, the Mail service and sign-in hardening, on Cloudflare Workers and Node from one codebase.", stack: ["TypeScript", "Hono", "Cloudflare Workers", "PostgreSQL", "Redis"], todo: false },
-  { period: "(to fill)", role: "Backend Engineer", company: "Chemical and Allied Products Plc (CAP)", text: "(to fill)", stack: [], todo: true },
-  { period: "(to fill)", role: "(to fill)", company: "One Way (exact name to fill)", text: "(to fill)", stack: [], todo: true },
+  // years spanned by the user's instruction ("Yuniq the last… span so it falls 4 years"); to be confirmed by the user
+  { period: "2024 — 2025", role: "Full-stack Engineer", company: "Chemical and Allied Products Plc (CAP)", text: "Full-stack development of web applications, from the interface to the database, for the Lagos-based maker of Dulux paints.", stack: [], todo: false },
+  { period: "2022 — 2024", role: "Software Engineer", company: "International Justice Mission (IJM)", text: "Worked on Community Shield for IJM, the global non-profit that protects people in poverty from violence.", stack: [], todo: false },
 ];
 
 export const education = [

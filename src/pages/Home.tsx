@@ -97,7 +97,7 @@ function Experience() {
               <div className="md:col-span-9">
                 <h3 className="text-[20px] font-medium tracking-[-0.015em]">{e.role} <span className="text-muted">· {e.company}</span></h3>
                 <p className="mt-3 max-w-[640px] leading-relaxed text-fg-2">{e.text}</p>
-                <p className="mt-4 font-mono text-[12px] text-muted">{e.stack.join("  ·  ")}</p>
+                {e.stack.length > 0 && <p className="mt-4 font-mono text-[12px] text-muted">{e.stack.join("  ·  ")}</p>}
               </div>
             </Reveal>
           ))}
