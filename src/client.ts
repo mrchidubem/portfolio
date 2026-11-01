@@ -42,6 +42,14 @@ if (spot && !still && matchMedia("(pointer: fine)").matches) {
   }, { passive: true });
 }
 
+// dark (default) or light, remembered on this device
+document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+  const light = root.dataset.theme !== "light";
+  if (light) root.dataset.theme = "light"; else delete root.dataset.theme;
+  try { localStorage.setItem("theme", light ? "light" : "dark"); } catch { /* private mode: the choice lasts this visit */ }
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", light ? "#fbfbfa" : "#08090a");
+});
+
 // the phone menu closes after a choice, or on Escape
 const menu = document.querySelector<HTMLDetailsElement>("[data-menu]");
 menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => menu.removeAttribute("open")));

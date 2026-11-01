@@ -1,8 +1,9 @@
 import type { CSSProperties } from "react";
 import { Link } from "react-router";
-import { education, experience, person, projects, toolbox } from "../data";
+import { capabilities, education, experience, person, projects } from "../data";
 import { Arrow, Container, Label, Reveal, Status } from "../components/ui";
 import { ProjectVisual } from "../components/visuals";
+import { Mark } from "../components/icons";
 
 const delay = (d: number) => ({ "--d": `${d}s` }) as CSSProperties;
 
@@ -113,19 +114,23 @@ function Experience() {
   );
 }
 
-function Toolbox() {
+function Capabilities() {
+  // the core card and the last card span two columns, so seven cards fill three full rows
+  const wide = (i: number) => (i === 0 || i === capabilities.length - 1 ? "lg:col-span-2" : "");
   return (
-    <section className="border-t border-line py-24 md:py-32">
+    <section id="capabilities" className="border-t border-line py-24 md:py-32">
       <Container>
-        <Reveal><Label>Toolbox</Label></Reveal>
-        <dl className="mt-10">
-          {toolbox.map(([group, items], i) => (
-            <Reveal key={group} delay={i * 0.03} className="grid gap-2 border-t border-line py-5 md:grid-cols-12 md:gap-8">
-              <dt className="text-[15px] font-medium md:col-span-3">{group}</dt>
-              <dd className="flex flex-wrap gap-x-6 gap-y-1.5 text-[15px] text-fg-2 md:col-span-9">{items.map((t) => <span key={t}>{t}</span>)}</dd>
+        <Reveal className="mb-14 max-w-[640px]"><Label>Capabilities</Label><h2 className="mt-4 text-[clamp(32px,4.4vw,52px)] leading-[1.05] font-medium tracking-[-0.035em]">What I bring to a team</h2></Reveal>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {capabilities.map((c, i) => (
+            <Reveal as="article" key={c.title} delay={(i % 3) * 0.05} className={`flex flex-col rounded-[20px] border border-line bg-raised p-7 transition-colors duration-300 hover:border-line-strong ${wide(i)}`}>
+              <div className="flex items-center gap-3.5 text-muted">{c.marks.map((m) => <Mark key={m} name={m} />)}</div>
+              <h3 className="mt-7 text-[19px] font-medium tracking-[-0.015em]">{c.title}</h3>
+              <p className="mt-2 max-w-[46ch] text-[15px] leading-relaxed text-fg-2">{c.text}</p>
+              <ul className="mt-auto flex flex-wrap gap-x-4 gap-y-1.5 pt-7 font-mono text-[12px] text-muted">{c.tools.map((t) => <li key={t}>{t}</li>)}</ul>
             </Reveal>
           ))}
-        </dl>
+        </div>
       </Container>
     </section>
   );
@@ -156,5 +161,5 @@ function Contact() {
 }
 
 export default function Home() {
-  return (<><Hero /><Work /><About /><Experience /><Toolbox /><Contact /></>);
+  return (<><Hero /><Work /><About /><Experience /><Capabilities /><Contact /></>);
 }

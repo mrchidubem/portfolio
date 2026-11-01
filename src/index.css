@@ -23,6 +23,18 @@
   --font-serif: "Instrument Serif", Georgia, serif;
 }
 
+/* Light theme: the same tokens with light values. Dark is the default; the toggle in the header switches and
+   remembers the choice (the saved choice is applied in the page head, before anything is drawn). */
+:root[data-theme="light"] {
+  --color-bg: #fbfbfa; --color-raised: #ffffff; --color-surface: #f2f2f0;
+  --color-line: rgb(0 0 0 / 0.08); --color-line-strong: rgb(0 0 0 / 0.15);
+  --color-fg: #111113; --color-fg-2: #44444b; --color-muted: #686870;
+  --color-accent: #d9480f; --color-live: #12a06a;
+  color-scheme: light;
+}
+:root[data-theme="light"] .halo { background: radial-gradient(60% 50% at 50% -10%, rgb(0 0 0 / 0.045), transparent 70%); }
+:root[data-theme="light"] .spot { display: none; }
+
 @layer base {
   html { background: var(--color-bg); color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
   body { background: var(--color-bg); color: var(--color-fg); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-feature-settings: "ss01", "cv11"; }

@@ -149,17 +149,16 @@ export const education = [
   { name: "PLP Academy (Power Learn Project)", text: "Full-stack software development" },
 ];
 
-// grouped the way the work is done, from the code to running it in production
-export const toolbox: [string, string[]][] = [
-  ["Languages", ["TypeScript", "JavaScript", "Go", "Python", "SQL", "Bash"]],
-  ["Frontend", ["React", "Next.js", "Vue", "Vite", "Tailwind CSS", "shadcn/ui"]],
-  ["Backend and APIs", ["Node.js", "Hono", "Express", "REST", "OpenAPI", "Zod", "OAuth 2.0", "Webhooks"]],
-  ["Data", ["PostgreSQL", "Drizzle ORM", "Redis", "MySQL", "MongoDB", "Supabase", "Neon"]],
-  ["Background work", ["Cloudflare Queues", "BullMQ", "Cron jobs", "Outbox pattern", "Idempotent jobs"]],
-  ["Cloud and infrastructure", ["Cloudflare Workers", "R2", "Hyperdrive", "Docker", "Kubernetes", "Linux"]],
-  ["Delivery and testing", ["Git", "GitHub Actions", "Wrangler", "Vitest", "Playwright", "Contract tests"]],
-  ["Observability", ["Sentry", "Structured logs", "Request tracing", "Health checks", "Alerts"]],
-  ["Security", ["Sessions and CSRF", "Rate limiting", "Cloudflare Turnstile", "AES-GCM encryption", "SSRF protection", "Content-Security-Policy"]],
-  ["Integrations", ["Paystack", "Gmail API", "Microsoft Graph", "IMAP / SMTP", "Transactional email"]],
-  ["Design", ["Figma", "Prototyping", "Design systems"]],
+// What I do in each area, said plainly, with the tools as the evidence. `marks` are the logos shown on the card.
+export const capabilities: { title: string; text: string; marks: string[]; tools: string[] }[] = [
+  { title: "Backend and APIs", text: "Typed APIs with clear contracts, validated at the edge of the system and safe to call twice.", marks: ["TypeScript", "Go", "Node.js", "Hono"], tools: ["TypeScript", "Go", "Node.js", "Hono", "Express", "REST", "OpenAPI", "Zod", "OAuth 2.0", "Webhooks"] },
+  { title: "Data", text: "Schemas, migrations and queries that keep data true, and every user to their own rows.", marks: ["PostgreSQL", "Redis", "Drizzle", "Supabase"], tools: ["PostgreSQL", "Drizzle ORM", "Redis", "MySQL", "MongoDB", "Supabase", "Neon", "SQL"] },
+  { title: "Background work", text: "Slow and scheduled work moved off the request, retried safely and run exactly once.", marks: ["Cloudflare", "Redis", "Node.js"], tools: ["Cloudflare Queues", "BullMQ", "Cron jobs", "Outbox pattern", "Idempotent jobs"] },
+  { title: "Cloud and infrastructure", text: "The same code deployed to the edge or to containers, with the platform chosen per service.", marks: ["Cloudflare Workers", "Docker", "Kubernetes", "Linux"], tools: ["Cloudflare Workers", "R2", "Hyperdrive", "Docker", "Kubernetes", "Linux", "Bash"] },
+  { title: "Delivery and reliability", text: "Tests on every change, deploys that can be undone in a minute, and errors seen before users report them.", marks: ["GitHub Actions", "Vitest", "Sentry"], tools: ["Git", "GitHub Actions", "Wrangler", "Vitest", "Playwright", "Contract tests", "Sentry", "Structured logs", "Health checks"] },
+  { title: "Frontend and design", text: "Interfaces designed in Figma and built in React, fast and accessible on any screen.", marks: ["Figma", "React", "Next.js", "Tailwind CSS"], tools: ["Figma", "React", "Next.js", "Vue", "Vite", "Tailwind CSS", "shadcn/ui", "JavaScript"] },
+  { title: "Security and integrations", text: "Sign-in that cannot be forged, secrets kept encrypted, and third parties connected with care.", marks: ["Cloudflare", "Gmail"], tools: ["Sessions and CSRF", "Rate limiting", "Cloudflare Turnstile", "AES-GCM", "SSRF protection", "Content-Security-Policy", "Paystack", "Gmail API", "Microsoft Graph", "IMAP / SMTP"] },
 ];
+
+// the CV lists the same tools, one line per area
+export const toolbox: [string, string[]][] = capabilities.map((c) => [c.title, c.tools]);
