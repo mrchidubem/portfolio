@@ -142,39 +142,32 @@ function Work() {
   );
 }
 
+// About: a large portrait beside the story, the facts in one quiet row, the article as a plain link
 function About() {
-  const facts = [["Based in", person.city], ["Experience", `${person.years} years`], ["Focus", "Backend, cloud and data"], ["Studied", "Electronic Engineering, UNN"]];
+  const facts = [["Based in", "Lagos, Nigeria"], ["Experience", `${person.years} years`], ["Focus", "Backend, cloud, data"], ["Studied", "Electronic Eng., UNN"]];
   return (
-    <section id="about" className="later py-12 md:py-24">
-      <Container className="grid gap-14 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5">
-          <div data-reveal className="overflow-hidden rounded-[20px] border border-line-strong bg-raised md:rounded-[24px] lg:sticky lg:top-28">
-            <img src={person.photo} alt={`Portrait of ${person.name}`} width={460} height={460} loading="lazy" className="aspect-[16/10] w-full object-cover object-[72%_25%] lg:hidden" />
-            <div className="flex items-center gap-4 border-b border-line p-4 md:p-6">
-              <img src="/img/joseph-avatar.webp" alt="" width={144} height={144} loading="lazy" className="hidden size-14 rounded-full object-cover ring-1 ring-line-strong lg:block" />
-              <div><p className="text-[15px] font-medium md:text-[17px]">{person.name}</p><p className="text-[13px] text-fg-2 md:text-[14px]">{person.role}</p></div>
-            </div>
-            <dl className="grid grid-cols-2">
-              {facts.map(([k, v], i) => (
-                <div key={k} className={`p-4 md:p-6 ${i % 2 === 0 ? "border-r border-line" : ""} ${i < 2 ? "border-b border-line" : ""}`}><dt className="text-[12px] text-muted md:text-[13px]">{k}</dt><dd className="mt-1 text-[14px] leading-snug md:mt-1.5 md:text-[15px]">{v}</dd></div>
-              ))}
-            </dl>
-            <div className="flex items-center justify-between gap-4 border-t border-line p-4 text-[13px] md:p-6 md:text-[14px]">
-              <span className="flex items-center gap-2.5 text-fg-2"><span className="live-dot size-2 shrink-0 rounded-full bg-live" />Open to roles and freelance</span>
-              <span className="font-mono text-[13px] whitespace-nowrap text-muted">Lagos <span data-clock>--:--</span></span>
-            </div>
-          </div>
-        </div>
-        <div className="lg:col-span-7">
+    <section id="about" className="later py-14 md:py-24">
+      <Container className="grid gap-10 md:grid-cols-12 md:gap-14 lg:gap-20">
+        <figure data-reveal className="relative md:col-span-5">
+          <img src={person.photo} alt={`Portrait of ${person.name}`} width={460} height={460} loading="lazy" className="aspect-[4/5] w-full rounded-[24px] object-cover object-[72%_40%] md:rounded-[28px]" />
+          <figcaption className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-bg/70 px-4 py-3 text-[13px] backdrop-blur-xl">
+            <span className="flex items-center gap-2.5"><span className="live-dot size-2 shrink-0 rounded-full bg-live" />Open to roles and freelance</span>
+            <span className="font-mono text-[12px] text-fg-2">Lagos <span data-clock>--:--</span></span>
+          </figcaption>
+        </figure>
+        <div className="md:col-span-7 md:self-center">
           <div data-reveal><Label>About</Label><h2 className={`mt-5 text-[28px] leading-[1.05] md:text-[clamp(40px,4.8vw,64px)] md:leading-[1] ${display}`}>From circuits to the <span className="serif">cloud</span></h2></div>
-          <div data-reveal className="mt-5 max-w-[60ch] space-y-4 text-[15px] leading-relaxed text-fg-2 md:mt-8 md:space-y-5 md:text-[17px]">
+          <div data-reveal className="mt-6 max-w-[60ch] space-y-4 text-[15px] leading-relaxed text-fg-2 md:mt-8 md:space-y-5 md:text-[17px]">
             <p>I'm Joseph, a full-stack engineer in Lagos with {person.years} years of building for the web. I studied Electronic Engineering at the University of Nigeria, Nsukka, then trained in software engineering at ALX and in full-stack development at PLP Academy.</p>
             <p>I worked on Community Shield at International Justice Mission, built web applications at Chemical and Allied Products (CAP), and today I build the backend of Kyrier at Yuniq Technologies.</p>
-            <p>When something breaks, I trace it to the first step that fails and fix the cause, not the symptom. And I write down what I learn: <Link to="/work/world-book" className="ulink text-fg">The World Book</Link>, my 631-page field guide, holds 448 checks, 330 of them proven by running them live.</p>
+            <p>When something breaks, I trace it to the first step that fails and fix the cause, not the symptom.</p>
           </div>
-          <Link to={`/writing/${articles[0].slug}`} data-reveal className="group mt-6 flex items-center justify-between gap-4 rounded-[20px] border border-line bg-raised p-4 md:mt-10 md:gap-6 md:rounded-[24px] md:p-6 transition-colors hover:border-line-strong">
-            <span><span className="block font-mono text-[12px] tracking-[0.08em] text-muted uppercase">Writing · {articles[0].minutes} min read</span><span className="mt-1.5 block text-[17px] font-medium tracking-[-0.02em] md:mt-2 md:text-[20px]">{articles[0].title}</span><span className="mt-1 block text-[14px] leading-relaxed text-fg-2">{articles[0].dek}</span></span>
-            <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line-strong transition-colors group-hover:bg-fg group-hover:text-bg"><Arrow /></span>
+          <dl data-reveal className="mt-8 grid grid-cols-2 gap-y-5 border-t border-line pt-6 sm:grid-cols-4 md:mt-10">
+            {facts.map(([k, v]) => <div key={k} className="pr-4"><dt className="text-[12px] text-muted">{k}</dt><dd className="mt-1 text-[14px] leading-snug text-fg md:text-[15px]">{v}</dd></div>)}
+          </dl>
+          <Link to={`/writing/${articles[0].slug}`} data-reveal className="group mt-8 flex items-center justify-between gap-6 border-t border-line pt-6">
+            <span><span className="block font-mono text-[11px] tracking-[0.08em] text-muted uppercase">Writing · {articles[0].minutes} min read</span><span className="mt-1.5 block text-[17px] font-medium tracking-[-0.02em] group-hover:text-accent md:text-[19px]">{articles[0].title}</span></span>
+            <Arrow className="size-4 shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
           </Link>
         </div>
       </Container>
@@ -182,50 +175,45 @@ function About() {
   );
 }
 
-// the tools shown at a glance (all of them appear again, with the rest, in the cards below and in the CV)
+// the tools shown at a glance (all of them appear again in the areas below and in the CV)
 const tools = ["TypeScript", "Go", "Node.js", "Hono", "React", "Next.js", "Tailwind CSS", "Figma", "PostgreSQL", "Redis", "Drizzle", "Cloudflare Workers", "Docker", "Kubernetes", "Linux", "GitHub Actions"];
 
+// Capabilities: the tools as one clean row of logos, then the areas as an editorial grid with thin dividers
 function Capabilities() {
-  // the first card is a feature card across the row (text left, tools right); the other six sit in even rows
-  const span = (i: number) => (i === 0 ? "md:col-span-2 lg:col-span-3" : "");
-  const wide = (i: number) => (i === 0 ? "md:grid md:grid-cols-2 md:gap-x-10" : "");
-  const side = (i: number) => (i === 0 ? "md:col-start-2 md:row-span-2 md:row-start-2 md:self-center md:pt-0" : "");
   return (
-    <section id="capabilities" className="later py-10 md:py-20">
+    <section id="capabilities" className="later py-14 md:py-24">
       <Container>
-        <div data-reveal className="mb-7 md:mb-16"><Label>Capabilities</Label><h2 className={`mt-5 text-[28px] leading-[1.05] md:text-[clamp(40px,4.8vw,64px)] md:leading-[1] ${display}`}>What I bring to a <span className="serif">team</span></h2></div>
-        {/* every main tool at a glance: nothing moves, nothing to wait for */}
-        <div data-reveal>
-          <Label className="mb-5">Tools I work with</Label>
-          <ul className="grid grid-cols-4 gap-px overflow-hidden rounded-[18px] border border-line bg-line sm:grid-cols-8 md:rounded-[24px]">
-            {tools.map((t) => (
-              <li key={t} className="group flex flex-col items-center justify-center gap-3 bg-raised px-1.5 py-6 text-center transition-colors duration-300 hover:bg-surface md:py-8">
-                <span className="text-fg-2 transition-colors duration-300 group-hover:text-fg"><Mark name={t} size={28} hidden /></span>
-                <span className="text-[12px] leading-tight text-muted transition-colors duration-300 group-hover:text-fg-2">{t}</span>
-              </li>
-            ))}
-          </ul>
+        <div data-reveal className="grid gap-5 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-7"><Label>Capabilities</Label><h2 className={`mt-5 text-[28px] leading-[1.05] md:text-[clamp(40px,4.8vw,64px)] md:leading-[1] ${display}`}>What I bring to a <span className="serif">team</span></h2></div>
+          <p className="max-w-[40ch] text-[15px] leading-relaxed text-fg-2 md:col-span-5 md:text-[16px]">Backend first, full-stack when the product needs it: from the first screen to the last row in the database.</p>
         </div>
-        <div className="mt-3 grid gap-3 md:mt-4 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
-          {capabilities.map((c, i) => (
-            <article key={c.title} data-reveal data-spot className={`spot-card flex flex-col rounded-[18px] border border-line bg-raised p-5 md:rounded-[24px] md:p-8 ${span(i)} ${wide(i)}`}>
-              <div className={`flex items-center justify-between ${i === 0 ? "md:col-span-2" : ""}`}>
-                <span className="grid size-12 place-items-center rounded-2xl border border-accent/30 bg-gradient-to-br from-accent/25 to-violet/10 text-accent shadow-[0_0_28px_-8px_rgb(255_138_76/0.6)]"><AreaIcon title={c.title} /></span>
-                <span aria-hidden className="pointer-events-none absolute -top-2 right-4 text-[72px] leading-none font-semibold tracking-[-0.05em] text-white/[0.035] md:text-[96px]">{two(i + 1)}</span>
-              </div>
-              <h3 className="mt-5 text-[18px] font-medium tracking-[-0.02em] md:mt-10 md:text-[24px] md:tracking-[-0.025em]">{c.title}</h3>
-              <p className="mt-1.5 max-w-[46ch] text-[14px] leading-relaxed text-fg-2 md:mt-2 md:text-[15px]">{c.text}</p>
-              <ul className={`mt-auto flex flex-wrap content-start gap-1.5 pt-5 md:gap-2 md:pt-8 ${side(i)}`}>{c.tools.map((t) => <li key={t} className="rounded-full border border-line bg-white/[0.02] px-2.5 py-0.5 text-[11px] text-fg-2 md:px-3 md:py-1 md:text-[12px]">{t}</li>)}</ul>
-            </article>
+
+        <ul data-reveal className="mt-10 grid grid-cols-4 gap-y-7 border-y border-line py-8 sm:grid-cols-8 md:mt-14 md:py-10">
+          {tools.map((t) => (
+            <li key={t} className="group flex flex-col items-center gap-2.5 text-center">
+              <span className="text-fg-2 transition-colors duration-300 group-hover:text-fg"><Mark name={t} size={26} hidden /></span>
+              <span className="text-[11px] leading-tight text-muted transition-colors duration-300 group-hover:text-fg-2 md:text-[12px]">{t}</span>
+            </li>
           ))}
-        </div>
+        </ul>
+
+        <ol className="mt-4 grid gap-x-12 md:grid-cols-2 lg:grid-cols-3">
+          {capabilities.map((c, i) => (
+            <li key={c.title} data-reveal className={`border-b border-line py-7 md:py-9 ${i === capabilities.length - 1 ? "md:col-span-2 lg:col-span-3" : ""}`}>
+              <div className="flex items-center gap-3">
+                <span className="text-accent"><AreaIcon title={c.title} className="size-[22px]" /></span>
+                <span className="font-mono text-[11px] text-muted">{two(i + 1)}</span>
+              </div>
+              <h3 className="mt-4 text-[18px] font-medium tracking-[-0.02em] md:text-[21px]">{c.title}</h3>
+              <p className="mt-2 max-w-[62ch] text-[14px] leading-relaxed text-fg-2 md:text-[15px]">{c.text}</p>
+              <p className="mt-3 max-w-[90ch] text-[12.5px] leading-relaxed text-muted">{c.tools.join(" · ")}</p>
+            </li>
+          ))}
+        </ol>
       </Container>
     </section>
   );
 }
-
-// "International Justice Mission (IJM)" -> IJM, "Yuniq Technologies" -> YT, "University of Nigeria, Nsukka" -> UNN
-const badge = (s: string) => s.match(/\(([A-Z]{2,})\)/)?.[1] ?? (/^[A-Z]{2,}\b/.test(s) ? s.split(" ")[0] : s.split(/[\s,]+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join("").slice(0, 3));
 
 // each organisation's own logo (public/img/logos)
 const logo: Record<string, string> = {
