@@ -46,7 +46,7 @@ export function Header() {
 }
 
 // Phones: a full-width tab bar, flat like a native app's; the active tab is amber (client.ts lights it).
-const tabs = [["home", "Home", "/", icon.home], ["work", "Work", "/#p-work", icon.work], ["cv", "CV", "/resume", icon.doc], ["contact", "Contact", "/#p-contact", icon.mail]] as const;
+const tabs = [["home", "Home", "/", icon.home], ["work", "Work", "/#work", icon.work], ["cv", "CV", "/resume", icon.doc], ["contact", "Contact", "/#contact", icon.mail]] as const;
 
 export function TabBar() {
   return (

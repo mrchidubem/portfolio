@@ -35,7 +35,7 @@ for (const b of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
 // finds them too. Links to a part of the page glide there (desktop.ts swaps in its smooth scroll); "Home" on the
 // home page glides to the top.
 const phone = matchMedia("(max-width: 767.98px)");
-const alias: Record<string, string> = { work: "p-work", about: "p-about", contact: "p-contact", experience: "p-experience", capabilities: "p-what" };
+const alias: Record<string, string> = {}; // one layout on every screen now: every id is the same everywhere
 const find = (id: string) => document.getElementById(phone.matches && alias[id] ? alias[id] : id);
 const glide = (el: HTMLElement) => {
   root.classList.add("all-rendered"); // lay out every section first, so the jump lands exactly on the target
@@ -68,7 +68,7 @@ else if (location.pathname.startsWith("/work/")) light("work");
 else if (location.pathname === "/") {
   light("home");
   const tabOf = new Map<Element, string>();
-  for (const [id, tab] of [["p-work", "work"], ["p-contact", "contact"]]) { const s = document.getElementById(id)?.closest("section"); if (s) tabOf.set(s, tab); }
+  for (const [id, tab] of [["work", "work"], ["contact", "contact"]]) { const s = document.getElementById(id); if (s) tabOf.set(s, tab); }
   let current = "home";
   const seen = new IntersectionObserver((entries) => {
     for (const e of entries) { const tab = tabOf.get(e.target)!; if (e.isIntersecting) current = tab; else if (current === tab) current = "home"; }

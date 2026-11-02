@@ -4,7 +4,6 @@ import { capabilities, education, experience, person, projects } from "../data";
 import { Arrow, Container, Label, Rise, Status, delay } from "../components/ui";
 import { ProjectVisual } from "../components/visuals";
 import { AreaIcon, Mark } from "../components/icons";
-import PhoneHome from "./PhoneHome";
 import { articles } from "../articles";
 
 const display = "font-medium tracking-[-0.05em]";
@@ -28,20 +27,20 @@ function Hero() {
       <canvas data-aurora aria-hidden className="absolute inset-0 -z-10 size-full" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-bg" />
 
-      <Container className="flex flex-1 flex-col justify-center pt-28 pb-16">
+      <Container className="flex flex-1 flex-col justify-center pt-24 pb-28 md:pt-28 md:pb-16">
         <div data-hero-inner className="grid items-center gap-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-16">
           <div>
             <p data-fade style={delay(0)} className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pr-4 pl-1.5 text-[13px] text-fg-2 backdrop-blur-md">
               <img src="/img/joseph-avatar.webp" alt="" width={144} height={144} className="size-7 rounded-full object-cover" />
-              <span className="text-fg">{person.name}</span><span className="text-muted">·</span>{person.role}, Lagos
+              <span className="hidden text-fg sm:inline">{person.name}</span><span className="hidden text-muted sm:inline">·</span><span><span className="text-fg sm:text-fg-2">{person.role}</span>, Lagos</span>
             </p>
-            <h1 aria-label="I design products and build the systems behind them." className="mt-7 text-[clamp(44px,5.2vw,80px)] leading-[1.04] font-medium tracking-[-0.045em]">
+            <h1 aria-label="I design products and build the systems behind them." className="mt-6 text-[clamp(38px,5.2vw,80px)] leading-[1.06] font-medium tracking-[-0.045em] md:mt-7">
               <Rise text="I design products and build the" /> <Rise text="systems" start={26} className="serif" /> <Rise text="behind them." start={33} />
             </h1>
-            <p data-fade style={delay(0.5)} className="mt-7 max-w-[520px] text-[17px] leading-relaxed text-fg-2 md:text-[18px]">
+            <p data-fade style={delay(0.5)} className="mt-5 max-w-[520px] text-[16px] leading-relaxed text-fg-2 md:mt-7 md:text-[18px]">
               Full-stack engineer with {person.years} years of building for the web. Today I build the backend of Kyrier at Yuniq Technologies, on Cloudflare Workers and Node.
             </p>
-            <div data-fade style={delay(0.6)} className="mt-9 flex flex-wrap items-center gap-3">
+            <div data-fade style={delay(0.6)} className="mt-8 flex flex-wrap items-center gap-3 md:mt-9">
               <a href="#work" data-magnetic className="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3.5 text-[15px] font-medium text-bg">View work <Arrow className="rotate-135" /></a>
               <a href={person.cv} download data-magnetic className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.05] px-6 py-3.5 text-[15px] font-medium backdrop-blur-md">Download CV</a>
               <span className="ml-2 flex items-center gap-2 text-[13px] text-fg-2"><span className="live-dot size-2 rounded-full bg-live" />Open to roles and freelance</span>
@@ -66,7 +65,7 @@ function Hero() {
                 ))}
               </div>
             </div>
-            <div className="mt-5 flex items-center justify-between gap-6">
+            <div className="mt-5 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
               <Link data-slide-link to={`/work/${slides[0].slug}`} className="group min-w-0">
                 <span data-slide-title className="block truncate text-[16px] font-medium">{slides[0].name}</span>
                 <span data-slide-line className="block truncate text-[14px] text-muted group-hover:text-fg-2">{slides[0].line} · View case study</span>
@@ -91,10 +90,10 @@ function Statement() {
   const words = statement.split(" ");
   const slice = 34 / words.length;
   return (
-    <section className="py-24 md:py-32">
+    <section className="py-16 md:py-32">
       <Container>
         <Label>How I work</Label>
-        <p data-words className={`mt-8 max-w-[21ch] text-[clamp(32px,4.4vw,60px)] leading-[1.08] ${display}`}>
+        <p data-words className={`mt-8 max-w-[21ch] text-[clamp(28px,4.4vw,60px)] leading-[1.1] ${display}`}>
           {words.map((w, i) => (
             <span key={i} className={`word ${w.startsWith("*") ? "serif" : ""}`} style={{ "--a": `${(18 + i * slice).toFixed(2)}%`, "--b": `${(18 + (i + 1.6) * slice).toFixed(2)}%` } as CSSProperties}>
               {w.replaceAll("*", "")}{" "}
@@ -111,7 +110,7 @@ function Work() {
     <section id="work" className="later pt-8 pb-16 md:pt-12 md:pb-24">
       <Container>
         <div data-reveal className="mb-10 flex items-end justify-between gap-6 md:mb-14">
-          <div><Label>Selected work · 2026</Label><h2 className={`mt-5 text-[clamp(40px,4.8vw,64px)] leading-[1] ${display}`}>Recent <span className="serif">projects</span></h2></div>
+          <div><Label>Selected work · 2026</Label><h2 className={`mt-5 text-[clamp(34px,4.8vw,64px)] leading-[1.02] ${display}`}>Recent <span className="serif">projects</span></h2></div>
           <span className="pb-2 font-mono text-[13px] text-muted">({two(projects.length)})</span>
         </div>
         {/* Each card sticks a little lower than the one before, so they stack like a deck as you scroll.
@@ -146,7 +145,7 @@ function Work() {
 function About() {
   const facts = [["Based in", person.city], ["Experience", `${person.years} years`], ["Focus", "Backend, cloud and data"], ["Studied", "Electronic Engineering, UNN"]];
   return (
-    <section id="about" className="later py-24 md:py-28">
+    <section id="about" className="later py-16 md:py-28">
       <Container className="grid gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <div data-reveal className="overflow-hidden rounded-[24px] border border-line-strong bg-raised lg:sticky lg:top-28">
@@ -167,7 +166,7 @@ function About() {
           </div>
         </div>
         <div className="lg:col-span-7">
-          <div data-reveal><Label>About</Label><h2 className={`mt-5 text-[clamp(40px,4.8vw,64px)] leading-[1] ${display}`}>From circuits to the <span className="serif">cloud</span></h2></div>
+          <div data-reveal><Label>About</Label><h2 className={`mt-5 text-[clamp(34px,4.8vw,64px)] leading-[1.02] ${display}`}>From circuits to the <span className="serif">cloud</span></h2></div>
           <div data-reveal className="mt-10 space-y-6 text-[18px] leading-relaxed text-fg-2">
             <p>I'm Joseph, a full-stack engineer in Lagos with {person.years} years of building for the web. I studied Electronic Engineering at the University of Nigeria, Nsukka, then trained in software engineering at ALX and in full-stack development at PLP Academy.</p>
             <p>I worked on Community Shield at International Justice Mission, built web applications at Chemical and Allied Products (CAP), and today I build the backend of Kyrier at Yuniq Technologies.</p>
@@ -189,9 +188,9 @@ const tools = ["TypeScript", "Go", "Node.js", "Hono", "React", "Next.js", "Tailw
 function Capabilities() {
   const span = (i: number) => (i === 0 ? "md:col-span-2" : i === capabilities.length - 1 ? "lg:col-span-2" : "");
   return (
-    <section id="capabilities" className="later py-20 md:py-24">
+    <section id="capabilities" className="later py-14 md:py-24">
       <Container>
-        <div data-reveal className="mb-12 md:mb-16"><Label>Capabilities</Label><h2 className={`mt-5 text-[clamp(40px,4.8vw,64px)] leading-[1] ${display}`}>What I bring to a <span className="serif">team</span></h2></div>
+        <div data-reveal className="mb-12 md:mb-16"><Label>Capabilities</Label><h2 className={`mt-5 text-[clamp(34px,4.8vw,64px)] leading-[1.02] ${display}`}>What I bring to a <span className="serif">team</span></h2></div>
         {/* every main tool at a glance: nothing moves, nothing to wait for */}
         <div data-reveal>
           <Label className="mb-5">Tools I work with</Label>
@@ -225,9 +224,9 @@ function Capabilities() {
 function Experience() {
   const jobs = experience.filter((e) => !e.todo);
   return (
-    <section id="experience" className="later py-20 md:py-24">
+    <section id="experience" className="later py-14 md:py-24">
       <Container>
-        <div data-reveal className="mb-12 md:mb-16"><Label>Experience</Label><h2 className={`mt-5 text-[clamp(40px,4.8vw,64px)] leading-[1] ${display}`}>Where I have <span className="serif">worked</span></h2></div>
+        <div data-reveal className="mb-12 md:mb-16"><Label>Experience</Label><h2 className={`mt-5 text-[clamp(34px,4.8vw,64px)] leading-[1.02] ${display}`}>Where I have <span className="serif">worked</span></h2></div>
         <ol className="border-b border-line">
           {jobs.map((e) => (
             <li key={e.company} data-reveal className="group grid gap-3 border-t border-line py-9 md:grid-cols-12 md:gap-8 md:py-11">
@@ -254,11 +253,11 @@ function Experience() {
 function Contact() {
   const socials = [["GitHub", person.links.github], ["LinkedIn", person.links.linkedin], ["X", person.links.x], ["Résumé", "/resume"]];
   return (
-    <section id="contact" className="later relative isolate overflow-hidden pt-24 pb-20 [contain-intrinsic-size:auto_900px] md:pt-32 md:pb-24">
+    <section id="contact" className="later relative isolate overflow-hidden pt-16 pb-16 [contain-intrinsic-size:auto_900px] md:pt-32 md:pb-24">
       <div aria-hidden className="absolute -bottom-48 left-1/2 -z-10 h-[560px] w-[1200px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(139_108_255/0.26),rgb(255_138_76/0.10)_55%,transparent)] blur-2xl" />
       <Container>
         <Label>Contact</Label>
-        <h2 data-reveal className="mt-8 text-[clamp(44px,5.2vw,80px)] leading-[1] font-medium tracking-[-0.045em]">Have something<br />worth <span className="serif">building?</span></h2>
+        <h2 data-reveal className="mt-8 text-[clamp(38px,5.2vw,80px)] leading-[1.02] font-medium tracking-[-0.045em]">Have something<br />worth <span className="serif">building?</span></h2>
         <div data-reveal className="mt-14 flex flex-col gap-8 border-t border-line pt-10 md:flex-row md:items-end md:justify-between">
           <p className="max-w-[420px] text-[18px] leading-relaxed text-fg-2">Open to full-time roles and freelance projects. Email is the best way to reach me.</p>
           <div className="grid gap-3 sm:flex sm:items-center">
@@ -279,8 +278,7 @@ function Contact() {
 export default function Home() {
   return (
     <>
-      <div className="md:hidden"><PhoneHome /></div>
-      <div className="hidden md:block"><Hero /><Statement /><Work /><About /><Capabilities /><Experience /><Contact /></div>
+      <Hero /><Statement /><Work /><About /><Capabilities /><Experience /><Contact />
     </>
   );
 }
