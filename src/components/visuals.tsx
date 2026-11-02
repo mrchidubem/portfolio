@@ -12,6 +12,17 @@ const tint: Record<Project["slug"], string> = {
   beacon: "bg-[linear-gradient(140deg,#160f24_0%,#4a2a86_100%)]",
 };
 
+// the name side of each stacked card: a pale wash of the project's own colour, like Apple's product tiles
+export const panel: Record<Project["slug"], string> = {
+  kyrier: "bg-[linear-gradient(160deg,#f5f8ff_0%,#dde6ff_100%)]",
+  "world-book": "bg-[linear-gradient(160deg,#fcf8f1_0%,#f1e3cc_100%)]",
+  fransunisoft: "bg-[linear-gradient(160deg,#fff7f1_0%,#fde2d0_100%)]",
+  hospital: "bg-[linear-gradient(160deg,#f3f8fd_0%,#d9e9f7_100%)]",
+  movieverse: "bg-[linear-gradient(160deg,#f2fafc_0%,#d6eef6_100%)]",
+  ajo: "bg-[linear-gradient(160deg,#f1fbf7_0%,#d4f0e5_100%)]",
+  beacon: "bg-[linear-gradient(160deg,#f8f5ff_0%,#ece5fd_100%)]",
+};
+
 // the soft coloured light at the top of each case page, in the project's own colour
 export const glow: Record<Project["slug"], string> = {
   kyrier: "bg-[radial-gradient(55%_75%_at_75%_0%,rgb(46_92_255/0.34),transparent_70%)]",

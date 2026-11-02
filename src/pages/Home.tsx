@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { Link } from "react-router";
 import { capabilities, education, experience, person, projects } from "../data";
 import { Arrow, Container, Label, Rise, Status, delay } from "../components/ui";
-import { ProjectVisual } from "../components/visuals";
+import { ProjectVisual, panel } from "../components/visuals";
 import { AreaIcon, Mark } from "../components/icons";
 import { articles } from "../articles";
 
@@ -120,15 +120,15 @@ function Work() {
             <article key={p.slug} data-stack data-next={i < projects.length - 1 ? "" : undefined} className="sticky mb-5 md:mb-8"
               style={{ top: `${88 + i * 14}px`, ...(i > 0 && { "--self": `--s${i}` }), ...(i < projects.length - 1 && { "--next": `--s${i + 1}` }) } as CSSProperties}>
               <Link to={`/work/${p.slug}`} data-cursor-label="View" data-stack-inner className="group relative grid origin-top overflow-hidden rounded-[20px] border border-line-strong md:rounded-[24px] bg-raised shadow-[0_-12px_40px_-28px_rgb(0_0_0/0.18)] md:h-[min(500px,calc(100svh-150px))] md:grid-cols-[0.9fr_1.1fr]">
-                <div className="flex flex-col justify-between gap-5 p-5 md:gap-8 md:p-10">
+                <div className={`flex flex-col justify-between gap-5 p-5 md:gap-8 md:p-10 ${panel[p.slug]}`}>
                   <div className="flex items-center justify-between font-mono text-[11px] text-muted md:text-[12px]"><span>{two(i + 1)} / {two(projects.length)}</span><Status value={p.status} /></div>
                   <div>
                     <h3 className={`text-[24px] leading-[1.05] md:text-[clamp(32px,3.2vw,44px)] md:leading-[1] ${display}`}>{p.name}</h3>
                     <p className="mt-2 max-w-[40ch] text-[14px] leading-relaxed text-fg-2 md:mt-5 md:text-[17px]">{p.line}</p>
                   </div>
                   <div className="flex items-end justify-between gap-6">
-                    <p className="max-w-[34ch] font-mono text-[11px] leading-relaxed text-fg-2/80 md:text-[13px]">{p.stack.slice(0, 5).join(" · ")}</p>
-                    <span className="grid size-12 shrink-0 place-items-center rounded-full border border-line-strong transition-colors duration-300 group-hover:bg-fg group-hover:text-bg"><Arrow /></span>
+                    <p className="max-w-[34ch] font-mono text-[11px] leading-relaxed text-fg-2 md:text-[13px]">{p.stack.slice(0, 5).join(" · ")}</p>
+                    <span className="grid size-12 shrink-0 place-items-center rounded-full border border-black/10 bg-white/70 transition-colors duration-300 group-hover:border-[#0071e3] group-hover:bg-[#0071e3] group-hover:text-white"><Arrow /></span>
                   </div>
                 </div>
                 <div className="relative -order-1 aspect-[16/10] overflow-hidden md:order-none md:aspect-auto"><ProjectVisual p={p} fill /></div>
