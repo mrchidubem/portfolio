@@ -27,8 +27,8 @@ export function Header() {
           <img src="/img/joseph-avatar.webp" alt="" width={144} height={144} className="size-9 shrink-0 rounded-full object-cover ring-1 ring-line-strong" />
           <span className="min-w-0 leading-tight"><span className="block truncate text-[15px] font-semibold tracking-[-0.01em]">Joseph Okafor</span><span className="block truncate text-[12px] text-muted">{person.role}</span></span>
         </Link>
-        <a href={`mailto:${person.email}`} aria-label="Email Joseph" className="grid size-10 place-items-center rounded-full bg-surface text-fg-2 active:scale-95"><Icon d={icon.mail} className="size-[19px]" /></a>
-        <a href={person.cv} download aria-label="Download CV" className="grid size-10 place-items-center rounded-full bg-surface text-fg-2 active:scale-95"><Icon d={icon.cv} className="size-[19px]" /></a>
+        <a href={`mailto:${person.email}`} aria-label="Email Joseph" className="grid size-10 place-items-center rounded-full text-accent transition-colors active:scale-95 active:bg-black/5"><Icon d={icon.mail} className="size-[19px]" /></a>
+        <a href={person.cv} download aria-label="Download CV" className="grid size-10 place-items-center rounded-full text-accent transition-colors active:scale-95 active:bg-black/5"><Icon d={icon.cv} className="size-[19px]" /></a>
       </div>
       {/* tablets and up */}
       <Container className="hidden h-[72px] items-center md:flex">

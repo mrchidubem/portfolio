@@ -288,14 +288,14 @@ function Contact() {
       <Container>
         <Label>Contact</Label>
         <h2 data-reveal className="mt-5 text-[32px] leading-[1.05] font-medium tracking-[-0.04em] md:mt-8 md:text-[clamp(44px,5.2vw,80px)] md:leading-[1.02] md:tracking-[-0.045em]">Have something<br />worth <span className="serif">building?</span></h2>
-        <div data-reveal className="mt-14 flex flex-col gap-8 border-t border-line pt-10 md:flex-row md:items-end md:justify-between">
+        <div data-reveal className="mt-9 flex flex-col gap-6 border-t border-line pt-7 md:mt-14 md:gap-8 md:pt-10 md:flex-row md:items-end md:justify-between">
           <p className="max-w-[420px] text-[15px] leading-relaxed text-fg-2 md:text-[18px]">Open to full-time roles and freelance projects. Email is the best way to reach me.</p>
-          <div className="grid gap-3 sm:flex sm:items-center">
-            <a href={`mailto:${person.email}`} data-magnetic className="rounded-full bg-[#0071e3] hover:bg-[#0077ed] px-6 py-3.5 text-center text-[15px] font-medium text-white md:px-7 md:py-4 md:text-[16px]">{person.email}</a>
-            <button type="button" data-copy={person.email} aria-live="polite" className="rounded-full border border-line-strong px-6 py-3.5 text-[14px] text-fg-2 md:py-4 md:text-[15px] transition-colors hover:text-fg">Copy email</button>
+          <div className="grid gap-1 sm:flex sm:items-center sm:gap-3">
+            <a href={`mailto:${person.email}`} data-magnetic className="rounded-full bg-[#0071e3] hover:bg-[#0077ed] px-6 py-3 text-center text-[15px] font-medium text-white md:px-7 md:py-4 md:text-[16px]">{person.email}</a>
+            <button type="button" data-copy={person.email} aria-live="polite" className="rounded-full px-6 py-3 text-[15px] font-medium text-accent transition-colors active:bg-black/5 sm:border sm:border-line-strong sm:font-normal sm:text-fg-2 sm:hover:text-fg md:py-4">Copy email</button>
           </div>
         </div>
-        <ul className="mt-8 grid grid-cols-2 gap-x-10 gap-y-3 text-[14px] sm:flex sm:flex-wrap md:mt-12 md:text-[15px]">
+        <ul className="mt-6 grid grid-cols-2 gap-x-10 gap-y-3 text-[14px] sm:flex sm:flex-wrap md:mt-12 md:text-[15px]">
           {socials.map(([label, href]) => (
             <li key={label}><a href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "me noopener" } : {})} className="group inline-flex items-center gap-1.5 text-fg-2 hover:text-fg"><span className="ulink">{label}</span><Arrow className="opacity-60" /></a></li>
           ))}
