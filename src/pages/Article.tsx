@@ -21,6 +21,16 @@ export default function Article() {
             <section key={s.heading}>
               <h2 className="text-[22px] font-medium tracking-[-0.02em] md:text-[26px]">{s.heading}</h2>
               <div className="mt-4 space-y-5 text-[16px] leading-[1.75] text-fg-2 md:text-[17px]">{s.paragraphs.map((p, i) => <p key={i}>{p}</p>)}</div>
+              {s.items && (
+                <ul className="mt-5 space-y-3 text-[15px] leading-relaxed text-fg-2 md:text-[16px]">
+                  {s.items.map((it, i) => {
+                    const cut = it.indexOf(": ");
+                    return <li key={i} className="flex gap-3 rounded-2xl border border-line bg-raised px-4 py-3"><span className="mt-0.5 font-mono text-[12px] text-accent">{String(i + 1).padStart(2, "0")}</span><span>{cut > 0 && cut < 50 ? <><span className="font-medium text-fg">{it.slice(0, cut)}</span>{it.slice(cut)}</> : it}</span></li>;
+                  })}
+                </ul>
+              )}
+              {s.quote && <blockquote className="mt-6 border-l-2 border-accent pl-5 font-serif text-[22px] leading-snug text-fg italic md:text-[26px]">{s.quote}</blockquote>}
+              {s.after && <div className="mt-5 space-y-5 text-[16px] leading-[1.75] text-fg-2 md:text-[17px]">{s.after.map((p, i) => <p key={i}>{p}</p>)}</div>}
             </section>
           ))}
         </div>
