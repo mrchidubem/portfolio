@@ -84,6 +84,7 @@ export const projects: Project[] = [
       { title: "Never move a pixel", text: "Links are invisible areas over the existing text. Every page was rendered before and after and compared." },
       { title: "Search that stays put", text: "The browser's find only sees drawn pages, so the reader searches the whole book itself and stops following matches the moment you jump elsewhere." },
     ],
+    note: "The reader opens by request: tell me who you are and why you would like to read it, and I approve access.",
     results: [["448", "checks across 22 areas"], ["330", "proven by running them live"], ["1,844", "internal links added"], ["631/631", "pages pixel-identical after linking"]],
   },
   {
