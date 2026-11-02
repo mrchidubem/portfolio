@@ -127,7 +127,7 @@ function Work() {
                     <p className="mt-2 max-w-[40ch] text-[14px] leading-relaxed text-fg-2 md:mt-5 md:text-[17px]">{p.line}</p>
                   </div>
                   <div className="flex items-end justify-between gap-6">
-                    <p className="max-w-[32ch] font-mono text-[11px] leading-relaxed text-muted md:text-[13px]">{p.stack.slice(0, 5).join(" · ")}</p>
+                    <p className="max-w-[34ch] font-mono text-[11px] leading-relaxed text-fg-2/80 md:text-[13px]">{p.stack.slice(0, 5).join(" · ")}</p>
                     <span className="grid size-12 shrink-0 place-items-center rounded-full border border-line-strong transition-colors duration-300 group-hover:bg-fg group-hover:text-bg"><Arrow /></span>
                   </div>
                 </div>
@@ -186,7 +186,10 @@ function About() {
 const tools = ["TypeScript", "Go", "Node.js", "Hono", "React", "Next.js", "Tailwind CSS", "Figma", "PostgreSQL", "Redis", "Drizzle", "Cloudflare Workers", "Docker", "Kubernetes", "Linux", "GitHub Actions"];
 
 function Capabilities() {
-  const span = (i: number) => (i === 0 ? "md:col-span-2" : i === capabilities.length - 1 ? "lg:col-span-2" : "");
+  // the first card is a feature card across the row (text left, tools right); the other six sit in even rows
+  const span = (i: number) => (i === 0 ? "md:col-span-2 lg:col-span-3" : "");
+  const wide = (i: number) => (i === 0 ? "md:grid md:grid-cols-2 md:gap-x-10" : "");
+  const side = (i: number) => (i === 0 ? "md:col-start-2 md:row-span-2 md:row-start-2 md:self-center md:pt-0" : "");
   return (
     <section id="capabilities" className="later py-10 md:py-20">
       <Container>
@@ -205,14 +208,14 @@ function Capabilities() {
         </div>
         <div className="mt-3 grid gap-3 md:mt-4 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
           {capabilities.map((c, i) => (
-            <article key={c.title} data-reveal data-spot className={`spot-card flex flex-col rounded-[18px] border border-line bg-raised p-5 md:rounded-[24px] md:p-8 ${span(i)}`}>
-              <div className="flex items-center justify-between">
+            <article key={c.title} data-reveal data-spot className={`spot-card flex flex-col rounded-[18px] border border-line bg-raised p-5 md:rounded-[24px] md:p-8 ${span(i)} ${wide(i)}`}>
+              <div className={`flex items-center justify-between ${i === 0 ? "md:col-span-2" : ""}`}>
                 <span className="grid size-12 place-items-center rounded-2xl border border-accent/25 bg-accent/10 text-accent"><AreaIcon title={c.title} /></span>
                 <span className="font-mono text-[12px] text-muted">{two(i + 1)}</span>
               </div>
               <h3 className="mt-5 text-[18px] font-medium tracking-[-0.02em] md:mt-10 md:text-[24px] md:tracking-[-0.025em]">{c.title}</h3>
               <p className="mt-1.5 max-w-[46ch] text-[14px] leading-relaxed text-fg-2 md:mt-2 md:text-[15px]">{c.text}</p>
-              <ul className="mt-auto flex flex-wrap gap-1.5 pt-5 md:gap-2 md:pt-8">{c.tools.map((t) => <li key={t} className="rounded-full border border-line bg-white/[0.02] px-2.5 py-0.5 text-[11px] text-fg-2 md:px-3 md:py-1 md:text-[12px]">{t}</li>)}</ul>
+              <ul className={`mt-auto flex flex-wrap content-start gap-1.5 pt-5 md:gap-2 md:pt-8 ${side(i)}`}>{c.tools.map((t) => <li key={t} className="rounded-full border border-line bg-white/[0.02] px-2.5 py-0.5 text-[11px] text-fg-2 md:px-3 md:py-1 md:text-[12px]">{t}</li>)}</ul>
             </article>
           ))}
         </div>
