@@ -147,29 +147,32 @@ function About() {
   const facts = [["Based in", "Lagos, Nigeria"], ["Experience", `${person.years} years`], ["Focus", "Backend, cloud, data"], ["Studied", "Electronic Eng., UNN"]];
   return (
     <section id="about" className="later py-14 md:py-24">
-      <Container className="grid gap-10 md:grid-cols-12 md:gap-14 lg:gap-20">
-        <figure data-reveal className="relative md:col-span-5">
+      <Container>
+      {/* a sand sheet, one step darker than the Experience ivory */}
+      <div className="grid gap-10 rounded-[28px] bg-[#ddd5c7] px-5 py-8 text-[#1c1915] shadow-[0_40px_100px_-40px_rgb(0_0_0/0.9)] md:grid-cols-12 md:gap-12 md:rounded-[36px] md:p-10 lg:gap-16 lg:p-12">
+        <figure data-reveal className="relative md:col-span-5 md:self-center">
           <img src={person.photo} alt={`Portrait of ${person.name}`} width={460} height={460} loading="lazy" className="aspect-[4/5] w-full rounded-[24px] object-cover object-[72%_40%] md:rounded-[28px]" />
-          <figcaption className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-bg/70 px-4 py-3 text-[13px] backdrop-blur-xl">
+          <figcaption className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-bg/70 px-4 py-3 text-[13px] text-fg backdrop-blur-xl">
             <span className="flex items-center gap-2.5"><span className="live-dot size-2 shrink-0 rounded-full bg-live" />Open to roles and freelance</span>
             <span className="font-mono text-[12px] text-fg-2">Lagos <span data-clock>--:--</span></span>
           </figcaption>
         </figure>
         <div className="md:col-span-7 md:self-center">
-          <div data-reveal><Label>About</Label><h2 className={`mt-5 text-[28px] leading-[1.05] md:text-[clamp(40px,4.8vw,64px)] md:leading-[1] ${display}`}>From circuits to the <span className="serif">cloud</span></h2></div>
-          <div data-reveal className="mt-6 max-w-[60ch] space-y-4 text-[15px] leading-relaxed text-fg-2 md:mt-8 md:space-y-5 md:text-[17px]">
+          <div data-reveal><p className="flex items-center gap-2.5 font-mono text-[12px] tracking-[0.08em] text-[#5a534a] uppercase"><span aria-hidden className="h-px w-5 bg-[#c2410c]" />About</p><h2 className={`mt-5 text-[28px] leading-[1.05] md:text-[clamp(40px,4.8vw,64px)] md:leading-[1] ${display}`}>From circuits to the <span className="serif">cloud</span></h2></div>
+          <div data-reveal className="mt-6 max-w-[60ch] space-y-4 text-[15px] leading-relaxed text-[#47413a] md:mt-8 md:space-y-5 md:text-[17px]">
             <p>I'm Joseph, a full-stack engineer in Lagos with {person.years} years of building for the web. I studied Electronic Engineering at the University of Nigeria, Nsukka, then trained in software engineering at ALX and in full-stack development at PLP Academy.</p>
             <p>I worked on Community Shield at International Justice Mission, built web applications at Chemical and Allied Products (CAP), and today I build the backend of Kyrier at Yuniq Technologies.</p>
             <p>When something breaks, I trace it to the first step that fails and fix the cause, not the symptom.</p>
           </div>
-          <dl data-reveal className="mt-8 grid grid-cols-2 gap-y-5 border-t border-line pt-6 sm:grid-cols-4 md:mt-10">
-            {facts.map(([k, v]) => <div key={k} className="pr-4"><dt className="text-[12px] text-muted">{k}</dt><dd className="mt-1 text-[14px] leading-snug text-fg md:text-[15px]">{v}</dd></div>)}
+          <dl data-reveal className="mt-8 grid grid-cols-2 gap-y-5 border-t border-black/10 pt-6 sm:grid-cols-4 md:mt-10">
+            {facts.map(([k, v]) => <div key={k} className="pr-4"><dt className="text-[12px] text-[#5a534a]">{k}</dt><dd className="mt-1 text-[14px] leading-snug text-[#1c1915] md:text-[15px]">{v}</dd></div>)}
           </dl>
-          <Link to={`/writing/${articles[0].slug}`} data-reveal className="group mt-8 flex items-center justify-between gap-6 border-t border-line pt-6">
-            <span><span className="block font-mono text-[11px] tracking-[0.08em] text-muted uppercase">Writing · {articles[0].minutes} min read</span><span className="mt-1.5 block text-[17px] font-medium tracking-[-0.02em] group-hover:text-accent md:text-[19px]">{articles[0].title}</span></span>
+          <Link to={`/writing/${articles[0].slug}`} data-reveal className="group mt-8 flex items-center justify-between gap-6 border-t border-black/10 pt-6">
+            <span><span className="block font-mono text-[11px] tracking-[0.08em] text-[#5a534a] uppercase">Writing · {articles[0].minutes} min read</span><span className="mt-1.5 block text-[17px] font-medium tracking-[-0.02em] group-hover:text-[#a3360a] md:text-[19px]">{articles[0].title}</span></span>
             <Arrow className="size-4 shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
           </Link>
         </div>
+      </div>
       </Container>
     </section>
   );
@@ -233,13 +236,13 @@ function Experience() {
     <section id="experience" className="later py-10 md:py-20">
       {/* an ivory sheet floating on the dark page, with the same rounded corners as every other card */}
       <Container>
-      <div className="grid gap-10 rounded-[28px] bg-[#ece7dd] px-5 py-12 text-[#0b0b12] shadow-[0_40px_100px_-40px_rgb(0_0_0/0.9)] md:rounded-[36px] md:px-12 md:py-16 lg:grid-cols-12 lg:gap-16 lg:px-16 lg:py-20">
+      <div className="grid gap-10 rounded-[28px] bg-[#ece7dd] px-5 py-12 text-[#1c1915] shadow-[0_40px_100px_-40px_rgb(0_0_0/0.9)] md:rounded-[36px] md:px-12 md:py-16 lg:grid-cols-12 lg:gap-16 lg:px-16 lg:py-20">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            <p className="flex items-center gap-2.5 font-mono text-[12px] tracking-[0.08em] text-[#5b5868] uppercase"><span aria-hidden className="h-px w-5 bg-[#c2410c]" />Experience</p>
+            <p className="flex items-center gap-2.5 font-mono text-[12px] tracking-[0.08em] text-[#635c53] uppercase"><span aria-hidden className="h-px w-5 bg-[#c2410c]" />Experience</p>
             <h2 className={`mt-5 text-[30px] leading-[1.05] md:text-[clamp(40px,4.4vw,60px)] md:leading-[1] ${display}`}>Where I have <span className="serif">worked</span></h2>
-            <p className="mt-5 max-w-[34ch] text-[15px] leading-relaxed text-[#3d3a48] md:text-[16px]">{person.years} years across a global non-profit, a listed manufacturer and a product company.</p>
-            <a href={person.cv} download className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#0b0b12] px-5 py-3 text-[14px] font-medium text-[#f2efe8]">Download CV <Arrow className="rotate-135" /></a>
+            <p className="mt-5 max-w-[34ch] text-[15px] leading-relaxed text-[#47413a] md:text-[16px]">{person.years} years across a global non-profit, a listed manufacturer and a product company.</p>
+            <a href={person.cv} download className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#1c1915] px-5 py-3 text-[14px] font-medium text-[#f2efe8]">Download CV <Arrow className="rotate-135" /></a>
           </div>
         </div>
 
@@ -251,22 +254,22 @@ function Experience() {
                 <div>
                   <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                     <h3 className="text-[20px] leading-tight font-medium tracking-[-0.025em] md:text-[26px]">{e.company}</h3>
-                    <span className="flex items-center gap-2 font-mono text-[12px] text-[#5b5868] md:text-[13px]">{i === 0 && <span className="size-1.5 rounded-full bg-[#15803d]" />}{e.period}</span>
+                    <span className="flex items-center gap-2 font-mono text-[12px] text-[#635c53] md:text-[13px]">{i === 0 && <span className="size-1.5 rounded-full bg-[#15803d]" />}{e.period}</span>
                   </div>
                   <p className="mt-1 text-[14px] font-medium text-[#a3360a] md:text-[15px]">{e.role}</p>
-                  <p className="mt-3 max-w-[60ch] text-[14px] leading-relaxed text-[#3d3a48] md:text-[16px]">{e.text}</p>
+                  <p className="mt-3 max-w-[60ch] text-[14px] leading-relaxed text-[#47413a] md:text-[16px]">{e.text}</p>
                 </div>
               </li>
             ))}
           </ol>
 
-          <p className="mt-14 flex items-center gap-2.5 font-mono text-[12px] tracking-[0.08em] text-[#5b5868] uppercase md:mt-20"><span aria-hidden className="h-px w-5 bg-[#c2410c]" />Education</p>
+          <p className="mt-14 flex items-center gap-2.5 font-mono text-[12px] tracking-[0.08em] text-[#635c53] uppercase md:mt-20"><span aria-hidden className="h-px w-5 bg-[#c2410c]" />Education</p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-3">
             {education.map((ed) => (
               <li key={ed.name} data-reveal className="rounded-2xl border border-black/10 bg-white/60 p-5">
                 <Logo name={ed.name} />
                 <h3 className="mt-4 text-[15px] leading-snug font-medium tracking-[-0.015em]">{ed.name}</h3>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-[#3d3a48]">{ed.text}</p>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-[#47413a]">{ed.text}</p>
               </li>
             ))}
           </ul>

@@ -8,14 +8,14 @@
 
 /* Colour: Lagos at dusk. Deep night ink, warm ivory text, a sunset amber as the one accent, violet only in light. */
 @theme {
-  --color-bg: #15151c;
-  --color-raised: #1c1c25;
-  --color-surface: #252530;
+  --color-bg: #1a1816;
+  --color-raised: #221f1c;
+  --color-surface: #2b2824;
   --color-line: rgb(255 255 255 / 0.08);
   --color-line-strong: rgb(255 255 255 / 0.14);
   --color-fg: #f2efe8;
-  --color-fg-2: #bdbac6;
-  --color-muted: #9592a2;
+  --color-fg-2: #c3bdb3;
+  --color-muted: #9b958b;
   --color-accent: #ff8a4c;
   --color-violet: #8b6cff;
   --color-live: #3ecf8e;
@@ -29,7 +29,7 @@
   body { background: var(--color-bg); color: var(--color-fg); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
   h2, h3 { text-wrap: balance; }
   a, button { -webkit-tap-highlight-color: transparent; }
-  ::selection { background: var(--color-accent); color: #07070c; }
+  ::selection { background: var(--color-accent); color: #1a1816; }
   :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; border-radius: 8px; }
 }
 
@@ -131,7 +131,7 @@ html.lenis, html.lenis body { height: auto; }
 .cursor { position: fixed; left: 0; top: 0; z-index: 80; pointer-events: none; width: 88px; height: 88px; margin: -44px 0 0 -44px; border-radius: 999px;
   background: var(--color-fg); display: grid; place-items: center; opacity: 0; scale: 0.3;
   transition: opacity 0.25s, scale 0.45s cubic-bezier(0.19, 1, 0.22, 1); }
-.cursor span { font: 500 12px/1 var(--font-mono); color: #07070c; letter-spacing: 0.04em; white-space: nowrap; }
+.cursor span { font: 500 12px/1 var(--font-mono); color: #1a1816; letter-spacing: 0.04em; white-space: nowrap; }
 .cursor[data-label] { opacity: 1; scale: 1; }
 @media (pointer: coarse) { .cursor { display: none; } }
 @media (pointer: fine) {
