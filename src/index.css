@@ -73,18 +73,6 @@ html.lenis, html.lenis body { height: auto; }
 .char { display: inline-block; animation: rise 0.9s cubic-bezier(0.19, 1, 0.22, 1) both; animation-delay: calc(0.05s + var(--i, 0) * 0.02s); }
 [data-fade] { animation: fade-up 0.9s cubic-bezier(0.19, 1, 0.22, 1) both; animation-delay: var(--d, 0.3s); }
 
-/* The hero name. Its longest word, "Chidubem", is 4.4 times the font size wide, so the size is the column width
-   divided by 4.75 (a little room to spare) on every screen. On laptops it is also capped by the screen height,
-   so the name and the buttons below it fit on the first screen. Columns: phone 24 px sides; tablet 40 px sides;
-   laptop and up, the page is at most 1280 px and the portrait (290 or 320 px) and its 56 px gap sit beside it. */
-@layer components {
-  .hero-name { font-size: clamp(40px, calc((100vw - 48px) / 4.75), 132px); }
-  /* tablets and up: two lines, "Joseph Chidubem" (about 7.6 times the font size wide) and "Okafor"; at most 112 px */
-  @media (min-width: 48rem) { .hero-name { font-size: clamp(64px, min(calc((min(100vw, 1280px) - 80px) / 8), calc((100svh - 400px) / 1.9)), 112px); } }
-  /* laptops and up: the portrait (280 or 300 px) and a 56 px gap sit beside the name */
-  @media (min-width: 64rem) { .hero-name { font-size: clamp(60px, min(calc((min(100vw, 1280px) - 416px) / 8), calc((100svh - 400px) / 1.9)), 112px); } }
-  @media (min-width: 80rem) { .hero-name { font-size: clamp(60px, min(calc((min(100vw, 1280px) - 436px) / 8), calc((100svh - 400px) / 1.9)), 112px); } }
-}
 
 /* The hero's light. Phones: three soft colour fields drifting slowly; only their position animates, which the
    graphics chip does on its own. With a mouse, the WebGL light field (aurora.ts) fades in over them, then they stop. */
@@ -95,10 +83,6 @@ html.lenis, html.lenis body { height: auto; }
 .glow .a { width: 125vmax; height: 125vmax; left: 10%; top: -70%; background: radial-gradient(closest-side, rgb(108 76 255 / 0.42), transparent); animation: drift-a 22s ease-in-out infinite; }
 .glow .b { width: 110vmax; height: 110vmax; left: -70%; top: -5%; background: radial-gradient(closest-side, rgb(38 42 150 / 0.55), transparent); animation: drift-b 27s ease-in-out infinite; }
 .glow .c { width: 80vmax; height: 80vmax; left: 35%; top: 30%; background: radial-gradient(closest-side, rgb(255 122 60 / 0.2), transparent); animation: drift-c 25s ease-in-out infinite; }
-/* the hero wall of project screens: columns drift up (the middle one down), forever */
-@keyframes wall-up { to { transform: translateY(-50%); } }
-.wall-col { animation: wall-up 70s linear infinite; will-change: transform; }
-.wall-col.down { animation-direction: reverse; }
 [data-aurora] { opacity: 0; transition: opacity 2s ease; }
 [data-aurora][data-on] { opacity: 1; }
 [data-hero]:has([data-aurora][data-on]) .glow { display: none; }
@@ -164,7 +148,7 @@ html.lenis, html.lenis body { height: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
-  .char, [data-fade], .live-dot, .glow span, .wall-col { animation: none !important; }
+  .char, [data-fade], .live-dot, .glow span { animation: none !important; }
 }
 
 /* the old static version and the raw assets are not part of this site */
