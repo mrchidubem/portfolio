@@ -27,12 +27,12 @@ void main(){
   vec2 q=vec2(fbm(p+vec2(0.,s)),fbm(p+vec2(5.2,1.3)-s));
   float f=fbm(p+2.6*q+vec2(1.7,9.2)+.3*k+.2*s);
   float g=exp(-2.2*dot(p-k,p-k));
-  vec3 ink=vec3(.102,.094,.086);
-  vec3 c=mix(ink,vec3(.08,.075,.27),smoothstep(.15,.85,f));
-  c=mix(c,vec3(.40,.27,.98),smoothstep(.3,.85,f*length(q))*.7);
-  c=mix(c,vec3(1.,.52,.28),smoothstep(.38,.88,f*q.y*1.5)*.6);
+  vec3 ink=vec3(.839,.804,.741);
+  vec3 c=mix(ink,vec3(.80,.77,.93),smoothstep(.15,.85,f));
+  c=mix(c,vec3(.66,.58,.98),smoothstep(.3,.85,f*length(q))*.7);
+  c=mix(c,vec3(1.,.70,.52),smoothstep(.38,.88,f*q.y*1.5)*.6);
   c+=vec3(.55,.32,.95)*g*f*.18;
-  c*=.35+.65*smoothstep(.0,.85,uv.y);
+  c=mix(ink,c,.35+.65*smoothstep(.0,.85,uv.y));
   c=mix(c,ink,smoothstep(.45,1.25,length((uv-vec2(.7,.72))*vec2(1.,1.2))));
   gl_FragColor=vec4(c,1.);
 }`;

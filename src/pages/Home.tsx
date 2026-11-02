@@ -30,7 +30,7 @@ function Hero() {
       <Container className="flex flex-1 flex-col justify-center pt-24 pb-28 md:pt-28 md:pb-16">
         <div data-hero-inner className="grid items-center gap-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-16">
           <div>
-            <p data-fade style={delay(0)} className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pr-4 pl-1.5 text-[13px] text-fg-2 backdrop-blur-md">
+            <p data-fade style={delay(0)} className="inline-flex items-center gap-2.5 rounded-full border border-black/10 bg-black/[0.04] py-1.5 pr-4 pl-1.5 text-[13px] text-fg-2 backdrop-blur-md">
               <img src="/img/joseph-avatar.webp" alt="" width={144} height={144} className="size-7 rounded-full object-cover" />
               <span className="hidden text-fg sm:inline">{person.name}</span><span className="hidden text-muted sm:inline">·</span><span><span className="text-fg sm:text-fg-2">{person.role}</span>, Lagos</span>
             </p>
@@ -42,15 +42,15 @@ function Hero() {
             </p>
             <div data-fade style={delay(0.6)} className="mt-8 flex flex-wrap items-center gap-3 md:mt-9">
               <a href="#work" data-magnetic className="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-3 text-[14px] font-medium text-bg md:px-6 md:py-3.5 md:text-[15px]">View work <Arrow className="rotate-135" /></a>
-              <a href={person.cv} download data-magnetic className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.05] px-5 py-3 text-[14px] font-medium backdrop-blur-md md:px-6 md:py-3.5 md:text-[15px]">Download CV</a>
+              <a href={person.cv} download data-magnetic className="inline-flex items-center rounded-full border border-black/15 bg-black/[0.05] px-5 py-3 text-[14px] font-medium backdrop-blur-md md:px-6 md:py-3.5 md:text-[15px]">Download CV</a>
               <span className="ml-2 flex items-center gap-2 text-[13px] text-fg-2"><span className="live-dot size-2 rounded-full bg-live" />Open to roles and freelance</span>
             </div>
           </div>
 
           <div data-fade style={delay(0.4)} data-slides className="min-w-0">
-            <div className="overflow-hidden rounded-[18px] border border-white/12 bg-raised shadow-[0_50px_120px_-40px_rgb(0_0_0/0.95)] md:rounded-[24px]">
-              <div className="flex items-center gap-2 border-b border-white/8 px-4 py-3">
-                <span className="size-2.5 rounded-full bg-white/15" /><span className="size-2.5 rounded-full bg-white/15" /><span className="size-2.5 rounded-full bg-white/15" />
+            <div className="overflow-hidden rounded-[18px] border border-black/12 bg-raised shadow-[0_40px_90px_-40px_rgb(60_45_30/0.4)] md:rounded-[24px]">
+              <div className="flex items-center gap-2 border-b border-black/8 px-4 py-3">
+                <span className="size-2.5 rounded-full bg-black/15" /><span className="size-2.5 rounded-full bg-black/15" /><span className="size-2.5 rounded-full bg-black/15" />
                 <span data-slide-name className="ml-3 truncate font-mono text-[12px] text-muted">{slides[0].name}</span>
               </div>
               <div className="relative aspect-[16/10] bg-surface">
@@ -71,7 +71,7 @@ function Hero() {
                 <span data-slide-line className="block truncate text-[13px] text-muted md:text-[14px] group-hover:text-fg-2">{slides[0].line} · View case study</span>
               </Link>
               <div className="flex shrink-0 items-center gap-0.5 sm:gap-1" aria-label="Projects">
-                {slides.map((sl, i) => <button key={sl.slug} type="button" data-slide-dot={i} aria-label={`Show ${sl.name}`} aria-pressed={i === 0} className="group grid h-6 min-w-6 place-items-center"><span className="h-1.5 w-1.5 rounded-full bg-white/25 transition-[width,background-color] duration-500 group-aria-pressed:w-5 group-aria-pressed:bg-accent sm:w-6 sm:bg-white/15 sm:group-aria-pressed:w-10" /></button>)}
+                {slides.map((sl, i) => <button key={sl.slug} type="button" data-slide-dot={i} aria-label={`Show ${sl.name}`} aria-pressed={i === 0} className="group grid h-6 min-w-6 place-items-center"><span className="h-1.5 w-1.5 rounded-full bg-black/25 transition-[width,background-color] duration-500 group-aria-pressed:w-5 group-aria-pressed:bg-accent sm:w-6 sm:bg-black/15 sm:group-aria-pressed:w-10" /></button>)}
               </div>
             </div>
             <script type="application/json" data-slide-data dangerouslySetInnerHTML={{ __html: JSON.stringify(slides.map(({ slug, name, line }) => ({ slug, name, line }))) }} />
@@ -119,7 +119,7 @@ function Work() {
           {projects.map((p, i) => (
             <article key={p.slug} data-stack data-next={i < projects.length - 1 ? "" : undefined} className="sticky mb-5 md:mb-8"
               style={{ top: `${88 + i * 14}px`, ...(i > 0 && { "--self": `--s${i}` }), ...(i < projects.length - 1 && { "--next": `--s${i + 1}` }) } as CSSProperties}>
-              <Link to={`/work/${p.slug}`} data-cursor-label="View" data-stack-inner className="group relative grid origin-top overflow-hidden rounded-[20px] border border-line-strong md:rounded-[24px] bg-raised shadow-[0_-24px_70px_-30px_rgb(0_0_0/0.95)] md:h-[min(500px,calc(100svh-150px))] md:grid-cols-[0.9fr_1.1fr]">
+              <Link to={`/work/${p.slug}`} data-cursor-label="View" data-stack-inner className="group relative grid origin-top overflow-hidden rounded-[20px] border border-line-strong md:rounded-[24px] bg-raised shadow-[0_-20px_60px_-30px_rgb(60_45_30/0.3)] md:h-[min(500px,calc(100svh-150px))] md:grid-cols-[0.9fr_1.1fr]">
                 <div className="flex flex-col justify-between gap-5 p-5 md:gap-8 md:p-10">
                   <div className="flex items-center justify-between font-mono text-[11px] text-muted md:text-[12px]"><span>{two(i + 1)} / {two(projects.length)}</span><Status value={p.status} /></div>
                   <div>
@@ -149,7 +149,7 @@ function About() {
     <section id="about" className="later py-14 md:py-24">
       <Container>
       {/* a sand sheet, one step darker than the Experience ivory */}
-      <div className="grid gap-10 rounded-[28px] bg-[#ddd5c7] px-5 py-8 text-[#1c1915] shadow-[0_40px_100px_-40px_rgb(0_0_0/0.9)] md:grid-cols-12 md:gap-12 md:rounded-[36px] md:p-10 lg:gap-16 lg:p-12">
+      <div className="grid gap-10 rounded-[28px] bg-[#e8e1d5] px-5 py-8 text-[#1c1915] shadow-[0_30px_80px_-40px_rgb(60_45_30/0.45)] md:grid-cols-12 md:gap-12 md:rounded-[36px] md:p-10 lg:gap-16 lg:p-12">
         <figure data-reveal className="relative md:col-span-5 md:self-center">
           <img src={person.photo} alt={`Portrait of ${person.name}`} width={460} height={460} loading="lazy" className="aspect-[4/5] w-full rounded-[24px] object-cover object-[72%_40%] md:rounded-[28px]" />
           <figcaption className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-bg/70 px-4 py-3 text-[13px] text-fg backdrop-blur-xl">
@@ -236,7 +236,7 @@ function Experience() {
     <section id="experience" className="later py-10 md:py-20">
       {/* an ivory sheet floating on the dark page, with the same rounded corners as every other card */}
       <Container>
-      <div className="grid gap-10 rounded-[28px] bg-[#ece7dd] px-5 py-12 text-[#1c1915] shadow-[0_40px_100px_-40px_rgb(0_0_0/0.9)] md:rounded-[36px] md:px-12 md:py-16 lg:grid-cols-12 lg:gap-16 lg:px-16 lg:py-20">
+      <div className="grid gap-10 rounded-[28px] bg-[#f3efe8] px-5 py-12 text-[#1c1915] shadow-[0_30px_80px_-40px_rgb(60_45_30/0.45)] md:rounded-[36px] md:px-12 md:py-16 lg:grid-cols-12 lg:gap-16 lg:px-16 lg:py-20">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
             <p className="flex items-center gap-2.5 font-mono text-[12px] tracking-[0.08em] text-[#635c53] uppercase"><span aria-hidden className="h-px w-5 bg-[#c2410c]" />Experience</p>
