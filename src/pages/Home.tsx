@@ -185,50 +185,47 @@ function About() {
 // the tools shown at a glance (all of them appear again, with the rest, in the cards below and in the CV)
 const tools = ["TypeScript", "Go", "Node.js", "Hono", "React", "Next.js", "Tailwind CSS", "Figma", "PostgreSQL", "Redis", "Drizzle", "Cloudflare Workers", "Docker", "Kubernetes", "Linux", "GitHub Actions"];
 
-// Capabilities open the ivory chapter (capabilities + experience): a logo wall for the tools, then one
-// editorial row per area. Ink #0b0b12 on ivory #f2efe8, the same burnt orange as the rest of the site.
 function Capabilities() {
+  // the first card is a feature card across the row (text left, tools right); the other six sit in even rows
+  const span = (i: number) => (i === 0 ? "md:col-span-2 lg:col-span-3" : "");
+  const wide = (i: number) => (i === 0 ? "md:grid md:grid-cols-2 md:gap-x-10" : "");
+  const side = (i: number) => (i === 0 ? "md:col-start-2 md:row-span-2 md:row-start-2 md:self-center md:pt-0" : "");
   return (
-    <section id="capabilities" className="later relative rounded-t-[32px] bg-[#f2efe8] pt-16 pb-6 text-[#0b0b12] md:rounded-t-[48px] md:pt-28 md:pb-10">
+    <section id="capabilities" className="later py-10 md:py-20">
       <Container>
-        <div data-reveal className="grid gap-6 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-7">
-            <p className="flex items-center gap-2.5 font-mono text-[12px] tracking-[0.08em] text-[#5b5868] uppercase"><span aria-hidden className="h-px w-5 bg-[#c2410c]" />Capabilities</p>
-            <h2 className={`mt-5 text-[30px] leading-[1.05] md:text-[clamp(40px,4.4vw,60px)] md:leading-[1] ${display}`}>What I bring to a <span className="serif">team</span></h2>
-          </div>
-          <p className="max-w-[40ch] text-[15px] leading-relaxed text-[#3d3a48] md:col-span-5 md:text-[16px]">Backend first, full-stack when the product needs it: from the first screen to the last row in the database.</p>
+        <div data-reveal className="mb-7 md:mb-16"><Label>Capabilities</Label><h2 className={`mt-5 text-[28px] leading-[1.05] md:text-[clamp(40px,4.8vw,64px)] md:leading-[1] ${display}`}>What I bring to a <span className="serif">team</span></h2></div>
+        {/* every main tool at a glance: nothing moves, nothing to wait for */}
+        <div data-reveal>
+          <Label className="mb-5">Tools I work with</Label>
+          <ul className="grid grid-cols-4 gap-px overflow-hidden rounded-[18px] border border-line bg-line sm:grid-cols-8 md:rounded-[24px]">
+            {tools.map((t) => (
+              <li key={t} className="group flex flex-col items-center justify-center gap-3 bg-raised px-1.5 py-6 text-center transition-colors duration-300 hover:bg-surface md:py-8">
+                <span className="text-fg-2 transition-colors duration-300 group-hover:text-fg"><Mark name={t} size={28} hidden /></span>
+                <span className="text-[12px] leading-tight text-muted transition-colors duration-300 group-hover:text-fg-2">{t}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-
-        {/* the tools I work with, as a logo wall */}
-        <ul data-reveal className="mt-10 grid grid-cols-4 border-t border-l border-black/10 sm:grid-cols-8 md:mt-14">
-          {tools.map((t) => (
-            <li key={t} className="group flex flex-col items-center justify-center gap-2.5 border-r border-b border-black/10 px-1 py-5 text-center transition-colors duration-300 hover:bg-white/70 md:py-7">
-              <span className="text-[#0b0b12]/75 transition-colors duration-300 group-hover:text-[#0b0b12]"><Mark name={t} size={26} hidden /></span>
-              <span className="text-[11px] leading-tight text-[#5b5868] md:text-[12px]">{t}</span>
-            </li>
-          ))}
-        </ul>
-
-        {/* one row per area: number and icon, title, then what it means and the tools */}
-        <ol className="mt-12 md:mt-20">
+        <div className="mt-3 grid gap-3 md:mt-4 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
           {capabilities.map((c, i) => (
-            <li key={c.title} data-reveal className="grid gap-4 border-t border-black/10 py-7 md:grid-cols-12 md:gap-8 md:py-9">
-              <div className="flex items-center gap-4 md:col-span-5">
-                <span className="font-mono text-[12px] text-[#c2410c]">{two(i + 1)}</span>
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#0b0b12] text-[#f2efe8]"><AreaIcon title={c.title} className="size-[19px]" /></span>
-                <h3 className="text-[19px] leading-tight font-medium tracking-[-0.02em] md:text-[24px]">{c.title}</h3>
+            <article key={c.title} data-reveal data-spot className={`spot-card flex flex-col rounded-[18px] border border-line bg-raised p-5 md:rounded-[24px] md:p-8 ${span(i)} ${wide(i)}`}>
+              <div className={`flex items-center justify-between ${i === 0 ? "md:col-span-2" : ""}`}>
+                <span className="grid size-12 place-items-center rounded-2xl border border-accent/30 bg-gradient-to-br from-accent/25 to-violet/10 text-accent shadow-[0_0_28px_-8px_rgb(255_138_76/0.6)]"><AreaIcon title={c.title} /></span>
+                <span aria-hidden className="pointer-events-none absolute -top-2 right-4 text-[72px] leading-none font-semibold tracking-[-0.05em] text-white/[0.035] md:text-[96px]">{two(i + 1)}</span>
               </div>
-              <div className="md:col-span-7">
-                <p className="max-w-[56ch] text-[14px] leading-relaxed text-[#3d3a48] md:text-[16px]">{c.text}</p>
-                <p className="mt-3 text-[13px] leading-relaxed text-[#5b5868]">{c.tools.join("  ·  ")}</p>
-              </div>
-            </li>
+              <h3 className="mt-5 text-[18px] font-medium tracking-[-0.02em] md:mt-10 md:text-[24px] md:tracking-[-0.025em]">{c.title}</h3>
+              <p className="mt-1.5 max-w-[46ch] text-[14px] leading-relaxed text-fg-2 md:mt-2 md:text-[15px]">{c.text}</p>
+              <ul className={`mt-auto flex flex-wrap content-start gap-1.5 pt-5 md:gap-2 md:pt-8 ${side(i)}`}>{c.tools.map((t) => <li key={t} className="rounded-full border border-line bg-white/[0.02] px-2.5 py-0.5 text-[11px] text-fg-2 md:px-3 md:py-1 md:text-[12px]">{t}</li>)}</ul>
+            </article>
           ))}
-        </ol>
+        </div>
       </Container>
     </section>
   );
 }
+
+// "International Justice Mission (IJM)" -> IJM, "Yuniq Technologies" -> YT, "University of Nigeria, Nsukka" -> UNN
+const badge = (s: string) => s.match(/\(([A-Z]{2,})\)/)?.[1] ?? (/^[A-Z]{2,}\b/.test(s) ? s.split(" ")[0] : s.split(/[\s,]+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join("").slice(0, 3));
 
 // each organisation's own logo (public/img/logos)
 const logo: Record<string, string> = {
@@ -245,7 +242,7 @@ const Logo = ({ name }: { name: string }) => (
 function Experience() {
   const jobs = experience.filter((e) => !e.todo);
   return (
-    <section id="experience" className="later rounded-b-[32px] border-t border-black/10 bg-[#f2efe8] pt-16 pb-20 text-[#0b0b12] md:rounded-b-[48px] md:pt-24 md:pb-28">
+    <section id="experience" className="later bg-[#f2efe8] py-16 text-[#0b0b12] md:py-28">
       <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
