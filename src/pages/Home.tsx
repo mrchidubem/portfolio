@@ -242,8 +242,10 @@ const Logo = ({ name }: { name: string }) => (
 function Experience() {
   const jobs = experience.filter((e) => !e.todo);
   return (
-    <section id="experience" className="later bg-[#f2efe8] py-16 text-[#0b0b12] md:py-28">
-      <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+    <section id="experience" className="later py-10 md:py-20">
+      {/* an ivory sheet floating on the dark page, with the same rounded corners as every other card */}
+      <Container>
+      <div className="grid gap-10 rounded-[28px] bg-[#ece7dd] px-5 py-12 text-[#0b0b12] shadow-[0_40px_100px_-40px_rgb(0_0_0/0.9)] md:rounded-[36px] md:px-12 md:py-16 lg:grid-cols-12 lg:gap-16 lg:px-16 lg:py-20">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
             <p className="flex items-center gap-2.5 font-mono text-[12px] tracking-[0.08em] text-[#5b5868] uppercase"><span aria-hidden className="h-px w-5 bg-[#c2410c]" />Experience</p>
@@ -281,6 +283,7 @@ function Experience() {
             ))}
           </ul>
         </div>
+      </div>
       </Container>
     </section>
   );
