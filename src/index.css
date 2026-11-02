@@ -8,14 +8,14 @@
 
 /* Colour: Lagos at dusk. Deep night ink, warm ivory text, a sunset amber as the one accent, violet only in light. */
 @theme {
-  --color-bg: #07070c;
-  --color-raised: #0d0d15;
-  --color-surface: #14141f;
+  --color-bg: #15151c;
+  --color-raised: #1c1c25;
+  --color-surface: #252530;
   --color-line: rgb(255 255 255 / 0.08);
   --color-line-strong: rgb(255 255 255 / 0.14);
   --color-fg: #f2efe8;
   --color-fg-2: #bdbac6;
-  --color-muted: #8a8797;
+  --color-muted: #9592a2;
   --color-accent: #ff8a4c;
   --color-violet: #8b6cff;
   --color-live: #3ecf8e;
