@@ -70,8 +70,8 @@ function Hero() {
                 <span data-slide-title className="block truncate text-[15px] font-medium md:text-[16px]">{slides[0].name}</span>
                 <span data-slide-line className="block truncate text-[13px] text-muted md:text-[14px] group-hover:text-fg-2">{slides[0].line} · View case study</span>
               </Link>
-              <div className="flex shrink-0 items-center gap-2" aria-label="Projects">
-                {slides.map((sl, i) => <button key={sl.slug} type="button" data-slide-dot={i} aria-label={`Show ${sl.name}`} aria-pressed={i === 0} className="h-1.5 w-6 rounded-full bg-white/15 transition-[width,background-color] duration-500 aria-pressed:w-10 aria-pressed:bg-accent" />)}
+              <div className="flex shrink-0 items-center gap-1.5 sm:gap-2" aria-label="Projects">
+                {slides.map((sl, i) => <button key={sl.slug} type="button" data-slide-dot={i} aria-label={`Show ${sl.name}`} aria-pressed={i === 0} className="h-1.5 w-1.5 rounded-full bg-white/25 transition-[width,background-color] duration-500 aria-pressed:w-5 aria-pressed:bg-accent sm:w-6 sm:bg-white/15 sm:aria-pressed:w-10" />)}
               </div>
             </div>
             <script type="application/json" data-slide-data dangerouslySetInnerHTML={{ __html: JSON.stringify(slides.map(({ slug, name, line }) => ({ slug, name, line }))) }} />
