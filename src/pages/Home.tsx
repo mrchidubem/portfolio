@@ -233,13 +233,13 @@ function Experience() {
     <section id="experience" className="later py-10 md:py-20">
       {/* an ivory sheet floating on the dark page, with the same rounded corners as every other card */}
       <Container>
-      <div className="grid gap-10 rounded-[28px] bg-[#ece7dd] px-5 py-12 text-[#0b0b12] shadow-[0_40px_100px_-40px_rgb(0_0_0/0.9)] md:rounded-[36px] md:px-12 md:py-16 lg:grid-cols-12 lg:gap-16 lg:px-16 lg:py-20">
+      <div className="grid gap-10 rounded-[28px] bg-[#e7e1d6] px-5 py-12 text-[#15120f] shadow-[0_40px_100px_-40px_rgb(0_0_0/0.9)] md:rounded-[36px] md:px-12 md:py-16 lg:grid-cols-12 lg:gap-16 lg:px-16 lg:py-20">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            <p className="flex items-center gap-2.5 font-mono text-[12px] tracking-[0.08em] text-[#5b5868] uppercase"><span aria-hidden className="h-px w-5 bg-[#c2410c]" />Experience</p>
+            <p className="flex items-center gap-2.5 font-mono text-[12px] tracking-[0.08em] text-[#5f584f] uppercase"><span aria-hidden className="h-px w-5 bg-[#c2410c]" />Experience</p>
             <h2 className={`mt-5 text-[30px] leading-[1.05] md:text-[clamp(40px,4.4vw,60px)] md:leading-[1] ${display}`}>Where I have <span className="serif">worked</span></h2>
-            <p className="mt-5 max-w-[34ch] text-[15px] leading-relaxed text-[#3d3a48] md:text-[16px]">{person.years} years across a global non-profit, a listed manufacturer and a product company.</p>
-            <a href={person.cv} download className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#0b0b12] px-5 py-3 text-[14px] font-medium text-[#f2efe8]">Download CV <Arrow className="rotate-135" /></a>
+            <p className="mt-5 max-w-[34ch] text-[15px] leading-relaxed text-[#443e37] md:text-[16px]">{person.years} years across a global non-profit, a listed manufacturer and a product company.</p>
+            <a href={person.cv} download className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#15120f] px-5 py-3 text-[14px] font-medium text-[#f2efe8]">Download CV <Arrow className="rotate-135" /></a>
           </div>
         </div>
 
@@ -251,22 +251,22 @@ function Experience() {
                 <div>
                   <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                     <h3 className="text-[20px] leading-tight font-medium tracking-[-0.025em] md:text-[26px]">{e.company}</h3>
-                    <span className="flex items-center gap-2 font-mono text-[12px] text-[#5b5868] md:text-[13px]">{i === 0 && <span className="size-1.5 rounded-full bg-[#15803d]" />}{e.period}</span>
+                    <span className="flex items-center gap-2 font-mono text-[12px] text-[#5f584f] md:text-[13px]">{i === 0 && <span className="size-1.5 rounded-full bg-[#15803d]" />}{e.period}</span>
                   </div>
                   <p className="mt-1 text-[14px] font-medium text-[#a3360a] md:text-[15px]">{e.role}</p>
-                  <p className="mt-3 max-w-[60ch] text-[14px] leading-relaxed text-[#3d3a48] md:text-[16px]">{e.text}</p>
+                  <p className="mt-3 max-w-[60ch] text-[14px] leading-relaxed text-[#443e37] md:text-[16px]">{e.text}</p>
                 </div>
               </li>
             ))}
           </ol>
 
-          <p className="mt-14 flex items-center gap-2.5 font-mono text-[12px] tracking-[0.08em] text-[#5b5868] uppercase md:mt-20"><span aria-hidden className="h-px w-5 bg-[#c2410c]" />Education</p>
+          <p className="mt-14 flex items-center gap-2.5 font-mono text-[12px] tracking-[0.08em] text-[#5f584f] uppercase md:mt-20"><span aria-hidden className="h-px w-5 bg-[#c2410c]" />Education</p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-3">
             {education.map((ed) => (
               <li key={ed.name} data-reveal className="rounded-2xl border border-black/10 bg-white/60 p-5">
                 <Logo name={ed.name} />
                 <h3 className="mt-4 text-[15px] leading-snug font-medium tracking-[-0.015em]">{ed.name}</h3>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-[#3d3a48]">{ed.text}</p>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-[#443e37]">{ed.text}</p>
               </li>
             ))}
           </ul>
