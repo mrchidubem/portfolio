@@ -8,16 +8,16 @@
 
 /* Colour: Lagos at dusk. Deep night ink, warm ivory text, a sunset amber as the one accent, violet only in light. */
 @theme {
-  --color-bg: #f5f5f7;
-  --color-raised: #ffffff;
-  --color-surface: #ececf0;
-  --color-line: rgb(0 0 0 / 0.08);
+  --color-bg: #ffffff;
+  --color-raised: #f5f5f7;
+  --color-surface: #ededf0;
+  --color-line: rgb(0 0 0 / 0.1);
   --color-line-strong: rgb(0 0 0 / 0.16);
   --color-fg: #1d1d1f;
   --color-fg-2: #424245;
-  --color-muted: #68686d;
-  --color-accent: #b23c0a;
-  --color-violet: #5b3fd0;
+  --color-muted: #66666b;
+  --color-accent: #0066cc;
+  --color-violet: #5e5ce6;
   --color-live: #3ecf8e;
   --font-sans: "Geist", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, Consolas, monospace;
@@ -80,9 +80,9 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes drift-b { 50% { transform: translate3d(12%, -8%, 0) scale(1.12); } }
 @keyframes drift-c { 50% { transform: translate3d(-10%, -12%, 0) scale(0.88); } }
 .glow span { position: absolute; border-radius: 9999px; }
-.glow .a { width: 125vmax; height: 125vmax; left: 10%; top: -70%; background: radial-gradient(closest-side, rgb(190 180 255 / 0.22), transparent); animation: drift-a 22s ease-in-out infinite; }
-.glow .b { width: 110vmax; height: 110vmax; left: -70%; top: -5%; background: radial-gradient(closest-side, rgb(200 210 255 / 0.2), transparent); animation: drift-b 27s ease-in-out infinite; }
-.glow .c { width: 80vmax; height: 80vmax; left: 35%; top: 30%; background: radial-gradient(closest-side, rgb(255 170 120 / 0.12), transparent); animation: drift-c 25s ease-in-out infinite; }
+.glow .a { width: 125vmax; height: 125vmax; left: 10%; top: -70%; background: radial-gradient(closest-side, rgb(0 0 0 / 0), transparent); animation: drift-a 22s ease-in-out infinite; }
+.glow .b { width: 110vmax; height: 110vmax; left: -70%; top: -5%; background: radial-gradient(closest-side, rgb(0 0 0 / 0), transparent); animation: drift-b 27s ease-in-out infinite; }
+.glow .c { width: 80vmax; height: 80vmax; left: 35%; top: 30%; background: radial-gradient(closest-side, rgb(0 0 0 / 0), transparent); animation: drift-c 25s ease-in-out infinite; }
 [data-aurora] { opacity: 0; transition: opacity 2s ease; }
 [data-aurora][data-on] { opacity: 1; }
 [data-hero]:has([data-aurora][data-on]) .glow { display: none; }

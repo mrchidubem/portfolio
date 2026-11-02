@@ -14,7 +14,7 @@ export default function Resume() {
             <h1 className="text-[clamp(36px,5vw,52px)] leading-[1.05] font-medium tracking-[-0.04em]">{person.name}</h1>
             <p className="mt-2 text-[18px] text-fg-2 print:mt-1 print:text-[15px]">{person.role} · {person.city}</p>
           </div>
-          <a href={person.cv} download data-noprint className="rounded-full bg-fg px-5 py-2.5 text-[14px] font-medium text-bg transition-opacity hover:opacity-85">Download PDF</a>
+          <a href={person.cv} download data-noprint className="rounded-full bg-[#0071e3] hover:bg-[#0077ed] px-5 py-2.5 text-[14px] font-medium text-white transition-opacity hover:opacity-85">Download PDF</a>
         </div>
         <p className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-[14px] text-fg-2 print:mt-2 print:text-[12px]">
           <a href={`mailto:${person.email}`}>{person.email}</a>

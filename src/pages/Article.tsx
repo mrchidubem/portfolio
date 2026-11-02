@@ -35,7 +35,7 @@ export default function Article() {
           ))}
         </div>
         <div className="mt-16 flex flex-wrap gap-3 border-t border-line pt-10">
-          <Link to="/work/world-book" className="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3.5 text-[15px] font-medium text-bg">The case study <Arrow /></Link>
+          <Link to="/work/world-book" className="inline-flex items-center gap-2 rounded-full bg-[#0071e3] hover:bg-[#0077ed] px-6 py-3.5 text-[15px] font-medium text-white">The case study <Arrow /></Link>
           <a href={book.url} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3.5 text-[15px] font-medium">Open the reader <Arrow /></a>
         </div>
       </Container>

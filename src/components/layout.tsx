@@ -39,7 +39,7 @@ export function Header() {
         <nav aria-label="Sections" className="ml-auto flex items-center gap-1 rounded-full border border-line bg-bg/60 p-1 backdrop-blur-md">
           {nav.map(([label, href]) => <a key={label} href={href} className="rounded-full px-4 py-1.5 text-[14px] text-fg-2 transition-colors hover:bg-black/[0.06] hover:text-fg">{label}</a>)}
         </nav>
-        <a href="/#contact" data-magnetic className="ml-4 inline-flex rounded-full bg-fg px-5 py-2.5 text-[14px] font-medium text-bg">Let's talk</a>
+        <a href="/#contact" data-magnetic className="ml-4 inline-flex rounded-full bg-[#0071e3] hover:bg-[#0077ed] px-5 py-2.5 text-[14px] font-medium text-white">Let's talk</a>
       </Container>
     </header>
   );
