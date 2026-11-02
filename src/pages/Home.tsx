@@ -191,7 +191,7 @@ function Capabilities() {
           <p className="max-w-[40ch] text-[15px] leading-relaxed text-fg-2 md:col-span-5 md:text-[16px]">Backend first, full-stack when the product needs it: from the first screen to the last row in the database.</p>
         </div>
 
-        <ul data-reveal className="mt-10 grid grid-cols-4 gap-y-7 rounded-[28px] bg-[#f5f5f7] px-3 py-8 sm:grid-cols-8 md:mt-14 md:rounded-[36px] md:px-6 md:py-10">
+        <ul data-reveal className="mt-10 grid grid-cols-4 gap-y-7 border-y border-line py-8 sm:grid-cols-8 md:mt-14 md:py-10">
           {tools.map((t) => (
             <li key={t} className="group flex flex-col items-center gap-2.5 text-center">
               <span className="text-fg-2 transition-colors duration-300 group-hover:text-fg"><Mark name={t} size={26} hidden /></span>
@@ -200,7 +200,7 @@ function Capabilities() {
           ))}
         </ul>
 
-        <ol className="mt-6 grid gap-x-12 md:mt-8 md:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-4 grid gap-x-12 md:grid-cols-2 lg:grid-cols-3">
           {capabilities.map((c, i) => (
             <li key={c.title} data-reveal className={`border-b border-line py-7 md:py-9 ${i === capabilities.length - 1 ? "md:col-span-2 lg:col-span-3" : ""}`}>
               <div className="flex items-center gap-3">
