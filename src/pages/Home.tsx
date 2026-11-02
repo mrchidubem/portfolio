@@ -210,8 +210,8 @@ function Capabilities() {
           {capabilities.map((c, i) => (
             <article key={c.title} data-reveal data-spot className={`spot-card flex flex-col rounded-[18px] border border-line bg-raised p-5 md:rounded-[24px] md:p-8 ${span(i)} ${wide(i)}`}>
               <div className={`flex items-center justify-between ${i === 0 ? "md:col-span-2" : ""}`}>
-                <span className="grid size-12 place-items-center rounded-2xl border border-accent/25 bg-accent/10 text-accent"><AreaIcon title={c.title} /></span>
-                <span className="font-mono text-[12px] text-muted">{two(i + 1)}</span>
+                <span className="grid size-12 place-items-center rounded-2xl border border-accent/30 bg-gradient-to-br from-accent/25 to-violet/10 text-accent shadow-[0_0_28px_-8px_rgb(255_138_76/0.6)]"><AreaIcon title={c.title} /></span>
+                <span aria-hidden className="pointer-events-none absolute -top-2 right-4 text-[72px] leading-none font-semibold tracking-[-0.05em] text-white/[0.035] md:text-[96px]">{two(i + 1)}</span>
               </div>
               <h3 className="mt-5 text-[18px] font-medium tracking-[-0.02em] md:mt-10 md:text-[24px] md:tracking-[-0.025em]">{c.title}</h3>
               <p className="mt-1.5 max-w-[46ch] text-[14px] leading-relaxed text-fg-2 md:mt-2 md:text-[15px]">{c.text}</p>
@@ -224,28 +224,45 @@ function Capabilities() {
   );
 }
 
+// "International Justice Mission (IJM)" -> IJM, "Yuniq Technologies" -> YT, "University of Nigeria, Nsukka" -> UNN
+const badge = (s: string) => s.match(/\(([A-Z]{2,})\)/)?.[1] ?? (/^[A-Z]{2,}\b/.test(s) ? s.split(" ")[0] : s.split(/[\s,]+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join("").slice(0, 3));
+
 function Experience() {
   const jobs = experience.filter((e) => !e.todo);
   return (
     <section id="experience" className="later py-10 md:py-20">
       <Container>
-        <div data-reveal className="mb-7 md:mb-16"><Label>Experience</Label><h2 className={`mt-5 text-[28px] leading-[1.05] md:text-[clamp(40px,4.8vw,64px)] md:leading-[1] ${display}`}>Where I have <span className="serif">worked</span></h2></div>
-        <ol className="border-b border-line">
-          {jobs.map((e) => (
-            <li key={e.company} data-reveal className="group grid gap-2 border-t border-line py-6 md:grid-cols-12 md:gap-8 md:py-9">
-              <span className="font-mono text-[12px] text-muted md:col-span-2 md:pt-3 md:text-[13px]">{e.period}<span className="md:hidden"> · {e.role}</span></span>
-              <div className="md:col-span-7">
-                <h3 className="text-[20px] leading-[1.15] md:text-[clamp(24px,2.2vw,30px)] md:leading-[1.15] font-medium tracking-[-0.035em] transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-2">{e.company}</h3>
-                <p className="mt-2 max-w-[56ch] text-[14px] leading-relaxed text-fg-2 md:mt-3 md:text-[16px]">{e.text}</p>
+        <div data-reveal className="mb-8 md:mb-14"><Label>Experience</Label><h2 className={`mt-5 text-[28px] leading-[1.05] md:text-[clamp(40px,4.8vw,64px)] md:leading-[1] ${display}`}>Where I have <span className="serif">worked</span></h2></div>
+        {/* a lit timeline: one glowing rail, a badge per company, each role in its own card; the current one glows */}
+        <ol className="relative">
+          <span aria-hidden className="absolute top-3 bottom-3 left-[23px] w-px bg-gradient-to-b from-accent via-violet/70 to-transparent md:left-[31px]" />
+          {jobs.map((e, i) => (
+            <li key={e.company} data-reveal className="relative pb-5 pl-16 last:pb-0 md:pb-6 md:pl-24">
+              <span className={`absolute top-4 left-0 grid size-12 place-items-center rounded-2xl border bg-gradient-to-br from-surface to-bg text-[12px] font-semibold tracking-[0.02em] md:top-6 md:size-16 md:text-[14px] ${i === 0 ? "border-accent/50 text-fg shadow-[0_0_0_6px_var(--color-bg),0_0_32px_-4px_rgb(255_138_76/0.55)]" : "border-white/15 text-fg-2 shadow-[0_0_0_6px_var(--color-bg)]"}`}>{badge(e.company)}</span>
+              <div className={`group relative overflow-hidden rounded-[20px] border p-5 transition-[border-color,transform] duration-500 hover:-translate-y-0.5 md:rounded-[24px] md:p-8 ${i === 0 ? "border-accent/25 bg-[linear-gradient(135deg,rgb(255_138_76/0.08),transparent_45%),var(--color-raised)]" : "border-line bg-raised hover:border-line-strong"}`}>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] md:text-[12px] ${i === 0 ? "border-accent/30 text-fg" : "border-line text-fg-2"}`}>{i === 0 && <span className="live-dot size-1.5 rounded-full bg-live" />}{e.period}</span>
+                  <span className="text-[13px] text-fg-2 md:text-[14px]">{e.role}</span>
+                </div>
+                <h3 className="mt-4 text-[20px] leading-[1.15] font-medium tracking-[-0.03em] md:mt-5 md:text-[clamp(24px,2.2vw,30px)]">{e.company}</h3>
+                <p className="mt-2 max-w-[62ch] text-[14px] leading-relaxed text-fg-2 md:mt-3 md:text-[16px]">{e.text}</p>
               </div>
-              <span className="hidden text-[15px] text-fg-2 md:col-span-3 md:block md:pt-3 md:text-right">{e.role}</span>
             </li>
           ))}
         </ol>
-        <div data-reveal className="mt-16"><Label>Education</Label></div>
-        <ul className="mt-6 grid gap-4 md:grid-cols-3">
+
+        <div data-reveal className="mt-14 md:mt-20"><Label>Education</Label></div>
+        <ul className="mt-6 grid gap-3 md:grid-cols-3 md:gap-4">
           {education.map((ed) => (
-            <li key={ed.name} data-reveal className="rounded-[18px] border border-line bg-raised p-4 md:rounded-[20px] md:p-6"><h3 className="text-[15px] font-medium tracking-[-0.02em] md:text-[18px]">{ed.name}</h3><p className="mt-2 text-[14px] leading-relaxed text-fg-2">{ed.text}</p></li>
+            <li key={ed.name} data-reveal className="group relative overflow-hidden rounded-[18px] border border-line bg-raised p-5 transition-[border-color,transform] duration-500 hover:-translate-y-0.5 hover:border-line-strong md:rounded-[22px] md:p-6">
+              <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-accent via-violet/70 to-transparent" />
+              <div className="flex items-center gap-3">
+                <span className="grid size-11 place-items-center rounded-xl border border-white/10 bg-gradient-to-br from-accent/20 to-violet/10 text-[11px] font-semibold text-fg">{badge(ed.name)}</span>
+                <svg aria-hidden viewBox="0 0 24 24" className="ml-auto size-5 text-muted" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" /></svg>
+              </div>
+              <h3 className="mt-5 text-[15px] font-medium tracking-[-0.02em] md:text-[17px]">{ed.name}</h3>
+              <p className="mt-1.5 text-[13px] leading-relaxed text-fg-2 md:text-[14px]">{ed.text}</p>
+            </li>
           ))}
         </ul>
       </Container>
