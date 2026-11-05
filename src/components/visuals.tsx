@@ -44,7 +44,7 @@ export function ProjectVisual({ p, priority = false, fill = false }: { p: Projec
       {p.slug === "fransunisoft" && <Shot src="/img/fransunisoft.webp" w={1440} h={900} alt="Fransunisoft home page: Helping African Organizations Transform With AI, with Book an AI Session and Explore Ecosystem buttons." priority={priority} />}
       {p.slug === "movieverse" && <Shot src="/img/movieverse.webp" w={1440} h={900} alt="MovieVerse home page: a trending film with View Details and Watch Trailer, then new releases below." priority={priority} />}
       {p.slug === "hospital" && <Shot src="/img/hospital.webp" w={1440} h={900} alt="Hospital Management System home page: One Platform for all Your Healthcare Needs, with Book Appointment and Watch Video." priority={priority} />}
-      {p.slug === "ajo" && <AjoScreen />}
+      {p.slug === "ajo" && <Shot src="/img/ajo.webp" w={1440} h={900} alt="Ajo home page: Ajo, without the wahala, with Start a circle, Try the live demo, and a phone showing a circle's ring of member names." priority={priority} />}
       {p.slug === "beacon" && <BeaconScreen />}
     </div>
   );
