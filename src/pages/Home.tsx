@@ -16,7 +16,7 @@ const slides = [
   { slug: "fransunisoft", name: "Fransunisoft", line: "AI venture studio website", img: "fransunisoft", w: 1440, h: 900 },
   { slug: "movieverse", name: "MovieVerse", line: "Movie discovery app", img: "movieverse", w: 1440, h: 900 },
   { slug: "hospital", name: "Hospital Management System", line: "Healthcare platform", img: "hospital", w: 1440, h: 900 },
-  { slug: "ajo", name: "Ajo", line: "Group savings with a ledger · in progress", img: "", w: 0, h: 0 },
+  { slug: "ajo", name: "Ajo", line: "Group savings with a ledger", img: "ajo", w: 1440, h: 900 },
   { slug: "beacon", name: "Beacon", line: "Uptime monitoring and status pages · in progress", img: "", w: 0, h: 0 },
 ];
 
