@@ -8,9 +8,12 @@ import { Arrow, Container, Label, Status } from "../components/ui";
 const project = (slug: string) => projects.find((p) => p.slug === slug)!;
 const AJO = project("ajo").url!;
 const BOOK = project("world-book").url!;
-const line = (n: number, text: string, phoneOnlyBreak = false) => (
-  <span key={text} className={`rise ${phoneOnlyBreak ? "rise-pair" : ""}`}><span style={{ "--n": n } as CSSProperties}>{text}</span></span>
+const line = (n: number, text: string, pair = false) => (
+  <span key={text} className={`rise ${pair ? "rise-pair" : ""}`}><span style={{ "--n": n } as CSSProperties}>{text}</span></span>
 );
+/** A heading that rises line by line as it scrolls into view. */
+const Lines = ({ lines }: { lines: string[] }) =>
+  lines.map((l, n) => <span key={l} className="rise rise-scroll"><span style={{ "--n": n } as CSSProperties}>{l}</span></span>);
 
 export default function Home() {
   return (
@@ -22,6 +25,7 @@ export default function Home() {
         <KyrierChapter />
       </div>
       <MoreWork />
+      <About />
       <Method />
       <Capabilities />
       <Path />
@@ -36,7 +40,7 @@ function RecordRow({ n, href, out, claim, proof, check }: { n: string; href: str
       <span className="eyebrow pt-[3px]">{n}</span>
       <span className="claim">{claim}</span>
       <span className="proof font-mono text-[12.5px] text-muted">{proof}</span>
-      <span className="check">{check} <Arrow out={out} /></span>
+      <span className="check nudge">{check} <Arrow out={out} /></span>
     </>
   );
   return out ? <a href={href} target="_blank" rel="noopener">{inner}</a> : <a href={href}>{inner}</a>;
@@ -44,7 +48,7 @@ function RecordRow({ n, href, out, claim, proof, check }: { n: string; href: str
 
 function Opening() {
   return (
-    <section className="flex min-h-svh flex-col pt-[84px] md:pt-[92px]">
+    <section data-tone="paper" className="flex min-h-svh flex-col pt-[84px] md:pt-[92px]">
       <Container className="flex grow flex-col">
         <h1 aria-label="Don't take my word for it." className="display hero-title">
           <span aria-hidden>
@@ -68,14 +72,14 @@ function Opening() {
   );
 }
 
-function ChapterHead({ n, name, status, title }: { n: string; name: string; status: string; title: ReactNode }) {
+function ChapterHead({ n, name, status, title, accent }: { n: string; name: string; status: string; title: string[]; accent?: string }) {
   return (
     <>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <Label>{n} · {name}</Label>
+        <Label><span className={accent}>{n} · {name}</span></Label>
         <Label>{status}</Label>
       </div>
-      <h2 data-reveal className="display ch-title mt-6 md:mt-9">{title}</h2>
+      <h2 aria-label={title.join(" ")} className="display ch-title mt-6 md:mt-9"><span aria-hidden><Lines lines={title} /></span></h2>
     </>
   );
 }
@@ -84,9 +88,9 @@ function Stats({ items }: { items: [string, string][] }) {
   return (
     <dl className="grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-4">
       {items.map(([n, label]) => (
-        <div key={label} data-reveal>
+        <div key={label} data-reveal className="flex flex-col-reverse justify-end">
+          <dt className="mt-3 max-w-[20ch] text-[15px] leading-snug text-fg-2">{label}</dt>
           <dd className="big-number">{n}</dd>
-          <dt className="mt-3 max-w-[20ch] text-[15px] leading-snug opacity-80">{label}</dt>
         </div>
       ))}
     </dl>
@@ -96,20 +100,20 @@ function Stats({ items }: { items: [string, string][] }) {
 function AjoChapter() {
   const p = project("ajo");
   return (
-    <section id="ajo" className="on-dark scroll-mt-[60px] bg-[#0b0b0b] py-16 md:py-28">
+    <section id="ajo" data-tone="ink" className="scroll-mt-[60px] py-16 md:py-32">
       <Container>
-        <ChapterHead n="01" name="Ajo" status="Live, in test mode" title={<>Group savings<br />you can check.</>} />
+        <ChapterHead n="01" name="Ajo" status="Live, in test mode" title={["Group savings", "you can check."]} accent="text-ajo" />
         <div className="mt-8 grid gap-7 md:mt-11 md:grid-cols-12">
-          <p className="lede md:col-span-6">{p.summary}</p>
-          <div className="flex flex-wrap items-start gap-3 md:col-span-5 md:col-start-8 md:justify-end">
+          <p data-reveal className="lede md:col-span-6">{p.summary}</p>
+          <div data-reveal className="flex flex-wrap items-start gap-3 md:col-span-5 md:col-start-8 md:justify-end">
             <OutLink href={`${AJO}/demo`} className="btn">Open the live demo</OutLink>
             <Link to="/work/ajo" className="btn btn-line">How it works <Arrow /></Link>
           </div>
         </div>
         <div data-reveal className="mt-12 md:mt-20"><PayTwice /></div>
         <div className="mt-12 grid items-end gap-5 md:mt-20 md:grid-cols-12 md:gap-6">
-          <figure data-reveal className="md:col-span-9">
-            <img src="/img/ajo-statement.webp" width={1600} height={1000} loading="lazy" decoding="async" className="shot" alt="Ajo's statement for a circle: in the pool, paid in, paid out, balanced, and every movement from a ledger no one can edit." />
+          <figure data-reveal className="frame shot md:col-span-9">
+            <img src="/img/ajo-statement.webp" width={1600} height={1000} loading="lazy" decoding="async" className="block h-auto w-full" alt="Ajo's statement for a circle: in the pool, paid in, paid out, balanced, and every movement from a ledger no one can edit." />
           </figure>
           <figure data-reveal className="mx-auto w-[64%] md:col-span-3 md:w-full">
             <img src="/img/ajo-circle.webp" width={560} height={1127} loading="lazy" decoding="async" className="phone block h-auto w-full" alt="Ajo on a phone: your name is the only one missing, a Pay button, and the ring of members' names." />
@@ -125,9 +129,9 @@ function AjoChapter() {
 function BookChapter() {
   const p = project("world-book");
   return (
-    <section id="book" className="scroll-mt-[60px] py-16 md:py-28">
+    <section id="book" data-tone="paper" className="scroll-mt-[60px] py-16 md:py-32">
       <Container>
-        <ChapterHead n="02" name="The World Book" status="Live, by request" title={<>631 pages. 1,846 links.<br />Not one pixel moved.</>} />
+        <ChapterHead n="02" name="The World Book" status="Live, by request" title={["631 pages. 1,846 links.", "Not one pixel moved."]} />
         <div className="mt-10 grid gap-10 md:mt-16 md:grid-cols-12 md:gap-6">
           <div data-reveal className="md:col-span-6 lg:col-span-5"><BookLinks /></div>
           <div className="md:col-span-5 md:col-start-8 lg:col-span-5 lg:col-start-8">
@@ -158,18 +162,22 @@ function BookChapter() {
 function KyrierChapter() {
   const p = project("kyrier");
   return (
-    <section id="kyrier" className="on-dark scroll-mt-[60px] bg-kyrier py-16 md:py-28">
+    <section id="kyrier" data-tone="ink" className="scroll-mt-[60px] py-16 md:py-32">
       <Container>
-        <div className="[&_.eyebrow]:text-white/80"><ChapterHead n="03" name="Kyrier" status="At work, Yuniq Technologies" title={<>Every inbox you own,<br />in one app.</>} /></div>
+        <ChapterHead n="03" name="Kyrier" status="At work, Yuniq Technologies" title={["Email, at volume,", "for serious senders."]} accent="text-kyrier" />
         <div className="mt-8 grid gap-7 md:mt-11 md:grid-cols-12">
-          <p className="lede text-white/90! md:col-span-6">{p.summary}</p>
-          <div className="md:col-span-5 md:col-start-8">
-            <p className="border-l-2 border-white pl-5 text-[16.5px] leading-[1.5]">This is the one chapter you can't check for yourself. The code belongs to my employer and stays private, so I'm showing you the shape of the problem instead.</p>
+          <p data-reveal className="lede md:col-span-6">{p.summary}</p>
+          <div data-reveal className="md:col-span-5 md:col-start-8">
+            <p className="border-l-2 border-kyrier pl-5 text-[16.5px] leading-[1.5]">This is the one chapter you can't check for yourself. The code belongs to my employer and stays private, so I'm showing you the product, and the shape of the problem.</p>
           </div>
         </div>
-        <div data-reveal className="mt-12 md:mt-16"><OneShape /></div>
-        <p className="mt-4 font-mono text-[12.5px] text-white/80">Formats from each provider's public documentation. The one shape is an illustration, not Kyrier's code.</p>
-        <div className="mt-14 md:mt-20 [&_.big-number]:text-white"><Stats items={p.results!} /></div>
+        <figure data-reveal className="frame shot mt-12 md:mt-20">
+          <img src="/img/kyrier-dash.webp" width={1600} height={985} loading="lazy" decoding="async" className="block h-auto w-full" alt="Kyrier's dashboard: emails sent today, deliverability, active accounts, send speed, a performance chart and recent campaigns." />
+        </figure>
+        <p className="eyebrow mt-4">Kyrier's dashboard, from its public website, with sample data.</p>
+        <div data-reveal className="mt-12 md:mt-20"><OneShape /></div>
+        <p className="eyebrow mt-4">Formats from each provider's public documentation. The one shape is an illustration, not Kyrier's code.</p>
+        <div className="mt-14 md:mt-24"><Stats items={p.results!} /></div>
         <div className="mt-12 md:mt-16"><Link to="/work/kyrier" className="btn">What I built there <Arrow /></Link></div>
       </Container>
     </section>
@@ -181,9 +189,9 @@ const peek: Record<string, string> = { fransunisoft: "/img/fransunisoft.webp", m
 function MoreWork() {
   const rest = projects.filter((p) => !["ajo", "world-book", "kyrier"].includes(p.slug));
   return (
-    <section className="py-16 md:py-28">
+    <section data-tone="paper" className="py-16 md:py-32">
       <Container>
-        <h2 data-reveal className="display sec-title">More work</h2>
+        <h2 className="display sec-title"><Lines lines={["More work"]} /></h2>
         <div className="rows mt-10 md:mt-14">
           {rest.map((p) => (
             <Link key={p.slug} to={`/work/${p.slug}`} className="work-row">
@@ -191,10 +199,30 @@ function MoreWork() {
               <span className="row-span-2 self-center lg:hidden"><Arrow /></span>
               <span className="text-[15.5px] leading-snug text-fg-2">{p.line}</span>
               <span className="mt-1 lg:mt-0"><Status value={p.status} /></span>
-              <span className="hidden justify-self-end lg:block"><Arrow /></span>
+              <span className="nudge hidden justify-self-end lg:block"><Arrow /></span>
               {peek[p.slug] && <img src={peek[p.slug]} alt="" width={1440} height={900} loading="lazy" decoding="async" className="peek shot" />}
             </Link>
           ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section id="about" data-tone="paper" className="scroll-mt-[60px] pb-16 md:pb-32">
+      <Container className="grid gap-8 md:grid-cols-12 md:gap-6">
+        <figure data-reveal className="frame w-[72%] md:col-span-3 md:w-full">
+          <img src="/img/joseph-portrait.webp" width={368} height={460} loading="lazy" decoding="async" alt={`Portrait of ${person.name}`} className="block h-auto w-full" />
+        </figure>
+        <div className="md:col-span-8 md:col-start-5">
+          <Label>About</Label>
+          <h2 className="display sec-title mt-5"><Lines lines={["When something breaks,", "I find the first step", "that failed."]} /></h2>
+          <div data-reveal className="mt-8 max-w-[44em] space-y-4 text-[17px] leading-[1.55] text-fg-2 md:mt-11">
+            <p>I'm Joseph Chidubem Okafor, with {person.years} years of building for the web. I studied Electronic Engineering at the University of Nigeria, Nsukka, then trained in software engineering at ALX and in full-stack development at PLP Academy.</p>
+            <p>I built for clients at Vivvaa Solutions and web applications at Chemical and Allied Products. Today I build the backend of Kyrier at Yuniq Technologies, and work remotely with Oneway on AI-powered retail.</p>
+          </div>
         </div>
       </Container>
     </section>
@@ -210,9 +238,9 @@ const rules: [string, string][] = [
 
 function Method() {
   return (
-    <section id="method" className="scroll-mt-[60px] pb-16 md:pb-28">
+    <section id="method" data-tone="paper" className="scroll-mt-[60px] pb-16 md:pb-32">
       <Container>
-        <h2 data-reveal className="display sec-title">How I keep it true</h2>
+        <h2 className="display sec-title"><Lines lines={["How I keep it true"]} /></h2>
         <ol className="rows mt-10 md:mt-14">
           {rules.map(([title, text], i) => (
             <li key={title} data-reveal className="grid gap-3 py-7 md:grid-cols-12 md:gap-6 md:py-9">
@@ -231,11 +259,11 @@ const tools = ["TypeScript", "Go", "Node.js", "Hono", "React", "Next.js", "Tailw
 
 function Capabilities() {
   return (
-    <section id="capabilities" className="pb-16 md:pb-28">
+    <section id="capabilities" data-tone="paper" className="pb-16 md:pb-32">
       <Container>
         <div className="grid gap-5 md:grid-cols-12 md:items-end">
-          <h2 data-reveal className="display sec-title md:col-span-7">What I bring</h2>
-          <p className="lede md:col-span-5">Backend first, full-stack when the product needs it: from the first screen to the last row in the database.</p>
+          <h2 className="display sec-title md:col-span-7"><Lines lines={["What I bring"]} /></h2>
+          <p data-reveal className="lede md:col-span-5">Backend first, full-stack when the product needs it: from the first screen to the last row in the database.</p>
         </div>
         <ul data-reveal className="mt-10 grid grid-cols-4 gap-y-7 border-y border-line py-8 sm:grid-cols-8 md:mt-14 md:py-10">
           {tools.map((t) => (
@@ -245,22 +273,25 @@ function Capabilities() {
             </li>
           ))}
         </ul>
-        <ol className="mt-1">
+        <div>
           {capabilities.map((c) => (
-            <li key={c.title} data-reveal className="grid gap-2 border-b border-line py-6 md:grid-cols-12 md:gap-6 md:py-7">
-              <h3 className="text-[19px] leading-snug font-medium tracking-[-0.015em] md:col-span-3 md:text-[20px]">{c.title}</h3>
-              <p className="text-[15.5px] leading-[1.5] text-fg-2 md:col-span-4">{c.text}</p>
-              <p className="font-mono text-[12.5px] leading-[1.6] text-muted md:col-span-5">{c.tools.join(" · ")}</p>
-            </li>
+            <details key={c.title} className="cap border-b border-line">
+              <summary>
+                <h3 className="text-[19px] leading-snug font-medium tracking-[-0.015em] md:text-[21px]">{c.title}</h3>
+                <p className="col-start-1 row-start-2 text-[15.5px] leading-[1.45] text-fg-2 md:col-start-2 md:row-start-1">{c.text}</p>
+                <span aria-hidden className="plus row-span-2 md:col-start-3 md:row-span-1" />
+              </summary>
+              <p className="pb-6 font-mono text-[12.5px] leading-[1.7] text-muted md:ml-[calc((100%-68px)*5/11+24px)] md:pr-11">{c.tools.join(" · ")}</p>
+            </details>
           ))}
-        </ol>
+        </div>
       </Container>
     </section>
   );
 }
 
 const logo: Record<string, string> = {
-  "Yuniq Technologies": "yuniq.svg", "Chemical and Allied Products Plc (CAP)": "cap.png", "International Justice Mission (IJM)": "ijm.png",
+  Oneway: "oneway.png", "Yuniq Technologies": "yuniq.svg", "Chemical and Allied Products Plc (CAP)": "cap.png", "Vivvaa Solutions": "vivvaa.png",
   "University of Nigeria, Nsukka": "unn.png", "ALX Software Engineering": "alx.png", "PLP Academy (Power Learn Project)": "plp.png",
 };
 const Logo = ({ name }: { name: string }) => (
@@ -270,10 +301,10 @@ const Logo = ({ name }: { name: string }) => (
 function Path() {
   const jobs = experience.filter((e) => !e.todo);
   return (
-    <section id="path" className="scroll-mt-[60px] pb-16 md:pb-28">
+    <section id="path" data-tone="paper" className="scroll-mt-[60px] pb-16 md:pb-32">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 data-reveal className="display sec-title">Where I've worked</h2>
+          <h2 className="display sec-title"><Lines lines={["Where I've worked"]} /></h2>
           <a href={person.cv} download className="btn btn-line">Download CV <Arrow down /></a>
         </div>
         <ol className="rows mt-10 md:mt-14">
@@ -281,7 +312,9 @@ function Path() {
             <li key={e.company} data-reveal className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2 py-7 md:grid-cols-12 md:gap-6 md:py-9">
               <span className="row-span-3 pt-1 md:col-span-1 md:row-span-1"><Logo name={e.company} /></span>
               <div className="md:col-span-5">
-                <h3 className="display text-[clamp(28px,2.7vw,44px)] leading-[1.06]!">{e.company}</h3>
+                <h3 className="display text-[clamp(28px,2.7vw,44px)] leading-[1.06]!">
+                  {e.url ? <a href={e.url} target="_blank" rel="noopener" className="tlink tlink-in">{e.company}</a> : e.company}
+                </h3>
                 <p className="mt-2 text-[15.5px] font-medium">{e.role}</p>
               </div>
               <p className="text-[15.5px] leading-[1.5] text-fg-2 md:col-span-4">{e.text}</p>
@@ -307,10 +340,11 @@ function Path() {
 function Contact() {
   const socials = [["GitHub", person.links.github], ["LinkedIn", person.links.linkedin], ["X", person.links.x]];
   return (
-    <section id="contact" className="on-dark scroll-mt-[60px] bg-[#0b0b0b] pt-16 pb-16 md:pt-28 md:pb-24">
+    <section id="contact" data-tone="ink" className="scroll-mt-[60px] pt-16 pb-16 md:pt-32 md:pb-24">
       <Container>
-        <Label>Open to roles and freelance · Lagos, <span data-clock>--:--</span> WAT</Label>
-        <h2 data-reveal className="display ch-title mt-6 md:mt-9">Checked?<br />Let's talk.</h2>
+        <Label>Open to collaboration · Lagos, <span data-clock>--:--</span> WAT</Label>
+        <h2 aria-label="Checked? Let's talk." className="display ch-title mt-6 md:mt-9"><span aria-hidden><Lines lines={["Checked?", "Let's talk."]} /></span></h2>
+        <p data-reveal className="lede mt-7 max-w-[34em]">If you're building something that has to be right, I'd like to hear about it.</p>
         <a href={`mailto:${person.email}`} className="display mt-10 block text-[clamp(30px,8.1vw,150px)] leading-[1.02] [overflow-wrap:anywhere] md:mt-14"><span className="tlink pb-[0.03em] [background-size:100%_2px]">{person.email}</span></a>
         <div className="mt-10 flex flex-wrap items-center gap-3 md:mt-14">
           <button type="button" data-copy={person.email} className="btn">Copy the address</button>

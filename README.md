@@ -1,6 +1,6 @@
 # Joseph Chidubem Okafor · Portfolio
 
-Source of [portfolio.josephokafor.workers.dev](https://portfolio.josephokafor.workers.dev): a personal site written in React and TypeScript, rendered to static HTML at build time and served from Cloudflare's edge.
+Source of [portfolio-next.josephokafor.workers.dev](https://portfolio-next.josephokafor.workers.dev): a personal site written in React and TypeScript, rendered to static HTML at build time and served from Cloudflare's edge.
 
 ## How it is built
 

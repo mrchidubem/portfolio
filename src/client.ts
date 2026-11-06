@@ -21,6 +21,42 @@ if (clocks.length) {
 const header = $("[data-header]");
 addEventListener("scroll", () => header?.toggleAttribute("data-scrolled", scrollY > 8), { passive: true });
 
+const withMouse = matchMedia("(pointer: fine) and (min-width: 1000px)").matches && !still;
+
+// With a mouse, the page melts between paper and ink as each chapter takes the screen. On a phone each chapter is a plain block.
+const toned = $$("[data-tone]");
+if (withMouse && toned.length) {
+  const root = document.documentElement;
+  root.classList.add("tones");
+  root.dataset.tone = "paper";
+  const seen = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) if (e.isIntersecting) root.dataset.tone = (e.target as HTMLElement).dataset.tone!;
+    },
+    { rootMargin: "-50% 0px -50% 0px" },
+  );
+  toned.forEach((s) => seen.observe(s));
+}
+
+// With a mouse, the wheel glides. It loads after the page, so it never holds the first paint up.
+if (withMouse) {
+  addEventListener("load", async () => {
+    const { default: Lenis } = await import("lenis");
+    const lenis = new Lenis({ autoRaf: true, lerp: 0.11 });
+    document.addEventListener("click", (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>("a[href*='#']");
+      if (!a) return;
+      const url = new URL(a.href);
+      if (url.pathname !== location.pathname || !url.hash || url.hash === "#main") return;
+      const target = document.querySelector<HTMLElement>(url.hash);
+      if (!target) return;
+      e.preventDefault();
+      lenis.scrollTo(target);
+      history.pushState(null, "", url.hash);
+    });
+  });
+}
+
 for (const b of $$<HTMLButtonElement>("[data-copy]")) {
   const label = b.textContent;
   b.addEventListener("click", async () => {

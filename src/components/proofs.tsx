@@ -10,11 +10,11 @@ const naira = (n: number) => `₦${n.toLocaleString("en-US")}`;
 export function PayTwice({ level = 3 }: { level?: 2 | 3 }) {
   const Title = level === 2 ? "h2" : "h3";
   return (
-    <div data-pay className="pay on-dark grid lg:grid-cols-2">
-      <div className="flex flex-col p-5 sm:p-8 lg:border-r lg:border-white/20 lg:p-11">
+    <div data-pay className="pay ink grid lg:grid-cols-2">
+      <div className="flex flex-col p-5 sm:p-8 lg:border-r lg:border-line lg:p-11">
         <Title className="display text-[clamp(38px,4.6vw,82px)]">Try to pay twice.</Title>
         <p className="lede mt-5 max-w-[34em] text-[17px]!">Five members have paid. The pot is Blessing's. Press the button as often as you like, or a thousand times in the same instant.</p>
-        <dl className="mt-8 grid grid-cols-3 gap-4 border-y border-white/20 py-5">
+        <dl className="mt-8 grid grid-cols-3 gap-4 border-y border-line py-5">
           <div><dt className="eyebrow">Times asked</dt><dd data-asked className="mt-1.5 font-mono text-[clamp(20px,2.1vw,32px)] leading-none">0</dd></div>
           <div><dt className="eyebrow">Times paid</dt><dd data-paid className="mt-1.5 font-mono text-[clamp(20px,2.1vw,32px)] leading-none">0</dd></div>
           <div><dt className="eyebrow">In the pool</dt><dd data-pool className="mt-1.5 font-mono text-[clamp(20px,2.1vw,32px)] leading-none">₦50,000</dd></div>
@@ -24,9 +24,9 @@ export function PayTwice({ level = 3 }: { level?: 2 | 3 }) {
           <button type="button" data-pay-many className="pay-more grow sm:grow-0">Press it 1,000 times at once</button>
         </div>
         <p data-pay-said role="status" className="mt-5 min-h-[1.5em] text-[16px] font-medium">Everyone has paid. The pot is ready.</p>
-        <p className="mt-auto pt-8 text-[13.5px] leading-[1.5] text-white/66">A small copy of the rule, running in your browser, and no money moves. The real one claims the cycle under a database lock, so a retry or a second copy of the job can't pay again.</p>
+        <p className="mt-auto pt-8 text-[13.5px] leading-[1.5] text-muted">A small copy of the rule, running in your browser, and no money moves. The real one claims the cycle under a database lock, so a retry or a second copy of the job can't pay again.</p>
       </div>
-      <div className="relative border-t border-white/20 p-5 sm:p-8 lg:border-t-0 lg:p-11">
+      <div className="relative border-t border-line p-5 sm:p-8 lg:border-t-0 lg:p-11">
         <p className="eyebrow mb-5">The book, cycle 4</p>
         <table>
           <thead><tr><th scope="col">Entry</th><th scope="col">Amount</th><th scope="col">Balance</th></tr></thead>
@@ -85,9 +85,9 @@ const formats = [
 /** The same message as each provider hands it over, and the one shape an app needs it in. */
 export function OneShape() {
   return (
-    <div data-shape className="grid gap-px bg-white/25 lg:grid-cols-2">
-      <div className="bg-kyrier-deep p-5 sm:p-8">
-        <div role="tablist" aria-label="Email providers" className="flex gap-5 overflow-x-auto border-b border-white/25 sm:gap-7">
+    <div data-shape className="ink grid gap-px border border-line-strong bg-line lg:grid-cols-2">
+      <div className="bg-bg p-5 sm:p-8">
+        <div role="tablist" aria-label="Email providers" className="flex gap-5 overflow-x-auto border-b border-line sm:gap-7">
           {formats.map(([name], i) => (
             <button key={name} type="button" role="tab" id={`shape-tab-${i}`} aria-controls={`shape-${i}`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1} className="shape-tab">{name}</button>
           ))}
@@ -96,8 +96,8 @@ export function OneShape() {
           <pre key={name} role="tabpanel" id={`shape-${i}`} aria-labelledby={`shape-tab-${i}`} hidden={i !== 0} className="code mt-6 min-h-[11.5em]">{text}</pre>
         ))}
       </div>
-      <div className="bg-kyrier-deep p-5 sm:p-8">
-        <p className="flex min-h-[44px] items-center border-b border-white/25 text-[15px] font-medium">One shape</p>
+      <div className="bg-bg p-5 sm:p-8">
+        <p className="flex min-h-[44px] items-center border-b border-line text-[15px] font-medium text-kyrier">One shape</p>
         <pre className="code mt-6">{`{
   "from": {
     "name": "Ada Obi",

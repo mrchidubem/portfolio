@@ -8,7 +8,7 @@ export function ProjectVisual({ p }: { p: Project }) {
 }
 
 const shots: Record<Exclude<Project["slug"], "beacon">, [string, number, number, string]> = {
-  kyrier: ["/img/kyrier-signin.webp", 1190, 814, "Kyrier's sign-in screen, with Google, Outlook, SMTP and Zoho joining into one inbox."],
+  kyrier: ["/img/kyrier-dash.webp", 1600, 985, "Kyrier's dashboard: emails sent today, deliverability, active accounts, send speed, a performance chart and recent campaigns."],
   "world-book": ["/img/worldbook-reader-1440.webp", 1440, 900, "The World Book reader in a browser: the contents panel on the left, the book on the right."],
   fransunisoft: ["/img/fransunisoft.webp", 1440, 900, "Fransunisoft home page: Helping African Organizations Transform With AI."],
   movieverse: ["/img/movieverse.webp", 1440, 900, "MovieVerse home page: a trending film with View Details and Watch Trailer, then new releases."],
@@ -44,7 +44,7 @@ function BeaconScreen() {
 
 export function KyrierArchitecture() {
   const box = { fill: "#ffffff", stroke: "rgb(0 0 0 / 0.32)" };
-  const hot = { fill: "rgb(20 80 232 / 0.07)", stroke: "#1450e8" };
+  const hot = { fill: "rgb(200 241 53 / 0.25)", stroke: "#0b0b0b" };
   const sub = { fontSize: 9, fill: "#646464" };
   return (
     <svg viewBox="0 0 520 420" className="mx-auto h-auto w-full max-w-[760px] min-w-[460px]" role="img" aria-label="Kyrier architecture: the web app reaches Auth, Setup and Mail through Cloudflare's edge; Mail and Setup ask Auth who the user is through a service binding; data lives in Postgres via Hyperdrive, sessions in Redis, slow work on Queues and message bodies in R2; Mail connects to Gmail, Outlook, Yahoo, Zoho and any IMAP/SMTP server.">
@@ -57,8 +57,8 @@ export function KyrierArchitecture() {
         <rect {...hot} x="30" y="154" width="140" height="58" rx="10" /><text x="100" y="180">Auth</text><text {...sub} x="100" y="198">sign-in · sessions · 2FA</text>
         <rect {...hot} x="190" y="154" width="140" height="58" rx="10" /><text x="260" y="180">Setup</text><text {...sub} x="260" y="198">onboarding · events</text>
         <rect {...hot} x="350" y="154" width="140" height="58" rx="10" /><text x="420" y="180">Mail</text><text {...sub} x="420" y="198">connect · sync · send</text>
-        <path d="M190 176H174" stroke="#1450e8" fill="none" markerEnd="url(#ar)" />
-        <path d="M350 196C300 236 160 236 120 214" stroke="#1450e8" fill="none" markerEnd="url(#ar)" />
+        <path d="M190 176H174" stroke="#0b0b0b" fill="none" markerEnd="url(#ar)" />
+        <path d="M350 196C300 236 160 236 120 214" stroke="#0b0b0b" fill="none" markerEnd="url(#ar)" />
         <text {...sub} x="180" y="250">binding: who is this user?</text>
         <path d="M100 212V272M260 212V272M420 212V272" stroke="#646464" markerEnd="url(#ar)" />
         <rect {...box} x="20" y="276" width="118" height="44" rx="9" /><text x="79" y="296">Postgres</text><text {...sub} x="79" y="312">via Hyperdrive</text>

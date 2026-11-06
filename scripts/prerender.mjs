@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 
 const { render, pages } = await import(pathToFileURL("dist-ssr/entry-server.js").href);
 const template = readFileSync("dist/index.html", "utf8");
-const site = "https://portfolio.josephokafor.workers.dev";
+const site = "https://portfolio-next.josephokafor.workers.dev";
 const attr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 for (const p of pages) {

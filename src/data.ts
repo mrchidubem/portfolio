@@ -9,8 +9,8 @@ export const person = {
   email: "mrchidubem8@gmail.com",
   photo: "/img/joseph.webp",
   cv: "/Joseph-Chidubem-Okafor-CV.pdf",
-  site: "https://portfolio.josephokafor.workers.dev",
-  now: "Building Kyrier at Yuniq Technologies",
+  site: "https://portfolio-next.josephokafor.workers.dev",
+  now: "Building Kyrier at Yuniq Technologies, and working remotely with Oneway",
   links: {
     github: "https://github.com/mrchidubem",
     linkedin: "https://www.linkedin.com/in/dubicventures",
@@ -41,11 +41,11 @@ export const projects: Project[] = [
     name: "Kyrier",
     year: "2026",
     status: "At work",
-    line: "A unified email platform: Gmail, Outlook, Yahoo, Zoho and any IMAP account in one app.",
+    line: "An email platform for serious senders: Gmail, Outlook, Yahoo, Zoho and any IMAP or SMTP account, from one app.",
     role: "Backend engineer: Auth, Setup and Mail services",
     stack: ["TypeScript", "Hono", "Cloudflare Workers", "Node.js", "PostgreSQL", "Drizzle", "Redis", "Queues", "R2", "Vitest"],
     summary:
-      "People connect every email account they have and read, send and organise all of it in one place. I build the services behind it: signing people in, connecting their accounts, syncing their mail and guiding them through setup.",
+      "An email platform for serious senders: people connect the accounts they have and run all of it from one app. I build the services behind it: signing people in, connecting their accounts, syncing their mail and guiding them through setup.",
     builtTitle: "What I built",
     built: [
       { title: "The Setup service, end to end", text: "Onboarding state and an event pipeline with retries, contract-tested against its OpenAPI specification so the code and the documentation cannot drift apart." },
@@ -209,11 +209,11 @@ export const projects: Project[] = [
 
 // `todo: true` entries are not published: they wait for the exact dates and details.
 export const experience = [
-  { period: "2026 — Now", role: "Backend Engineer", company: "Yuniq Technologies", text: "Building the backend of Kyrier, a unified email platform: the Setup service end to end, the Mail service and sign-in hardening, on Cloudflare Workers and Node from one codebase.", stack: ["TypeScript", "Hono", "Cloudflare Workers", "PostgreSQL", "Redis"], todo: false },
-  // years spanned by the user's instruction ("Yuniq the last… span so it falls 4 years"); to be confirmed by the user
-  { period: "2024 — 2025", role: "Full-stack Engineer", company: "Chemical and Allied Products Plc (CAP)", text: "Full-stack development of web applications, from the interface to the database, for the Lagos-based maker of Dulux paints.", stack: [], todo: false },
-  { period: "2022 — 2024", role: "Software Engineer", company: "International Justice Mission (IJM)", text: "Worked on Community Shield for IJM, the global non-profit that protects people in poverty from violence.", stack: [], todo: false },
-];
+  { period: "Now", role: "Engineer, remote", company: "Oneway", url: "https://tryoneway.com", text: "Working remotely with Oneway on its AI-powered inventory and self-checkout suite for supermarkets and restaurants." },
+  { period: "2026 — Now", role: "Backend Engineer", company: "Yuniq Technologies", text: "Building the backend of Kyrier, an email platform for serious senders: the Setup service end to end, the Mail service and sign-in hardening, on Cloudflare Workers and Node from one codebase." },
+  { period: "2024 — 2025", role: "Full-stack Engineer", company: "Chemical and Allied Products Plc (CAP)", text: "Full-stack development of web applications, from the interface to the database, for the Lagos-based maker of Dulux paints." },
+  { period: "2022 — 2024", role: "Software Engineer", company: "Vivvaa Solutions", url: "https://vivvaa.com.ng", text: "Software and business solutions for clients of this Lagos agency, from websites to mobile apps." },
+] as { period: string; role: string; company: string; text: string; url?: string; todo?: boolean }[];
 
 export const education = [
   { name: "University of Nigeria, Nsukka", text: "B.Eng. Electronic Engineering · 2018" },

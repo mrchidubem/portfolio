@@ -59,9 +59,9 @@ export default function Project() {
       {p.slug === "kyrier" && (
         <section className="pt-14 md:pt-24">
           <Container>
-            <div className="on-dark bg-kyrier p-5 sm:p-8 lg:p-11">
+            <div className="ink p-5 sm:p-8 lg:p-11">
               <h2 className="display sec-title">Five providers, one shape.</h2>
-              <p className="lede mt-5 max-w-[42em] text-white/90!">The code belongs to my employer and stays private, so this shows the shape of the problem. Formats are from each provider's public documentation, and the one shape is an illustration, not Kyrier's code.</p>
+              <p className="lede mt-5 max-w-[42em]">The code belongs to my employer and stays private, so this shows the shape of the problem. Formats are from each provider's public documentation, and the one shape is an illustration, not Kyrier's code.</p>
               <div className="mt-8 md:mt-11"><OneShape /></div>
             </div>
           </Container>

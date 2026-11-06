@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { person } from "../data";
 import { Arrow, Container } from "./ui";
 
-const nav = [["Work", "/#work"], ["How I work", "/#method"], ["Path", "/#path"], ["CV", "/resume"], ["Contact", "/#contact"]] as const;
+const nav = [["Work", "/#work"], ["About", "/#about"], ["Path", "/#path"], ["CV", "/resume"], ["Contact", "/#contact"]] as const;
 
 const icon = {
   home: "M4 11 12 4l8 7v9h-5v-6H9v6H4z",
@@ -14,11 +14,11 @@ const icon = {
 
 function Header() {
   return (
-    <header data-header className="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-white pt-[env(safe-area-inset-top)] transition-colors duration-200 data-[scrolled]:border-line">
+    <header data-header className="bar fixed inset-x-0 top-0 z-50 border-b border-transparent pt-[env(safe-area-inset-top)] transition-colors duration-300 data-[scrolled]:border-line">
       <Container className="flex h-[60px] items-center justify-between gap-6 md:h-[68px]">
         <Link to="/" className="text-[15.5px] font-medium tracking-[-0.012em]">{person.name}</Link>
         <nav aria-label="Sections" className="hidden items-center gap-8 text-[15px] md:flex">
-          {nav.map(([label, href]) => <a key={label} href={href} className="tlink [background-size:0_1px] hover:[background-size:100%_1px]">{label}</a>)}
+          {nav.map(([label, href]) => <a key={label} href={href} className="tlink tlink-in">{label}</a>)}
         </nav>
         <a href={person.cv} download className="inline-flex items-center gap-1.5 text-[14.5px] md:hidden">CV <Arrow down /></a>
       </Container>
@@ -30,7 +30,7 @@ const tabs = [["home", "Home", "/", icon.home], ["work", "Work", "/#work", icon.
 
 function TabBar() {
   return (
-    <nav aria-label="Sections" data-tabbar className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] md:hidden">
+    <nav aria-label="Sections" data-tabbar className="bar fixed inset-x-0 bottom-0 z-50 border-t border-line pb-[env(safe-area-inset-bottom)] md:hidden">
       <ul className="mx-auto grid h-[58px] max-w-[480px] grid-cols-4">
         {tabs.map(([id, label, href, d]) => (
           <li key={id}>
