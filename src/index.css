@@ -80,7 +80,7 @@ header { view-transition-name: site-header; }
   .wrap { width: 100%; max-width: 1760px; margin-inline: auto; padding-inline: max(20px, env(safe-area-inset-left), 4.2vw); }
 
   /* the bars stay on top of the page, in its colour, with the page moving softly behind them */
-  .bar { background: color-mix(in srgb, var(--color-bg) 88%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); color: var(--color-fg); }
+  .bar { background: color-mix(in srgb, var(--color-bg) 96%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); color: var(--color-fg); }
 
   /* large type */
   .display { font-family: var(--font-display); font-weight: 300; letter-spacing: -0.035em; line-height: 0.96; }
