@@ -54,7 +54,7 @@ function Opening() {
             {line(2, "for it.", true)}
           </span>
         </h1>
-        <div className="settle mt-7 grid md:mt-8 md:grid-cols-12" style={{ "--d": "480ms" } as CSSProperties}>
+        <div className="settle mt-7 grid md:mt-8 md:mb-7 md:grid-cols-12" style={{ "--d": "480ms" } as CSSProperties}>
           <p className="lede md:col-span-5 md:col-start-8">I'm Joseph, a full-stack engineer in Lagos. I design products and build the systems behind them. Every claim on this page comes with its proof, or tells you why it can't.</p>
         </div>
         <div className="settle record mt-9 mb-6 md:mt-auto md:mb-8" style={{ "--d": "620ms" } as CSSProperties}>

@@ -27,7 +27,7 @@ export default function Project() {
             <p className="lede md:col-span-7">{p.summary}</p>
             <dl className="rows font-mono text-[13px] md:col-span-4 md:col-start-9">
               <div className="grid grid-cols-[5rem_1fr] gap-3 py-3"><dt className="text-muted">Role</dt><dd>{p.role}</dd></div>
-              <div className="grid grid-cols-[5rem_1fr] gap-3 py-3"><dt className="text-muted">Year</dt><dd>{p.year}</dd></div>
+              {/^\d{4}$/.test(p.year) && <div className="grid grid-cols-[5rem_1fr] gap-3 py-3"><dt className="text-muted">Year</dt><dd>{p.year}</dd></div>}
               <div className="grid grid-cols-[5rem_1fr] gap-3 py-3"><dt className="text-muted">Status</dt><dd><Status value={p.status} /></dd></div>
               {p.url && <div className="grid grid-cols-[5rem_1fr] gap-3 py-3"><dt className="text-muted">Open</dt><dd><a href={p.url} target="_blank" rel="noopener" className="tlink [overflow-wrap:anywhere]">{p.url.replace("https://", "")}</a></dd></div>}
             </dl>
