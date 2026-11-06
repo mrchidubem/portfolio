@@ -27,6 +27,15 @@ const withMouse = matchMedia("(pointer: fine) and (min-width: 1000px)").matches 
 const toned = $$("[data-tone]");
 if (withMouse && toned.length) {
   const root = document.documentElement;
+  // Registered here, not in the stylesheet: it's what lets the colours fade, and a phone shouldn't carry the cost.
+  const tokens = { "--color-bg": "#ffffff", "--color-raised": "#f4f4f3", "--color-line": "#dcdcdc", "--color-line-strong": "#a6a6a6", "--color-fg": "#0b0b0b", "--color-fg-2": "#3a3a3a", "--color-muted": "#646464" };
+  for (const [name, initialValue] of Object.entries(tokens)) {
+    try {
+      CSS.registerProperty({ name, syntax: "<color>", inherits: true, initialValue });
+    } catch {
+      // already registered, or an older browser: the colours change without the fade
+    }
+  }
   root.classList.add("tones");
   root.dataset.tone = "paper";
   const seen = new IntersectionObserver(

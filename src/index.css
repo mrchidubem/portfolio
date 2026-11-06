@@ -25,15 +25,6 @@
   --font-display: "Newsreader Display", Georgia, "Times New Roman", serif;
 }
 
-/* So the page can melt from paper to ink and back, rather than cut */
-@property --color-bg { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
-@property --color-raised { syntax: "<color>"; inherits: true; initial-value: #f4f4f3; }
-@property --color-line { syntax: "<color>"; inherits: true; initial-value: #dcdcdc; }
-@property --color-line-strong { syntax: "<color>"; inherits: true; initial-value: #a6a6a6; }
-@property --color-fg { syntax: "<color>"; inherits: true; initial-value: #0b0b0b; }
-@property --color-fg-2 { syntax: "<color>"; inherits: true; initial-value: #3a3a3a; }
-@property --color-muted { syntax: "<color>"; inherits: true; initial-value: #646464; }
-
 /* Ink: a panel that is always dark, a dark chapter on a phone, and the whole page while a dark chapter is on screen.
    With a mouse, client.ts sets html.tones and moves the page between the two; everywhere else each chapter is its own block. */
 .ink,
@@ -52,10 +43,9 @@ html.tones[data-tone="ink"] {
 html.tones { transition: --color-bg 700ms ease, --color-raised 700ms ease, --color-line 700ms ease, --color-line-strong 700ms ease, --color-fg 700ms ease, --color-fg-2 700ms ease, --color-muted 700ms ease; }
 
 @layer base {
-  html { background: var(--color-bg); color-scheme: light; scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; interpolate-size: allow-keywords; }
+  html { background: var(--color-bg); color-scheme: light; scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
   body { background: var(--color-bg); color: var(--color-fg); font-family: var(--font-sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
   h1, h2, h3 { text-wrap: balance; }
-  p, dd, dt { text-wrap: pretty; }
   a, button, summary { -webkit-tap-highlight-color: transparent; }
   button, summary { cursor: pointer; }
   ::selection { background: var(--color-fg); color: var(--color-bg); }
@@ -92,7 +82,7 @@ header { view-transition-name: site-header; }
 
   /* the small print that carries the evidence */
   .eyebrow { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.02em; color: var(--color-muted); }
-  .lede { font-size: clamp(18px, 1.55vw, 24px); line-height: 1.42; letter-spacing: -0.012em; color: var(--color-fg-2); }
+  .lede { text-wrap: pretty; font-size: clamp(18px, 1.55vw, 24px); line-height: 1.42; letter-spacing: -0.012em; color: var(--color-fg-2); }
 
   /* one kind of button, in two strengths */
   .btn { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 10px; padding: 0 22px; border: 1px solid var(--color-fg); background: var(--color-fg); color: var(--color-bg); font-size: 15.5px; font-weight: 500; letter-spacing: -0.01em; transition: background-color 220ms, color 220ms, border-color 220ms, transform 160ms; }
@@ -176,6 +166,7 @@ header { view-transition-name: site-header; }
   .cap .plus::before, .cap .plus::after { content: ""; position: absolute; inset: 7.5px 0 auto; height: 1px; background: currentColor; transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1); }
   .cap .plus::after { transform: rotate(90deg); }
   .cap[open] .plus::after { transform: rotate(0deg); }
+  .cap { interpolate-size: allow-keywords; }
   .cap::details-content { block-size: 0; overflow: clip; transition: block-size 380ms cubic-bezier(0.2, 0.8, 0.2, 1), content-visibility 380ms allow-discrete; }
   .cap[open]::details-content { block-size: auto; }
   @media (min-width: 768px) {
