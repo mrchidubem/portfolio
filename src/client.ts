@@ -60,7 +60,7 @@ if (withMouse) {
       const target = document.querySelector<HTMLElement>(url.hash);
       if (!target) return;
       e.preventDefault();
-      lenis.scrollTo(target);
+      lenis.scrollTo(target, { offset: 68 }); // land right under the bar: the page's own spacing counts twice otherwise
       history.pushState(null, "", url.hash);
     });
   });
