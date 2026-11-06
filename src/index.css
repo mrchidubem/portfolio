@@ -99,7 +99,7 @@ header { view-transition-name: site-header; }
   .btn:hover svg, a:hover > .nudge svg, .nudge:hover svg { transform: translateX(3px); }
 
   /* a plain link that underlines itself on the way in */
-  .tlink { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; transition: background-size 320ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .tlink { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; transition: background-size 320ms cubic-bezier(0.2, 0.8, 0.2, 1), color 900ms cubic-bezier(0.25, 0.1, 0.25, 1); }
   .tlink:hover { background-size: 0 1px; background-position: 100% 100%; }
   .tlink-in { background-size: 0 1px; background-position: 100% 100%; }
   .tlink-in:hover { background-size: 100% 1px; background-position: 0 100%; }
