@@ -76,7 +76,7 @@ export const projects: Project[] = [
     built: [
       { title: "448 checks, 330 proven live", text: "Each check is explained the same seven ways. Where a tool can be run, it was run on a real machine and its real output went in; the rest are clearly marked as documentation or rules." },
       { title: "A build that refuses mistakes", text: "The book is generated from data by a Node build with gates: every cross-reference must resolve and every code line must fit the printed page, or the build stops." },
-      { title: "1,844 links added to a finished PDF", text: "Links were placed by matching the text of the exported PDF, then all 631 pages were rendered again and proved pixel-identical to the original." },
+      { title: "1,846 links added to a finished PDF", text: "Links were placed by matching the text of the exported PDF, then all 631 pages were rendered again and proved pixel-identical to the original." },
       { title: "A reader for the web", text: "A static app on PDF.js with back and forward, a contents panel and full-text search, served from Cloudflare's edge." },
     ],
     hard: [
@@ -85,7 +85,7 @@ export const projects: Project[] = [
       { title: "Search that stays put", text: "The browser's find only sees drawn pages, so the reader searches the whole book itself and stops following matches the moment you jump elsewhere." },
     ],
     note: "The reader opens by request: tell me who you are and why you would like to read it, and I approve access.",
-    results: [["448", "checks across 22 areas"], ["330", "proven by running them live"], ["1,844", "internal links added"], ["631/631", "pages pixel-identical after linking"]],
+    results: [["448", "checks across 22 areas"], ["330", "proven by running them live"], ["1,846", "internal links added"], ["631/631", "pages pixel-identical after linking"]],
   },
   {
     slug: "fransunisoft",
@@ -141,16 +141,14 @@ export const projects: Project[] = [
     stack: ["React", "Vercel"],
     url: "https://hospital-management-app-web.vercel.app",
     summary:
-      "A healthcare platform where patients book appointments, consult with experts and manage their health journey in one place. I worked on it as part of a team; a full case study of my part is coming.",
+      "A healthcare platform where patients book appointments, consult with experts and manage their health journey in one place. I worked on it as part of a team.",
     builtTitle: "What it does",
     built: [
       { title: "Book an appointment", text: "Patients choose a service and book from the first screen." },
       { title: "Accounts", text: "Sign up and log in to manage appointments and care." },
       { title: "Information for patients", text: "About, contact and a blog." },
     ],
-    hard: [
-      { title: "Case study coming", text: "The detail of my part in this team project will be added here." },
-    ],
+    hard: [],
   },
   {
     slug: "ajo",
@@ -160,7 +158,7 @@ export const projects: Project[] = [
     line: "Group savings you can check: fixed contributions, a book every member can read, and a pot that pays out exactly once.",
     role: "Design, frontend and backend",
     stack: ["React", "TypeScript", "Vite", "Hono", "Zod", "PostgreSQL", "Cloudflare Workers", "Hyperdrive", "Queues", "Node.js", "Redis", "BullMQ", "Paystack", "Vitest", "Playwright"],
-    url: "https://ajo.kyrier.workers.dev",
+    url: "https://ajo.josephokafor.workers.dev",
     summary:
       "Members of a group pay a fixed share every cycle and one member receives the whole pot. Trust in a savings circle breaks when nobody can prove who paid, so Ajo keeps a ledger where every naira in and out can be proven, in English, Pidgin, Yorùbá, Igbo and Hausa.",
     builtTitle: "How it works",
@@ -177,8 +175,8 @@ export const projects: Project[] = [
       { title: "Tests that bite", text: "A script breaks each of 41 protections on purpose and runs the tests. Every break must make a test fail. Two did not, so I closed both holes." },
     ],
     results: [
-      ["252", "server tests"],
-      ["51", "browser tests, passing on Workers and on Node"],
+      ["317", "server tests"],
+      ["87", "browser tests, on Workers and on Node"],
       ["41 of 41", "deliberate breaks caught"],
       ["1,000", "payments in the load test, books balanced"],
     ],

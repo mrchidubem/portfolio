@@ -1,7 +1,14 @@
 {
   // Joseph Chidubem Okafor's portfolio: a React app built by Vite, served as static files from Cloudflare's edge.
   // Every page is pre-rendered HTML (scripts/prerender.mjs); an unknown address gets 404.html with a 404 status.
+  // A small worker answers /status only. The personal Cloudflare account is named here, so a deploy can't land elsewhere.
   "name": "portfolio",
+  "account_id": "55944c4c30368e3f8622f9aead13c421",
+  "main": "worker/index.js",
   "compatibility_date": "2026-07-01",
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/status"] },
+  "services": [
+    { "binding": "AJO", "service": "ajo" },
+    { "binding": "BOOK", "service": "worldbook" }
+  ]
 }

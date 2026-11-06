@@ -5,3 +5,4 @@ dist-ssr/
 assets-in/
 v1/
 *.log
+wrangler.preview.jsonc

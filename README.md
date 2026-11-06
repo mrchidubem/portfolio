@@ -8,13 +8,10 @@ Source of [portfolio.josephokafor.workers.dev](https://portfolio.josephokafor.wo
 |---|---|---|
 | Pages | React 19 + TypeScript, rendered at build time | every route ships as complete HTML; no framework runs in the visitor's browser |
 | Styling | Tailwind CSS 4 | design tokens in one place (`src/index.css`) |
-| Browser script | `src/client.ts`, about 2.5 KB compressed | copy email, Lagos time, glass header, phone tab bar, count-up results |
-| Scroll motion | CSS scroll-driven animations (`src/index.css`) | word-by-word statement, stacking project cards, reveals: run by the browser, no script; plain fades where unsupported |
-| Desktop extras | Lenis smooth scroll, a "View" label over projects, magnetic buttons (`src/desktop.ts`) | loaded only with a mouse; the normal pointer is never hidden; skipped when the visitor asks for reduced motion |
-| Hero light | phones: three CSS colour fields drifting (compositor only); with a mouse: a WebGL shader (`src/aurora.ts`) started after load | WebGL only on a real graphics chip, half resolution, paused off screen; preparing a shader can freeze a phone, so phones never run it |
-| Entrances | CSS only (letters rising, fades) and cross-page view transitions | the first paint never waits for a script |
-| Fonts | Geist, Geist Mono, Instrument Serif, self-hosted | no third-party requests |
-| Hosting | Cloudflare Workers static assets | pre-built pages at the edge; a real 404 status for unknown paths |
+| Browser script | `src/client.ts`, about 2 KB compressed | the clock, copying the email address, the phone tab bar, and the parts you can test |
+| Motion | CSS only: headings rising, blocks arriving with the scroll, view transitions | the first paint never waits for a script |
+| Fonts | Newsreader at display size, Hanken Grotesk, Plex Mono, self-hosted | no third-party requests |
+| Hosting | Cloudflare Workers static assets, plus a small worker for `/status` only (`worker/index.js`) | pre-built pages at the edge; a real 404 status for unknown paths; a live check through service bindings |
 | Security | Content-Security-Policy with script hashes, HSTS, `nosniff`, frame denial | written by the build (`scripts/prerender.mjs`) |
 | CV | `/resume` printed to PDF by the build (`scripts/cv-pdf.mjs`) | the PDF can never drift from the page |
 

@@ -1,20 +1,20 @@
 import type { ReactNode } from "react";
 import { education, experience, person, projects, toolbox } from "../data";
-import { Container, Label } from "../components/ui";
+import { Arrow, Container, Label } from "../components/ui";
 
 // The CV: one page that reads well on screen and prints cleanly on paper (index.css, @media print).
 // The build prints it to /Joseph-Chidubem-Okafor-CV.pdf (scripts/cv-pdf.mjs), so the PDF can never drift from it.
 export default function Resume() {
   const jobs = experience.filter((e) => !e.todo);
   return (
-    <section className="resume pt-36 pb-24 md:pt-44 print:pt-0 print:pb-0">
+    <section className="resume pt-[92px] pb-20 md:pt-[124px] print:pt-0 print:pb-0">
       <Container narrow>
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div>
-            <h1 className="text-[clamp(36px,5vw,52px)] leading-[1.05] font-medium tracking-[-0.04em]">{person.name}</h1>
+            <h1 className="display text-[clamp(44px,6.4vw,84px)]">{person.name}</h1>
             <p className="mt-2 text-[18px] text-fg-2 print:mt-1 print:text-[15px]">{person.role} · {person.city}</p>
           </div>
-          <a href={person.cv} download data-noprint className="rounded-full bg-[#0071e3] hover:bg-[#0077ed] px-5 py-2.5 text-[14px] font-medium text-white transition-opacity hover:opacity-85">Download PDF</a>
+          <a href={person.cv} download data-noprint className="btn">Download PDF <Arrow down /></a>
         </div>
         <p className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-[14px] text-fg-2 print:mt-2 print:text-[12px]">
           <a href={`mailto:${person.email}`}>{person.email}</a>

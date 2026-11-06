@@ -117,7 +117,7 @@ export const articles: Article[] = [
         paragraphs: [
           "A 631-page technical book cannot be kept correct by hand, so I treated it as software.",
           "It is generated from data by a Node build with gates: every cross-reference must point at something that exists, and every line of code must fit the printed page. If either fails, the build stops and names the problem. Review became reading one error message instead of 631 pages.",
-          "Navigation needed links: from a term to where it is explained, from a check to the checks it depends on. I first tried adding them in Google Docs, but Google's own scripting service timed out reading a 600-page document. So I moved the linking to the last stage: I matched the text of the exported PDF and placed invisible link areas over the existing words, 1,844 of them. Then I rendered all 631 pages before and after and compared them; every page was pixel-identical. The links changed nothing you can see.",
+          "Navigation needed links: from a term to where it is explained, from a check to the checks it depends on. I first tried adding them in Google Docs, but Google's own scripting service timed out reading a 600-page document. So I moved the linking to the last stage: I matched the text of the exported PDF and placed invisible link areas over the existing words, 1,846 of them. Then I rendered all 631 pages before and after and compared them; every page was pixel-identical. The links changed nothing you can see.",
           "Finally, a PDF is awkward on a phone, so the book has its own reader for the web: a static app on PDF.js with back and forward, a contents panel and full-text search across the whole book, served from Cloudflare's edge.",
         ],
       },

@@ -34,6 +34,6 @@ const csp = ["default-src 'self'", `script-src 'self' ${inline.join(" ")}`, "sty
 const base = readFileSync("dist/_headers", "utf8").replace(/\r\n/g, "\n");
 if (!/^\/\*$/m.test(base)) throw new Error("_headers has no /* rule");
 const headers = base.replace(/^\/\*$/m, `/*\n  Content-Security-Policy: ${csp}\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  Cross-Origin-Opener-Policy: same-origin`);
-writeFileSync("dist/_headers", headers);
+writeFileSync("dist/_headers", process.env.PREVIEW ? headers.replace(/^\/\*$/m, "/*\n  X-Robots-Tag: noindex") : headers);
 console.log("security headers written,", inline.length, "inline script hash(es)");
 rmSync("dist-ssr", { recursive: true, force: true });

@@ -17,7 +17,7 @@ export function render(url: string) {
 }
 
 // Every page the build writes, with its own title and description for search results and link previews.
-const home = "I design products and build the systems behind them. Full-stack engineer in Lagos, building the backend of Kyrier at Yuniq Technologies on Cloudflare Workers and Node.";
+const home = "Don't take my word for it. Joseph Chidubem Okafor, full-stack engineer in Lagos: I design products and build the systems behind them, and every claim here comes with its proof.";
 export const pages = [
   { url: "/", file: "dist/index.html", title: `${person.name} · ${person.role}`, description: home },
   ...projects.map((p) => ({ url: `/work/${p.slug}`, file: `dist/work/${p.slug}.html`, title: `${p.name} · ${person.name}`, description: p.line })),
