@@ -41,7 +41,7 @@ export default function Project() {
       </Container>
 
       {p.slug === "ajo" && (
-        <section className="pt-14 md:pt-24"><Container><PayTwice /></Container></section>
+        <section className="pt-14 md:pt-24"><Container><PayTwice level={2} /></Container></section>
       )}
       {p.slug === "world-book" && (
         <section className="pt-14 md:pt-24">

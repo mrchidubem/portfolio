@@ -7,11 +7,12 @@ const members = ["Ada Obi", "Bola Ade", "Blessing", "Dayo Musa", "Efe Okon"];
 const naira = (n: number) => `₦${n.toLocaleString("en-US")}`;
 
 /** Ajo's rule in one box: ask for the pot as often as you like, and it goes out once. */
-export function PayTwice() {
+export function PayTwice({ level = 3 }: { level?: 2 | 3 }) {
+  const Title = level === 2 ? "h2" : "h3";
   return (
     <div data-pay className="pay on-dark grid lg:grid-cols-2">
       <div className="flex flex-col p-5 sm:p-8 lg:border-r lg:border-white/20 lg:p-11">
-        <h3 className="display text-[clamp(38px,4.6vw,82px)]">Try to pay twice.</h3>
+        <Title className="display text-[clamp(38px,4.6vw,82px)]">Try to pay twice.</Title>
         <p className="lede mt-5 max-w-[34em] text-[17px]!">Five members have paid. The pot is Blessing's. Press the button as often as you like, or a thousand times in the same instant.</p>
         <dl className="mt-8 grid grid-cols-3 gap-4 border-y border-white/20 py-5">
           <div><dt className="eyebrow">Times asked</dt><dd data-asked className="mt-1.5 font-mono text-[clamp(20px,2.1vw,32px)] leading-none">0</dd></div>
