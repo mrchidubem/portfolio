@@ -25,7 +25,7 @@ export default function Article() {
                 <ul className="mt-5 space-y-3 text-[15px] leading-relaxed text-fg-2 md:text-[16px]">
                   {s.items.map((it, i) => {
                     const cut = it.indexOf(": ");
-                    return <li key={i} className="flex gap-3 border-t border-line pt-3"><span className="mt-0.5 font-mono text-[12px] text-muted">{String(i + 1).padStart(2, "0")}</span><span>{cut > 0 && cut < 50 ? <><span className="font-medium text-fg">{it.slice(0, cut)}</span>{it.slice(cut)}</> : it}</span></li>;
+                    return <li key={i} className="flex gap-3 border-t border-line pt-3"><span className="mt-0.5 text-[13px] text-muted tabular-nums">{String(i + 1).padStart(2, "0")}</span><span>{cut > 0 && cut < 50 ? <><span className="font-medium text-fg">{it.slice(0, cut)}</span>{it.slice(cut)}</> : it}</span></li>;
                   })}
                 </ul>
               )}

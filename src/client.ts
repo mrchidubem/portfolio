@@ -27,15 +27,6 @@ const withMouse = matchMedia("(pointer: fine) and (min-width: 1000px)").matches 
 const toned = $$("[data-tone]");
 if (withMouse && toned.length) {
   const root = document.documentElement;
-  // Registered here, not in the stylesheet: it's what lets the colours fade, and a phone shouldn't carry the cost.
-  const tokens = { "--color-bg": "#ffffff", "--color-raised": "#f4f4f3", "--color-line": "#dcdcdc", "--color-line-strong": "#a6a6a6", "--color-fg": "#0b0b0b", "--color-fg-2": "#3a3a3a", "--color-muted": "#646464" };
-  for (const [name, initialValue] of Object.entries(tokens)) {
-    try {
-      CSS.registerProperty({ name, syntax: "<color>", inherits: true, initialValue });
-    } catch {
-      // already registered, or an older browser: the colours change without the fade
-    }
-  }
   root.classList.add("tones");
   root.dataset.tone = "paper";
   const seen = new IntersectionObserver(
@@ -47,11 +38,28 @@ if (withMouse && toned.length) {
   toned.forEach((s) => seen.observe(s));
 }
 
+// Each thing further down arrives once, as it comes into view.
+const arriving = $$("[data-reveal], .rise-scroll");
+if (!still && arriving.length) {
+  document.documentElement.classList.add("arrives");
+  const seen = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add("in");
+        seen.unobserve(e.target);
+      }
+    },
+    { rootMargin: "0px 0px -8% 0px" },
+  );
+  arriving.forEach((el) => seen.observe(el));
+}
+
 // With a mouse, the wheel glides. It loads after the page, so it never holds the first paint up.
 if (withMouse) {
   addEventListener("load", async () => {
     const { default: Lenis } = await import("lenis");
-    const lenis = new Lenis({ autoRaf: true, lerp: 0.11 });
+    const lenis = new Lenis({ autoRaf: true, lerp: 0.09 });
     document.addEventListener("click", (e) => {
       const a = (e.target as Element).closest<HTMLAnchorElement>("a[href*='#']");
       if (!a) return;
@@ -60,7 +68,7 @@ if (withMouse) {
       const target = document.querySelector<HTMLElement>(url.hash);
       if (!target) return;
       e.preventDefault();
-      lenis.scrollTo(target, { offset: 68 }); // land right under the bar: the page's own spacing counts twice otherwise
+      lenis.scrollTo(target, { offset: 68, duration: 1.5, easing: (x) => 1 - (1 - x) ** 3 }); // land right under the bar: the page's own spacing counts twice otherwise
       history.pushState(null, "", url.hash);
     });
   });

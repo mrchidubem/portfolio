@@ -11,7 +11,7 @@ export function Label({ children, className = "" }: { children: ReactNode; class
 export function Status({ value }: { value: string }) {
   const tone = value === "In progress" ? "bg-[#b7791f]" : "bg-live";
   return (
-    <span className="inline-flex items-center gap-2 font-mono text-[12.5px]">
+    <span className="inline-flex items-center gap-2 text-[14.5px]">
       <span aria-hidden className={`size-1.5 rounded-full ${tone}`} />{value}
     </span>
   );

@@ -40,7 +40,10 @@ html.tones[data-tone="ink"] {
   --color-live: #5fd6a0;
 }
 .ink, html:not(.tones) [data-tone="ink"] { background: var(--color-bg); color: var(--color-fg); }
-html.tones { transition: --color-bg 700ms ease, --color-raised 700ms ease, --color-line 700ms ease, --color-line-strong 700ms ease, --color-fg 700ms ease, --color-fg-2 700ms ease, --color-muted 700ms ease; }
+html.tones { background: #fff; }
+html.tones body { background: transparent; color: var(--color-fg); }
+html.tones body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: #0b0b0b; opacity: 0; transition: opacity 1000ms cubic-bezier(0.25, 0.1, 0.25, 1); will-change: opacity; }
+html.tones[data-tone="ink"] body::before { opacity: 1; }
 
 @layer base {
   html { background: var(--color-bg); color-scheme: light; scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
@@ -48,6 +51,8 @@ html.tones { transition: --color-bg 700ms ease, --color-raised 700ms ease, --col
   h1, h2, h3 { text-wrap: balance; }
   a, button, summary { -webkit-tap-highlight-color: transparent; }
   button, summary { cursor: pointer; }
+  /* with a mouse, words and hairlines change colour as slowly as the page behind them */
+  html.tones :is(h1, h2, h3, p, span, dd, dt, li, a, summary, div, dl, ol, ul, details, figure) { transition: color 900ms cubic-bezier(0.25, 0.1, 0.25, 1), border-color 900ms cubic-bezier(0.25, 0.1, 0.25, 1); }
   ::selection { background: var(--color-fg); color: var(--color-bg); }
   :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -59,33 +64,33 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: clip; }
 
 @view-transition { navigation: auto; }
-::view-transition-old(root) { animation: 180ms ease-in both page-out; }
-::view-transition-new(root) { animation: 460ms cubic-bezier(0.2, 0.8, 0.2, 1) both page-in; }
+::view-transition-old(root) { animation: 260ms ease both page-out; }
+::view-transition-new(root) { animation: 560ms cubic-bezier(0.25, 0.1, 0.25, 1) both page-in; }
 @keyframes page-out { to { opacity: 0; } }
-@keyframes page-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes page-in { from { opacity: 0; } }
 header { view-transition-name: site-header; }
 [data-tabbar] { view-transition-name: tab-bar; }
 
 @layer components {
   .wrap { width: 100%; max-width: 1760px; margin-inline: auto; padding-inline: max(20px, env(safe-area-inset-left), 4.2vw); }
 
-  /* the bars stay on top of the page, in its colour, with the page moving softly behind them */
-  .bar { background: color-mix(in srgb, var(--color-bg) 96%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); color: var(--color-fg); }
+  /* the bars stay on top of the page, in its colour */
+  .bar { background: var(--color-bg); color: var(--color-fg); transition: background-color 1000ms cubic-bezier(0.25, 0.1, 0.25, 1), color 900ms cubic-bezier(0.25, 0.1, 0.25, 1), border-color 900ms cubic-bezier(0.25, 0.1, 0.25, 1); }
 
   /* large type */
   .display { font-family: var(--font-display); font-weight: 300; letter-spacing: -0.035em; line-height: 0.96; }
   .hero-title { font-size: 21.5vw; line-height: 0.9; letter-spacing: -0.045em; }
-  .ch-title { font-size: clamp(46px, 7.6vw, 148px); }
-  .sec-title { font-size: clamp(40px, 5.6vw, 104px); }
-  .big-number { font-family: var(--font-display); font-weight: 300; letter-spacing: -0.04em; line-height: 1; font-size: clamp(44px, 5.4vw, 92px); }
+  .ch-title { font-size: clamp(44px, 6.6vw, 128px); }
+  .sec-title { font-size: clamp(36px, 4.4vw, 84px); }
+  .big-number { font-family: var(--font-display); font-weight: 300; letter-spacing: -0.04em; line-height: 1; font-size: clamp(40px, 4.4vw, 76px); }
   @media (min-width: 768px) { .hero-title { font-size: min(12.6vw, 24svh); } }
 
   /* the small print that carries the evidence */
-  .eyebrow { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.02em; color: var(--color-muted); }
+  .eyebrow { font-size: 14px; letter-spacing: -0.005em; color: var(--color-muted); }
   .lede { text-wrap: pretty; font-size: clamp(18px, 1.55vw, 24px); line-height: 1.42; letter-spacing: -0.012em; color: var(--color-fg-2); }
 
   /* one kind of button, in two strengths */
-  .btn { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 10px; padding: 0 22px; border: 1px solid var(--color-fg); background: var(--color-fg); color: var(--color-bg); font-size: 15.5px; font-weight: 500; letter-spacing: -0.01em; transition: background-color 220ms, color 220ms, border-color 220ms, transform 160ms; }
+  .btn { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 10px; padding: 0 22px; border: 1px solid var(--color-fg); background: var(--color-fg); color: var(--color-bg); font-size: 15.5px; font-weight: 500; letter-spacing: -0.01em; transition: background-color 320ms cubic-bezier(0.25, 0.1, 0.25, 1), color 320ms cubic-bezier(0.25, 0.1, 0.25, 1), border-color 320ms cubic-bezier(0.25, 0.1, 0.25, 1), transform 200ms cubic-bezier(0.25, 0.1, 0.25, 1); }
   .btn:hover { background: transparent; color: var(--color-fg); }
   .btn:active { transform: scale(0.985); }
   .btn-line { background: transparent; color: var(--color-fg); border-color: var(--color-line-strong); }
@@ -101,15 +106,13 @@ header { view-transition-name: site-header; }
 
   /* the record on the first screen: every row is a claim, its proof, and a way to check it */
   .record { border-top: 1px solid var(--color-fg); }
-  .record a { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 4px 0; padding: 14px 0 15px; border-bottom: 1px solid var(--color-line); transition: padding-left 320ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 220ms; }
+  .record a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 0; padding: 15px 0 16px; border-bottom: 1px solid var(--color-line); transition: border-color 220ms; }
   .record .claim { font-size: 16.5px; line-height: 1.32; letter-spacing: -0.012em; }
-  .record .proof, .record .check { grid-column: 2; }
   .record .check { margin-top: 5px; display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 15px; }
   @media (min-width: 1000px) {
-    .record a { grid-template-columns: 3.4rem minmax(0, 1.75fr) minmax(0, 1.05fr) minmax(170px, auto); gap: 24px; align-items: baseline; padding: 13px 0; }
-    .record .proof, .record .check { grid-column: auto; }
+    .record a { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1.05fr) minmax(170px, auto); gap: 24px; align-items: baseline; padding: 14px 0; }
     .record .check { margin: 0; justify-content: flex-end; }
-    .record a:hover { padding-left: 12px; border-color: var(--color-fg); }
+    .record a:hover { border-color: var(--color-fg); }
     .record .claim { font-size: clamp(16px, 1.2vw, 20px); }
   }
 
@@ -150,17 +153,16 @@ header { view-transition-name: site-header; }
   .frame { overflow: hidden; }
 
   /* more work: the picture shows on hover, phones go straight to the page */
-  .work-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; padding: 22px 0; transition: padding-left 320ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .work-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; padding: 22px 0; }
   .work-row .peek { display: none; }
   @media (min-width: 1000px) and (pointer: fine) {
     .work-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) 8rem 2rem; align-items: baseline; gap: 24px; padding: 26px 0; }
-    .work-row:hover { padding-left: 12px; }
     .work-row .peek { display: block; position: absolute; right: 12rem; bottom: 100%; width: 340px; opacity: 0; transform: translateY(12px); pointer-events: none; z-index: 5; transition: opacity 240ms, transform 360ms cubic-bezier(0.2, 0.8, 0.2, 1); }
     .work-row:hover .peek { opacity: 1; transform: none; }
   }
 
   /* what I bring: a clean list that opens where you're interested */
-  .cap summary { display: grid; grid-template-columns: minmax(0, 1fr) 20px; gap: 6px 20px; align-items: baseline; padding: 20px 0; list-style: none; transition: padding-left 320ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .cap summary { display: grid; grid-template-columns: minmax(0, 1fr) 20px; gap: 6px 20px; align-items: baseline; padding: 20px 0; list-style: none; }
   .cap summary::-webkit-details-marker { display: none; }
   .cap .plus { position: relative; width: 16px; height: 16px; align-self: center; justify-self: end; }
   .cap .plus::before, .cap .plus::after { content: ""; position: absolute; inset: 7.5px 0 auto; height: 1px; background: currentColor; transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -171,31 +173,27 @@ header { view-transition-name: site-header; }
   .cap[open]::details-content { block-size: auto; }
   @media (min-width: 768px) {
     .cap summary { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 20px; gap: 24px; padding: 24px 0; }
-    .cap summary:hover { padding-left: 12px; }
   }
 
   /* headings rise out of a mask, once. Line by line, with no script. */
-  .rise { display: block; overflow: clip; padding-block: 0.18em; margin-block: -0.18em; }
-  .rise > span { display: block; animation: rise 1100ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--n, 0) * 90ms); }
-  .rise-scroll > span { animation: none; }
+  .rise { display: block; }
+  .rise > span { display: block; animation: rise 1400ms cubic-bezier(0.25, 0.1, 0.25, 1) both; animation-delay: calc(var(--n, 0) * 140ms); }
   @media (min-width: 768px) { .rise-pair { display: inline-block; vertical-align: top; } }
-  @keyframes rise { from { transform: translateY(125%); } }
+  @keyframes rise { from { opacity: 0.01; transform: translateY(0.1em); } }
 
   /* first-screen pieces settle in after the heading */
-  .settle { animation: settle 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: var(--d, 300ms); }
-  @keyframes settle { from { opacity: 0.01; transform: translateY(12px); } }
+  .settle { animation: settle 1200ms cubic-bezier(0.25, 0.1, 0.25, 1) both; animation-delay: var(--d, 300ms); }
+  @keyframes settle { from { opacity: 0.01; transform: translateY(8px); } }
 
-  /* further down, things arrive with the scroll, where the browser can do it without a script */
-  @supports (animation-timeline: view()) {
-    [data-reveal] { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 36%; }
-    @keyframes arrive { from { opacity: 0.01; transform: translateY(28px); } }
-    .rise-scroll > span { animation: rise linear both; animation-timeline: view(); animation-range: entry calc(4% + var(--n, 0) * 8%) entry calc(54% + var(--n, 0) * 8%); }
-    .frame > img { animation: ease-back linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; will-change: transform; }
-    @keyframes ease-back { from { transform: scale(1.07); } }
-  }
+  /* further down, each thing arrives once, calmly, however fast you scroll (client.ts adds .arrives and .in) */
+  .rise-scroll > span { animation: none; }
+  html.arrives [data-reveal] { opacity: 0.01; transform: translateY(10px); transition: opacity 1200ms cubic-bezier(0.25, 0.1, 0.25, 1), transform 1200ms cubic-bezier(0.25, 0.1, 0.25, 1); }
+  html.arrives [data-reveal].in { opacity: 1; transform: none; }
+  html.arrives .rise-scroll > span { opacity: 0.01; transform: translateY(0.1em); transition: opacity 1300ms cubic-bezier(0.25, 0.1, 0.25, 1), transform 1300ms cubic-bezier(0.25, 0.1, 0.25, 1); transition-delay: calc(var(--n, 0) * 130ms); }
+  html.arrives .rise-scroll.in > span { opacity: 1; transform: none; }
 
   @media (prefers-reduced-motion: reduce) {
-    .rise > span, .rise-scroll > span, .settle, [data-reveal], .frame > img { animation: none !important; }
+    .rise > span, .settle { animation: none !important; }
     .bookpage i, .cap::details-content { transition: none; }
   }
 }

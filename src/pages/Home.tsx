@@ -34,12 +34,11 @@ export default function Home() {
   );
 }
 
-function RecordRow({ n, href, out, claim, proof, check }: { n: string; href: string; out?: boolean; claim: string; proof: ReactNode; check: string }) {
+function RecordRow({ href, out, claim, proof, check }: { href: string; out?: boolean; claim: string; proof: ReactNode; check: string }) {
   const inner = (
     <>
-      <span className="eyebrow pt-[3px]">{n}</span>
       <span className="claim">{claim}</span>
-      <span className="proof font-mono text-[12.5px] text-muted">{proof}</span>
+      <span className="proof text-[14.5px] text-muted">{proof}</span>
       <span className="check nudge">{check} <Arrow out={out} /></span>
     </>
   );
@@ -62,21 +61,21 @@ function Opening() {
           <p className="lede md:col-span-5 md:col-start-8">I'm Joseph, a full-stack engineer in Lagos. I design products and build the systems behind them. Every claim on this page comes with its proof, or tells you why it can't.</p>
         </div>
         <div className="settle record mt-9 mb-6 md:mt-auto md:mb-8" style={{ "--d": "620ms" } as CSSProperties}>
-          <RecordRow n="01" href="#ajo" claim="A savings pot pays out exactly once, however many times it's asked." proof="41 of 41 deliberate breaks caught" check="Try to pay twice" />
-          <RecordRow n="02" href="#book" claim="A 631-page book took 1,846 links and did not move a pixel." proof="631 of 631 pages identical" check="See the links" />
-          <RecordRow n="03" href="#kyrier" claim="Five kinds of email provider become one shape an app can trust." proof="Private code. Here's why, and what I can show." check="See the shape" />
-          <RecordRow n="04" href={`${AJO}/demo`} out claim="Ajo is running right now, in five languages." proof={<LiveStatus name="ajo" />} check="Open it" />
+          <RecordRow href="#ajo" claim="A savings pot pays out exactly once, however many times it's asked." proof="41 of 41 deliberate breaks caught" check="Try to pay twice" />
+          <RecordRow href="#book" claim="A 631-page book took 1,846 links and did not move a pixel." proof="631 of 631 pages identical" check="See the links" />
+          <RecordRow href="#kyrier" claim="Five kinds of email provider become one shape an app can trust." proof="Private code. Here's why, and what I can show." check="See the shape" />
+          <RecordRow href={`${AJO}/demo`} out claim="Ajo is running right now, in five languages." proof={<LiveStatus name="ajo" />} check="Open it" />
         </div>
       </Container>
     </section>
   );
 }
 
-function ChapterHead({ n, name, status, title, accent }: { n: string; name: string; status: string; title: string[]; accent?: string }) {
+function ChapterHead({ name, status, title, accent }: { name: string; status: string; title: string[]; accent?: string }) {
   return (
     <>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <Label><span className={accent}>{n} · {name}</span></Label>
+        <Label><span className={accent}>{name}</span></Label>
         <Label>{status}</Label>
       </div>
       <h2 aria-label={title.join(" ")} className="display ch-title mt-6 md:mt-9"><span aria-hidden><Lines lines={title} /></span></h2>
@@ -102,7 +101,7 @@ function AjoChapter() {
   return (
     <section id="ajo" data-tone="ink" className="scroll-mt-[60px] py-16 md:py-32">
       <Container>
-        <ChapterHead n="01" name="Ajo" status="Live, in test mode" title={["Group savings", "you can check."]} accent="text-ajo" />
+        <ChapterHead name="Ajo" status="Live, in test mode" title={["Group savings", "you can check."]} accent="text-ajo" />
         <div className="mt-8 grid gap-7 md:mt-11 md:grid-cols-12">
           <p data-reveal className="lede md:col-span-6">{p.summary}</p>
           <div data-reveal className="flex flex-wrap items-start gap-3 md:col-span-5 md:col-start-8 md:justify-end">
@@ -131,7 +130,7 @@ function BookChapter() {
   return (
     <section id="book" data-tone="paper" className="scroll-mt-[60px] py-16 md:py-32">
       <Container>
-        <ChapterHead n="02" name="The World Book" status="Live, by request" title={["631 pages. 1,846 links.", "Not one pixel moved."]} />
+        <ChapterHead name="The World Book" status="Live, by request" title={["631 pages. 1,846 links.", "Not one pixel moved."]} />
         <div className="mt-10 grid gap-10 md:mt-16 md:grid-cols-12 md:gap-6">
           <div data-reveal className="md:col-span-6 lg:col-span-5"><BookLinks /></div>
           <div className="md:col-span-5 md:col-start-8 lg:col-span-5 lg:col-start-8">
@@ -140,7 +139,7 @@ function BookChapter() {
               <button type="button" data-book-toggle aria-pressed="false" className="btn mt-8 w-full sm:w-auto">
                 <span data-book-word>Show the {bookLinkCount} links on this page</span>
               </button>
-              <dl className="rows mt-10 font-mono text-[13.5px]">
+              <dl className="rows mt-10 text-[15px]">
                 <div className="flex justify-between gap-6 py-3"><dt className="text-muted">Pixels changed on this page</dt><dd>0</dd></div>
                 <div className="flex justify-between gap-6 py-3"><dt className="text-muted">Pages compared, links on and off</dt><dd>631 of 631</dd></div>
                 <div className="flex justify-between gap-6 py-3"><dt className="text-muted">Checks proven by running them</dt><dd>330 of 448</dd></div>
@@ -164,7 +163,7 @@ function KyrierChapter() {
   return (
     <section id="kyrier" data-tone="ink" className="scroll-mt-[60px] py-16 md:py-32">
       <Container>
-        <ChapterHead n="03" name="Kyrier" status="At work, Yuniq Technologies" title={["Email, at volume,", "for serious senders."]} accent="text-kyrier" />
+        <ChapterHead name="Kyrier" status="At work, Yuniq Technologies" title={["Email, at volume,", "for serious senders."]} accent="text-kyrier" />
         <div className="mt-8 grid gap-7 md:mt-11 md:grid-cols-12">
           <p data-reveal className="lede md:col-span-6">{p.summary}</p>
           <div data-reveal className="md:col-span-5 md:col-start-8">
@@ -242,10 +241,9 @@ function Method() {
       <Container>
         <h2 className="display sec-title"><Lines lines={["How I keep it true"]} /></h2>
         <ol className="rows mt-10 md:mt-14">
-          {rules.map(([title, text], i) => (
+          {rules.map(([title, text]) => (
             <li key={title} data-reveal className="grid gap-3 py-7 md:grid-cols-12 md:gap-6 md:py-9">
-              <span className="eyebrow pt-2 md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="display text-[clamp(30px,3.2vw,54px)] leading-[1.04]! md:col-span-6">{title}</h3>
+              <h3 className="display text-[clamp(28px,2.8vw,46px)] leading-[1.06]! md:col-span-7">{title}</h3>
               <p className="text-[16.5px] leading-[1.5] text-fg-2 md:col-span-5">{text}</p>
             </li>
           ))}
@@ -281,7 +279,7 @@ function Capabilities() {
                 <p className="col-start-1 row-start-2 text-[15.5px] leading-[1.45] text-fg-2 md:col-start-2 md:row-start-1">{c.text}</p>
                 <span aria-hidden className="plus row-span-2 md:col-start-3 md:row-span-1" />
               </summary>
-              <p className="pb-6 font-mono text-[12.5px] leading-[1.7] text-muted md:ml-[calc((100%-68px)*5/11+24px)] md:pr-11">{c.tools.join(" · ")}</p>
+              <p className="pb-6 text-[14.5px] leading-[1.6] text-muted md:ml-[calc((100%-68px)*5/11+24px)] md:pr-11">{c.tools.join(" · ")}</p>
             </details>
           ))}
         </div>
@@ -318,7 +316,7 @@ function Path() {
                 <p className="mt-2 text-[15.5px] font-medium">{e.role}</p>
               </div>
               <p className="text-[15.5px] leading-[1.5] text-fg-2 md:col-span-4">{e.text}</p>
-              <p className="font-mono text-[13px] text-muted md:col-span-2 md:text-right">{e.period}</p>
+              <p className="text-[14.5px] text-muted tabular-nums md:col-span-2 md:text-right">{e.period}</p>
             </li>
           ))}
         </ol>
