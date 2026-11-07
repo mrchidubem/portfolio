@@ -1,8 +1,23 @@
 // The picture for each project: real screenshots, and Beacon's screen drawn in code while it's being built (its page says so).
 import type { Project } from "../data";
 
+/** A real app window, the way a Mac shows one: a slim bar, three lights and the window's name. */
+export function MacWindow({ src, w, h, alt, title, status, className = "", reveal = false, eager = false }: { src: string; w: number; h: number; alt: string; title: string; status?: string; className?: string; reveal?: boolean; eager?: boolean }) {
+  return (
+    <figure data-reveal={reveal || undefined} className={`mac ${className}`}>
+      <div aria-hidden className="mac-bar"><i /><i /><i /><span>{title}</span></div>
+      <img src={src} width={w} height={h} loading={eager ? undefined : "lazy"} decoding="async" className="block h-auto w-full" alt={alt} />
+      <div aria-hidden className="mac-foot">{status && <span>{status}</span>}</div>
+    </figure>
+  );
+}
+
 export function ProjectVisual({ p }: { p: Project }) {
-  if (p.slug === "beacon") return <div className="relative aspect-[16/10] overflow-hidden bg-raised shadow-[0_0_0_1px_var(--color-line)]"><BeaconScreen /></div>;
+  if (p.slug === "beacon") return <div className="relative aspect-[16/10] overflow-hidden rounded-[8px] bg-raised shadow-[0_0_0_1px_rgb(11_11_11/0.07)]"><BeaconScreen /></div>;
+  if (p.slug === "kyrier")
+    return <MacWindow eager src="/img/kyrier-inbox.webp" w={1418} h={855} title="Kyrier Mail" status="Inbox · 6 unread" alt="Kyrier Mail: the accounts down the side, the inbox in the middle and an open email on the right." />;
+  if (p.slug === "world-book")
+    return <MacWindow eager src="/img/worldbook-window.webp" w={1440} h={866} title="The World Book" status="Page 1 of 631" alt="The World Book reader in a browser: the contents panel on the left, the book on the right." />;
   const [src, w, h, alt] = shots[p.slug];
   return <img src={src} width={w} height={h} alt={alt} decoding="async" fetchPriority="high" className="shot" style={{ maxWidth: w }} />;
 }
@@ -21,7 +36,7 @@ const days = Array.from({ length: 60 }, (_, i) => (i === 47 ? "#ef4444" : i === 
 
 function BeaconScreen() {
   return (
-    <div aria-label="Beacon status page: all systems operational, 60 days of uptime with one short outage." role="img" className="absolute top-[11%] left-[8%] w-[100%] overflow-hidden rounded-[10px] bg-white text-[#111] shadow-[0_30px_80px_-20px_rgb(0_0_0/0.8)] transition-transform duration-700 group-hover:-translate-y-1.5 [font-size:clamp(7px,0.95vw,12px)]">
+    <div aria-label="Beacon status page: all systems operational, 60 days of uptime with one short outage." role="img" className="absolute top-[11%] left-[8%] w-[100%] overflow-hidden rounded-[10px] bg-white text-[#111] shadow-[0_24px_60px_-24px_rgb(0_0_0/0.35)] transition-transform duration-700 group-hover:-translate-y-1.5 [font-size:clamp(7px,0.95vw,12px)]">
       <div className="flex items-center gap-[0.5em] border-b border-[#eee] bg-[#fafafa] px-[1em] py-[0.7em]">
         <span className="size-[0.7em] rounded-full bg-[#ff5f57]" /><span className="size-[0.7em] rounded-full bg-[#febc2e]" /><span className="size-[0.7em] rounded-full bg-[#28c840]" />
         <span className="ml-[1em] rounded-[0.4em] bg-[#efefef] px-[0.8em] py-[0.2em] text-[0.85em] text-[#666]">status.shop.example</span>

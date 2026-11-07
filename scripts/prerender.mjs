@@ -10,9 +10,12 @@ const { render, pages } = await import(pathToFileURL("dist-ssr/entry-server.js")
 const template = readFileSync("dist/index.html", "utf8");
 const site = "https://portfolio-next.josephokafor.workers.dev";
 const attr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+// real apostrophes and quotes in the words people read; code samples and scripts stay exactly as written
+const curly = (t) => t.replace(/(^|[\s(\[])&quot;/g, "$1\u201c").replace(/&quot;/g, "\u201d").replace(/&#x27;/g, "\u2019");
+const typeset = (html) => html.replace(/<(pre|code|script|style)\b[\s\S]*?<\/\1>|>([^<]+)(?=<)/g, (m, skip, text) => (skip ? m : `>${curly(text)}`));
 
 for (const p of pages) {
-  const html = render(p.url);
+  const html = typeset(render(p.url));
   if (!html.includes("<h1")) throw new Error(`${p.url} rendered without a heading`);
   if (/\(to fill\)/.test(html)) throw new Error(`${p.url} contains an unfilled placeholder`);
   const out = template

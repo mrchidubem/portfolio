@@ -27,7 +27,7 @@ export const areaIcon: Record<string, string> = {
   "Background work": "M12 7v5l3 2M3.5 12a8.5 8.5 0 1 0 2.5-6M3 3v4.5h4.5",
   "Cloud and infrastructure": "M7 18.5h10.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.6 1.3A3.4 3.4 0 0 0 7 18.5z",
   "Delivery and reliability": "M4 13l4.5 4.5L20 6",
-  "Frontend and design": "M3 4.5h18v12H3zM8.5 20.5h7M12 16.5v4",
+  "Frontend and product": "M3 4.5h18v12H3zM8.5 20.5h7M12 16.5v4",
   "Security and integrations": "M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6zM9 12l2 2 4-4",
 };
 export function AreaIcon({ title, className = "size-[22px]" }: { title: string; className?: string }) {

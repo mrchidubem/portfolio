@@ -1,54 +1,46 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Link } from "react-router";
 import { person } from "../data";
 import { Arrow, Container } from "./ui";
 
-const nav = [["Work", "/#work"], ["About", "/#about"], ["Path", "/#path"], ["CV", "/resume"], ["Contact", "/#contact"]] as const;
-
-const icon = {
-  home: "M4 11 12 4l8 7v9h-5v-6H9v6H4z",
-  work: "M4 8h16v11H4zM9 8V5h6v3M4 13h16",
-  doc: "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6",
-  mail: "M4 6h16v12H4zM4 7l8 6 8-6",
-};
+const nav = [["work", "Work", "/#work"], ["about", "About", "/#about"], ["path", "Path", "/#path"], ["cv", "CV", "/resume"], ["contact", "Contact", "/#contact"]] as const;
 
 function Header() {
   return (
-    <header data-header className="bar fixed inset-x-0 top-0 z-50 border-b border-transparent pt-[env(safe-area-inset-top)] transition-colors duration-300 data-[scrolled]:border-line">
-      <Container className="flex h-[60px] items-center justify-between gap-6 md:h-[68px]">
-        <Link to="/" className="text-[15.5px] font-medium tracking-[-0.012em]">{person.name}</Link>
-        <nav aria-label="Sections" className="hidden items-center gap-8 text-[15px] md:flex">
-          {nav.map(([label, href]) => <a key={label} href={href} className="tlink tlink-in">{label}</a>)}
+    <header data-header className="bar fixed inset-x-0 top-0 z-50 border-b border-transparent pt-[env(safe-area-inset-top)] transition-colors duration-200 data-[scrolled]:border-line">
+      <Container className="flex h-[60px] items-center justify-between gap-6 md:h-[64px]">
+        <Link to="/" className="text-[14px] font-medium tracking-[-0.005em]">{person.name}</Link>
+        <nav aria-label="Sections" data-nav className="relative hidden items-center gap-7 text-[14px] md:flex">
+          {nav.map(([id, label, href]) => <a key={id} href={href} data-nav-item={id} className="navlink">{label}</a>)}
+          <span aria-hidden data-nav-mark className="nav-mark" />
         </nav>
-        <a href={person.cv} download className="inline-flex items-center gap-1.5 text-[14.5px] md:hidden">CV <Arrow down /></a>
+        <button type="button" data-menu-toggle aria-expanded="false" aria-controls="menu" className="-mr-1 inline-flex min-h-11 items-center px-1 text-[14px] font-medium md:hidden">
+          <span data-menu-word>Menu</span>
+        </button>
       </Container>
+      <div id="menu" data-menu hidden className="menu md:hidden">
+        <nav aria-label="Sections">
+          <ul>
+            {nav.map(([id, label, href], i) => (
+              <li key={id} style={{ "--n": i } as CSSProperties}>
+                <a href={href} className="display title">{label} <Arrow /></a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="menu-foot mt-auto grid gap-3 pt-8" style={{ "--n": nav.length } as CSSProperties}>
+          <a href={`mailto:${person.email}`} className="text-[14px] text-fg-2">{person.email}</a>
+          <a href={person.cv} download className="btn btn-line w-full">Download CV <Arrow down /></a>
+        </div>
+      </div>
     </header>
-  );
-}
-
-const tabs = [["home", "Home", "/", icon.home], ["work", "Work", "/#work", icon.work], ["cv", "CV", "/resume", icon.doc], ["contact", "Contact", "/#contact", icon.mail]] as const;
-
-function TabBar() {
-  return (
-    <nav aria-label="Sections" data-tabbar className="bar fixed inset-x-0 bottom-0 z-50 border-t border-line pb-[env(safe-area-inset-bottom)] md:hidden">
-      <ul className="mx-auto grid h-[58px] max-w-[480px] grid-cols-4">
-        {tabs.map(([id, label, href, d]) => (
-          <li key={id}>
-            <a href={href} data-tab={id} className="flex h-full flex-col items-center justify-center gap-1 text-[11px] font-medium text-muted">
-              <svg aria-hidden viewBox="0 0 24 24" className="size-[21px]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"><path d={d} /></svg>
-              {label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
   );
 }
 
 function Footer() {
   return (
-    <footer className="border-t border-line pt-7 pb-24 md:pb-8">
-      <Container className="flex flex-col gap-2 text-[13.5px] text-muted sm:flex-row sm:items-center sm:justify-between">
+    <footer className="border-t border-line pt-6 pb-[max(24px,env(safe-area-inset-bottom))]">
+      <Container className="flex flex-col gap-1.5 text-[14px] text-muted sm:flex-row sm:items-center sm:justify-between">
         <span>© {new Date().getFullYear()} {person.name}</span>
         <span className="flex flex-wrap gap-x-6 gap-y-1">
           <span>Lagos, <span data-clock>--:--</span> WAT</span>
@@ -66,7 +58,6 @@ export function Page({ children }: { children: ReactNode }) {
       <Header />
       <main id="main" className="relative">{children}</main>
       <Footer />
-      <TabBar />
     </div>
   );
 }

@@ -10,24 +10,27 @@ const naira = (n: number) => `₦${n.toLocaleString("en-US")}`;
 export function PayTwice({ level = 3 }: { level?: 2 | 3 }) {
   const Title = level === 2 ? "h2" : "h3";
   return (
-    <div data-pay className="pay ink grid lg:grid-cols-2">
-      <div className="flex flex-col p-5 sm:p-8 lg:border-r lg:border-line lg:p-11">
-        <Title className="display text-[clamp(38px,4.6vw,82px)]">Try to pay twice.</Title>
-        <p className="lede mt-5 max-w-[34em] text-[17px]!">Five members have paid. The pot is Blessing's. Press the button as often as you like, or a thousand times in the same instant.</p>
-        <dl className="mt-8 grid grid-cols-3 gap-4 border-y border-line py-5">
-          <div><dt className="eyebrow">Times asked</dt><dd data-asked className="mt-1.5 font-mono text-[clamp(20px,2.1vw,32px)] leading-none">0</dd></div>
-          <div><dt className="eyebrow">Times paid</dt><dd data-paid className="mt-1.5 font-mono text-[clamp(20px,2.1vw,32px)] leading-none">0</dd></div>
-          <div><dt className="eyebrow">In the pool</dt><dd data-pool className="mt-1.5 font-mono text-[clamp(20px,2.1vw,32px)] leading-none">₦50,000</dd></div>
+    <div id="pay" data-pay className="panel pay grid lg:grid-cols-2">
+      <div className="flex min-w-0 flex-col p-5 sm:p-8 lg:border-r lg:border-line lg:p-10">
+        <Title className="display title">Try to pay twice.</Title>
+        <p className="mt-3 max-w-[34em] text-fg-2">Five members have paid. The pot is Blessing's. Press the button as often as you like, or a thousand times in the same instant.</p>
+        <dl className="mt-6 grid grid-cols-3 gap-4 border-y border-line py-4">
+          <div><dt className="eyebrow">Times asked</dt><dd data-asked className="pay-stat mt-1.5">0</dd></div>
+          <div><dt className="eyebrow">Times paid</dt><dd data-paid className="pay-stat mt-1.5">0</dd></div>
+          <div><dt className="eyebrow">In the pool</dt><dd data-pool className="pay-stat mt-1.5">₦50,000</dd></div>
         </dl>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <button type="button" data-pay-once className="pay-btn grow sm:grow-0">Pay Blessing the pot</button>
-          <button type="button" data-pay-many className="pay-more grow sm:grow-0">Press it 1,000 times at once</button>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <button type="button" data-pay-once className="pay-btn">Pay Blessing the pot</button>
+          <button type="button" data-pay-many className="pay-more">Press it 1,000 times at once</button>
         </div>
-        <p data-pay-said role="status" className="mt-5 min-h-[1.5em] text-[16px] font-medium">Everyone has paid. The pot is ready.</p>
-        <p className="mt-auto pt-8 text-[13.5px] leading-[1.5] text-muted">A small copy of the rule, running in your browser, and no money moves. The real one claims the cycle under a database lock, so a retry or a second copy of the job can't pay again.</p>
+        <p className="mt-4 flex min-h-[1.55em] flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <span data-pay-said role="status" className="font-medium">Everyone has paid. The pot is ready.</span>
+          <button type="button" data-pay-reset hidden className="tlink text-[14px] text-fg-2">Start again</button>
+        </p>
+        <p className="eyebrow mt-auto pt-6 leading-[1.5]">A small copy of the rule, running in your browser, and no money moves. The real one claims the cycle under a database lock, so a retry or a second copy of the job can't pay again.</p>
       </div>
-      <div className="relative border-t border-line p-5 sm:p-8 lg:border-t-0 lg:p-11">
-        <p className="eyebrow mb-5">The book, cycle 4</p>
+      <div className="min-w-0 border-t border-line bg-raised p-5 sm:p-8 lg:relative lg:border-t-0 lg:p-10">
+        <p className="eyebrow mb-4">The book, cycle 4</p>
         <table>
           <thead><tr><th scope="col">Entry</th><th scope="col">Amount</th><th scope="col">Balance</th></tr></thead>
           <tbody>
@@ -44,8 +47,8 @@ export function PayTwice({ level = 3 }: { level?: 2 | 3 }) {
 /** A real page of The World Book, with its real links drawn on top when asked. */
 export function BookLinks() {
   return (
-    <figure data-book data-on="false" className="bookpage">
-      <img src="/img/book-page.webp" width={1000} height={1413} loading="lazy" decoding="async" alt="Page 12 of The World Book: a table of steps for starting a new project, with cross-references in orange." className="block h-auto w-full" />
+    <figure id="links" data-book data-on="false" className="bookpage">
+      <img src="/img/book-page.webp" width={1000} height={1413} loading="lazy" decoding="async" alt="Page 12 of The World Book: a table of steps for starting a new project, with cross-references in orange." className="block h-auto w-full rounded-[3px]" />
       <div aria-hidden>
         {(rects as number[][]).map(([x, y, w, h], i) => (
           <i key={i} style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%`, "--i": i } as CSSProperties} />
@@ -58,12 +61,16 @@ export const bookLinkCount = (rects as number[][]).length;
 
 // Each format is from that provider's public documentation. Nothing here comes from Kyrier's code.
 const formats = [
-  ["Gmail", `"payload": {
-  "headers": [
-    { "name": "From", "value": "Ada Obi <ada@example.com>" },
-    { "name": "Subject", "value": "Minutes from Monday" }
-  ]
-}`],
+  ["Gmail", `"payload": { "headers": [
+  {
+    "name": "From",
+    "value": "Ada Obi <ada@example.com>"
+  },
+  {
+    "name": "Subject",
+    "value": "Minutes from Monday"
+  }
+] }`],
   ["Outlook", `"from": {
   "emailAddress": {
     "name": "Ada Obi",
@@ -82,29 +89,56 @@ const formats = [
 ))`],
 ] as const;
 
-/** The same message as each provider hands it over, and the one shape an app needs it in. */
+const ONE_SHAPE = `{
+  "from": {
+    "name": "Ada Obi",
+    "address": "ada@example.com"
+  },
+  "subject": "Minutes from Monday"
+}`;
+
+// The same three facts, marked wherever each provider puts them, so the eye can follow them into the one shape.
+const FACT = /(Ada Obi|ada@example\.com|"ada" "example\.com"|Minutes from Monday)/;
+const factOf = (s: string) => (s === "Ada Obi" ? "name" : s === "Minutes from Monday" ? "subject" : "address");
+const Marked = ({ text }: { text: string }) => text.split(FACT).map((part, i) => (i % 2 ? <mark key={i} data-f={factOf(part)}>{part}</mark> : part));
+
+// The inbox is an illustration with sample names, like the one shape above it.
+const MAILS = [
+  ["Gmail", "Ada Obi", "Minutes from Monday", "09:14"],
+  ["Outlook", "Tunde Bakare", "Invoice 0047 is ready", "08:52"],
+  ["Zoho", "Chioma Eze", "Launch checklist", "08:30"],
+  ["Yahoo", "Femi Adeyemi", "Re: Friday standup", "08:05"],
+] as const;
+
+/** The same message as each provider hands it over, the one shape an app needs it in, and every account in one inbox. */
 export function OneShape() {
   return (
-    <div data-shape className="ink grid gap-px border border-line-strong bg-line lg:grid-cols-2">
-      <div className="bg-bg p-5 sm:p-8">
+    <div id="shape" data-shape className="panel shape grid lg:grid-cols-2">
+      <div className="min-w-0 p-4 sm:p-8 lg:border-r lg:border-line">
         <div role="tablist" aria-label="Email providers" className="flex gap-5 overflow-x-auto border-b border-line sm:gap-7">
           {formats.map(([name], i) => (
             <button key={name} type="button" role="tab" id={`shape-tab-${i}`} aria-controls={`shape-${i}`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1} className="shape-tab">{name}</button>
           ))}
         </div>
         {formats.map(([name, text], i) => (
-          <pre key={name} role="tabpanel" id={`shape-${i}`} aria-labelledby={`shape-tab-${i}`} hidden={i !== 0} className="code mt-6 min-h-[11.5em]">{text}</pre>
+          <pre key={name} role="tabpanel" tabIndex={0} id={`shape-${i}`} aria-labelledby={`shape-tab-${i}`} hidden={i !== 0} className="code mt-5 lg:min-h-[16.5em]"><Marked text={text} /></pre>
         ))}
       </div>
-      <div className="bg-bg p-5 sm:p-8">
-        <p className="flex min-h-[44px] items-center border-b border-line text-[15px] font-medium text-kyrier">One shape</p>
-        <pre className="code mt-6">{`{
-  "from": {
-    "name": "Ada Obi",
-    "address": "ada@example.com"
-  },
-  "subject": "Minutes from Monday"
-}`}</pre>
+      <div className="min-w-0 border-t border-line bg-raised p-4 sm:p-8 lg:border-t-0">
+        <p className="flex min-h-[44px] items-center border-b border-line text-[14px] font-medium">One shape</p>
+        <pre tabIndex={0} className="code mt-5"><Marked text={ONE_SHAPE} /></pre>
+        <div className="mt-6 border-t border-line pt-4">
+          <p className="flex items-baseline justify-between gap-4 text-[14px] font-medium">One inbox <span className="font-normal text-muted">every account, one list</span></p>
+          <ul data-inbox className="mt-3 grid gap-2">
+            {MAILS.map(([via, from, subject, time], i) => (
+              <li key={via} data-mail={i} className="mail">
+                <span className="mail-via">{via}</span>
+                <span className="min-w-0"><span className="block truncate font-medium">{from}</span><span className="block truncate text-fg-2">{subject}</span></span>
+                <span className="text-muted tabular-nums">{time}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   );
@@ -114,7 +148,7 @@ export function OneShape() {
 export function LiveStatus({ name }: { name: "ajo" | "book" }) {
   return (
     <span data-live={name} className="inline-flex items-center gap-2">
-      <span aria-hidden data-dot className="size-1.5 rounded-full bg-muted" />
+      <span aria-hidden data-dot className="relative size-1.5 rounded-full bg-muted" />
       <span data-said>Check it yourself</span>
     </span>
   );

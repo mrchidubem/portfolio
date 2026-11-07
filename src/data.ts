@@ -44,6 +44,7 @@ export const projects: Project[] = [
     line: "An email platform for serious senders: Gmail, Outlook, Yahoo, Zoho and any IMAP or SMTP account, from one app.",
     role: "Backend engineer: Auth, Setup and Mail services",
     stack: ["TypeScript", "Hono", "Cloudflare Workers", "Node.js", "PostgreSQL", "Drizzle", "Redis", "Queues", "R2", "Vitest"],
+    url: "https://kyrier-website.kyrier-dev.workers.dev",
     summary:
       "An email platform for serious senders: people connect the accounts they have and run all of it from one app. I build the services behind it: signing people in, connecting their accounts, syncing their mail and guiding them through setup.",
     builtTitle: "What I built",
@@ -67,7 +68,7 @@ export const projects: Project[] = [
     year: "2026",
     status: "Live",
     line: "A 631-page engineering field guide I wrote, with its own reader for the web.",
-    role: "Author, design and build",
+    role: "Author, architecture and build",
     stack: ["Node.js", "Python", "PDF.js", "PyMuPDF", "Cloudflare Workers"],
     url: "https://worldbook.josephokafor.workers.dev",
     summary:
@@ -156,7 +157,7 @@ export const projects: Project[] = [
     year: "2026",
     status: "Live",
     line: "Group savings you can check: fixed contributions, a book every member can read, and a pot that pays out exactly once.",
-    role: "Design, frontend and backend",
+    role: "Architecture, frontend and backend",
     stack: ["React", "TypeScript", "Vite", "Hono", "Zod", "PostgreSQL", "Cloudflare Workers", "Hyperdrive", "Queues", "Node.js", "Redis", "BullMQ", "Paystack", "Vitest", "Playwright"],
     url: "https://ajo.josephokafor.workers.dev",
     summary:
@@ -188,7 +189,7 @@ export const projects: Project[] = [
     year: "2026",
     status: "In progress",
     line: "Uptime monitoring and public status pages, with alerts that are sent once and only once.",
-    role: "Design, frontend and backend",
+    role: "Architecture, frontend and backend",
     stack: ["React", "TypeScript", "Hono", "PostgreSQL", "Redis", "BullMQ"],
     summary:
       "Teams add the sites and APIs they depend on. Beacon checks them on a schedule, opens an incident when one goes down, alerts the right people once, and keeps a public status page their users can trust.",
@@ -228,7 +229,7 @@ export const capabilities: { title: string; text: string; marks: string[]; tools
   { title: "Background work", text: "Slow and scheduled work moved off the request, retried safely and run exactly once.", marks: ["Cloudflare", "Redis", "Node.js"], tools: ["Cloudflare Queues", "BullMQ", "Cron jobs", "Outbox pattern", "Idempotent jobs"] },
   { title: "Cloud and infrastructure", text: "The same code deployed to the edge or to containers, with the platform chosen per service.", marks: ["Cloudflare Workers", "Docker", "Kubernetes", "Linux"], tools: ["Cloudflare Workers", "R2", "Hyperdrive", "Docker", "Kubernetes", "Linux", "Bash"] },
   { title: "Delivery and reliability", text: "Tests on every change, deploys that can be undone in a minute, and errors seen before users report them.", marks: ["GitHub Actions", "Vitest", "Sentry"], tools: ["Git", "GitHub Actions", "Wrangler", "Vitest", "Playwright", "Contract tests", "Sentry", "Structured logs", "Health checks"] },
-  { title: "Frontend and design", text: "Interfaces designed in Figma and built in React, fast and accessible on any screen.", marks: ["Figma", "React", "Next.js", "Tailwind CSS"], tools: ["Figma", "React", "Next.js", "Vue", "Vite", "Tailwind CSS", "shadcn/ui", "JavaScript"] },
+  { title: "Frontend and product", text: "Interfaces built in React, fast and accessible on any screen, with a say in how they look and feel.", marks: ["React", "Next.js", "Tailwind CSS"], tools: ["React", "Next.js", "Vue", "Vite", "Tailwind CSS", "shadcn/ui", "JavaScript"] },
   { title: "Security and integrations", text: "Sign-in that cannot be forged, secrets kept encrypted, and third parties connected with care.", marks: ["Cloudflare", "Gmail"], tools: ["Sessions and CSRF", "Rate limiting", "Cloudflare Turnstile", "AES-GCM", "SSRF protection", "Content-Security-Policy", "Paystack", "Gmail API", "Microsoft Graph", "IMAP / SMTP"] },
 ];
 

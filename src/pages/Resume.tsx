@@ -7,12 +7,12 @@ import { Arrow, Container, Label } from "../components/ui";
 export default function Resume() {
   const jobs = experience.filter((e) => !e.todo);
   return (
-    <section className="resume pt-[92px] pb-20 md:pt-[124px] print:pt-0 print:pb-0">
+    <section className="resume pt-[84px] pb-14 md:pt-[104px] md:pb-20 print:pt-0 print:pb-0">
       <Container narrow>
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div>
-            <h1 className="display text-[clamp(44px,6.4vw,84px)]">{person.name}</h1>
-            <p className="mt-2 text-[18px] text-fg-2 print:mt-1 print:text-[15px]">{person.role} · {person.city}</p>
+            <h1 className="display hero-title">{person.name}</h1>
+            <p className="mt-2 text-fg-2 print:mt-1 print:text-[15px]">{person.role} · {person.city}</p>
           </div>
           <a href={person.cv} download data-noprint className="btn">Download PDF <Arrow down /></a>
         </div>
@@ -24,7 +24,7 @@ export default function Resume() {
         </p>
 
         <Block title="Profile">
-          <p className="leading-relaxed text-fg-2">Full-stack engineer with {person.years} years of building for the web. I design in Figma, build interfaces in React, and work mostly on the backend: APIs, data, queues and services that run on Cloudflare Workers and Node from one codebase.</p>
+          <p className="leading-relaxed text-fg-2">Full-stack engineer with {person.years} years of building for the web. I architect products and build them end to end, with a say in how they look and feel. Most of my work is on the backend: APIs, data, queues and services that run on Cloudflare Workers and Node from one codebase.</p>
         </Block>
 
         <Block title="Experience">
@@ -42,7 +42,7 @@ export default function Resume() {
             {projects.filter((p) => p.slug !== "hospital").map((p) => (
               <div key={p.slug} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6 print:grid-cols-[150px_1fr] print:gap-4">
                 <p className="text-[14px] text-muted tabular-nums">{p.year} · {p.status}</p>
-                <div><p className="font-medium print:inline">{p.name}{p.url && <span className="font-normal text-muted"> · {p.url.replace("https://", "")}</span>}</p><span className="hidden print:inline"> — </span><p className="mt-1 leading-relaxed text-fg-2 print:mt-0 print:inline">{p.line}</p><p className="mt-1 font-mono text-[12px] text-muted print:hidden">{p.stack.join(" · ")}</p></div>
+                <div><p className="font-medium print:inline">{p.name}{p.url && <span className="font-normal text-muted"> · {p.url.replace("https://", "")}</span>}</p><span className="hidden print:inline"> — </span><p className="mt-1 leading-relaxed text-fg-2 print:mt-0 print:inline">{p.line}</p><p className="mt-1 text-[14px] text-muted print:hidden">{p.stack.join(" · ")}</p></div>
               </div>
             ))}
           </div>
@@ -68,7 +68,7 @@ export default function Resume() {
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="mt-12 border-t border-line pt-8 break-inside-avoid print:mt-2 print:pt-2">
+    <div className="mt-10 border-t border-line pt-7 break-inside-avoid print:mt-2 print:pt-2">
       <Label className="mb-5 print:mb-2">{title}</Label>
       <div className="space-y-5 print:space-y-1.5">{children}</div>
     </div>

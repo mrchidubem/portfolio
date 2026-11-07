@@ -2,29 +2,26 @@ import type { CSSProperties, ReactNode } from "react";
 import { Link } from "react-router";
 import { capabilities, education, experience, person, projects } from "../data";
 import { Mark } from "../components/icons";
-import { BookLinks, LiveStatus, OneShape, OutLink, PayTwice, bookLinkCount } from "../components/proofs";
+import { LiveStatus, OneShape, OutLink, PayTwice } from "../components/proofs";
 import { Arrow, Container, Label, Status } from "../components/ui";
+import { MacWindow } from "../components/visuals";
 
 const project = (slug: string) => projects.find((p) => p.slug === slug)!;
 const AJO = project("ajo").url!;
 const BOOK = project("world-book").url!;
-const line = (n: number, text: string, pair = false) => (
-  <span key={text} className={`rise ${pair ? "rise-pair" : ""}`}><span style={{ "--n": n } as CSSProperties}>{text}</span></span>
-);
-/** A heading that rises line by line as it scrolls into view. */
-const Lines = ({ lines }: { lines: string[] }) =>
-  lines.map((l, n) => <span key={l} className="rise rise-scroll"><span style={{ "--n": n } as CSSProperties}>{l}</span></span>);
+const order = (n: number) => ({ "--n": n }) as CSSProperties;
+const Lines = ({ lines }: { lines: string[] }) => lines.map((l) => <span key={l} className="block">{l}</span>);
 
 export default function Home() {
   return (
     <>
       <Opening />
-      <div id="work" className="scroll-mt-[60px]">
+      <div id="work" data-nav-section="work">
         <AjoChapter />
         <BookChapter />
         <KyrierChapter />
+        <MoreWork />
       </div>
-      <MoreWork />
       <About />
       <Method />
       <Capabilities />
@@ -34,37 +31,61 @@ export default function Home() {
   );
 }
 
+/** One part of the page. Space separates the parts, not lines. */
+function Part({ id, nav, children }: { id?: string; nav?: string; children: ReactNode }) {
+  return (
+    <section id={id} data-nav-section={nav} className="part pt-6 pb-16 md:pt-8 md:pb-32">
+      <Container>{children}</Container>
+    </section>
+  );
+}
+
 function RecordRow({ href, out, claim, proof, check }: { href: string; out?: boolean; claim: string; proof: ReactNode; check: string }) {
   const inner = (
     <>
       <span className="claim">{claim}</span>
-      <span className="proof text-[14.5px] text-muted">{proof}</span>
+      <span className="proof">{proof}</span>
       <span className="check nudge">{check} <Arrow out={out} /></span>
     </>
   );
   return out ? <a href={href} target="_blank" rel="noopener">{inner}</a> : <a href={href}>{inner}</a>;
 }
 
+/** The real work on the first screen, each whole in its own window: Kyrier's inbox, the Fransunisoft site, and Ajo on a phone. */
+function Stage() {
+  return (
+    <div data-stage className="stage">
+      <a href="#kyrier" className="layer layer-kyrier" style={{ "--d": 4, "--i": 0 } as CSSProperties}>
+        <span aria-hidden className="mac-bar mac-bar-dark"><i /><i /><i /><span>Kyrier Mail</span></span>
+        <img src="/img/kyrier-inbox-dark.webp" width={1418} height={890} alt="Kyrier Mail's inbox" decoding="async" fetchPriority="high" />
+      </a>
+      <a href="/work/fransunisoft" className="layer layer-site" style={{ "--d": 8, "--i": 1 } as CSSProperties}>
+        <span aria-hidden className="mac-bar"><i /><i /><i /><span>fransunisoft.com</span></span>
+        <img src="/img/fransunisoft.webp" width={1440} height={900} alt="The Fransunisoft website: Helping African Organizations Transform With AI" decoding="async" />
+      </a>
+      <a href="#ajo" className="layer layer-ajo" style={{ "--d": 13, "--i": 2 } as CSSProperties}>
+        <img src="/img/ajo-phone-home.webp" width={780} height={1688} alt="Ajo on a phone: Efe, you owe ₦10,000 by 10 November" decoding="async" />
+      </a>
+    </div>
+  );
+}
+
 function Opening() {
   return (
-    <section data-tone="paper" className="flex min-h-svh flex-col pt-[84px] md:pt-[92px]">
-      <Container className="flex grow flex-col">
-        <h1 aria-label="Don't take my word for it." className="display hero-title">
-          <span aria-hidden>
-            {line(0, "Don't take")}
-            {line(1, "my word", true)}
-            <span className="hidden md:inline"> </span>
-            {line(2, "for it.", true)}
-          </span>
-        </h1>
-        <div className="settle mt-7 grid md:mt-8 md:mb-7 md:grid-cols-12" style={{ "--d": "480ms" } as CSSProperties}>
-          <p className="lede md:col-span-5 md:col-start-8">I'm Joseph, a full-stack engineer in Lagos. I design products and build the systems behind them. Every claim on this page comes with its proof, or tells you why it can't.</p>
+    <section data-nav-section="" className="pt-[84px] pb-12 md:pt-[112px] md:pb-24">
+      <Container>
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <h1 className="display hero-title enter">Don't take<br />my word for it.</h1>
+            <p className="lede enter mt-5 max-w-[30em] md:mt-6" style={order(1)}>I'm Joseph, a full-stack engineer in Lagos. I architect products, build them end to end, and shape how they look and feel. Every claim on this page comes with its proof, or tells you why it can't.</p>
+          </div>
+          <Stage />
         </div>
-        <div className="settle record mt-9 mb-6 md:mt-auto md:mb-8" style={{ "--d": "620ms" } as CSSProperties}>
-          <RecordRow href="#ajo" claim="A savings pot pays out exactly once, however many times it's asked." proof="41 of 41 deliberate breaks caught" check="Try to pay twice" />
-          <RecordRow href="#book" claim="A 631-page book took 1,846 links and did not move a pixel." proof="631 of 631 pages identical" check="See the links" />
-          <RecordRow href="#kyrier" claim="Five kinds of email provider become one shape an app can trust." proof="Private code. Here's why, and what I can show." check="See the shape" />
-          <RecordRow href={`${AJO}/demo`} out claim="Ajo is running right now, in five languages." proof={<LiveStatus name="ajo" />} check="Open it" />
+        <div className="record enter mt-9 md:mt-11" style={order(3)}>
+          <RecordRow href="#pay" claim="A savings pot pays out exactly once, however many times it's asked." proof="41 of 41 deliberate breaks caught" check="Try to pay twice" />
+          <RecordRow href="#links" claim="A 631-page book took 1,846 links and did not move a pixel." proof="631 of 631 pages identical" check="See the links" />
+          <RecordRow href="#shape" claim="Five kinds of email provider become one shape an app can trust." proof="Private code. Here's why, and what I can show." check="See the shape" />
+          <RecordRow href={AJO} out claim="Ajo is running right now, in five languages." proof={<LiveStatus name="ajo" />} check="Open it" />
         </div>
       </Container>
     </section>
@@ -78,18 +99,19 @@ function ChapterHead({ name, status, title, accent }: { name: string; status: st
         <Label><span className={accent}>{name}</span></Label>
         <Label>{status}</Label>
       </div>
-      <h2 aria-label={title.join(" ")} className="display ch-title mt-6 md:mt-9"><span aria-hidden><Lines lines={title} /></span></h2>
+      <h2 className="display title mt-3"><Lines lines={title} /></h2>
     </>
   );
 }
 
 function Stats({ items }: { items: [string, string][] }) {
+  const three = items.length === 3;
   return (
-    <dl className="grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-4">
+    <dl className={three ? "grid gap-y-5 sm:grid-cols-3 sm:gap-x-6" : "grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4"}>
       {items.map(([n, label]) => (
-        <div key={label} data-reveal className="flex flex-col-reverse justify-end">
-          <dt className="mt-3 max-w-[20ch] text-[15px] leading-snug text-fg-2">{label}</dt>
-          <dd className="big-number">{n}</dd>
+        <div key={label} className={three ? "grid grid-cols-[8.5rem_minmax(0,1fr)] items-baseline gap-x-4 border-b border-line pb-5 sm:flex sm:flex-col-reverse sm:justify-end sm:border-0 sm:pb-0" : "flex flex-col-reverse justify-end"}>
+          <dt className={`${three ? "max-w-[34ch]" : "max-w-[24ch]"} text-[14px] leading-snug text-fg-2 ${three ? "col-start-2 row-start-1 sm:mt-2" : "mt-2"}`}>{label}</dt>
+          <dd data-count className={`big-number tabular-nums ${three ? "col-start-1 row-start-1" : ""}`}>{n}</dd>
         </div>
       ))}
     </dl>
@@ -99,87 +121,83 @@ function Stats({ items }: { items: [string, string][] }) {
 function AjoChapter() {
   const p = project("ajo");
   return (
-    <section id="ajo" data-tone="ink" className="scroll-mt-[60px] py-16 md:py-32">
-      <Container>
-        <ChapterHead name="Ajo" status="Live, in test mode" title={["Group savings", "you can check."]} accent="text-ajo" />
-        <div className="mt-8 grid gap-7 md:mt-11 md:grid-cols-12">
-          <p data-reveal className="lede md:col-span-6">{p.summary}</p>
-          <div data-reveal className="flex flex-wrap items-start gap-3 md:col-span-5 md:col-start-8 md:justify-end">
-            <OutLink href={`${AJO}/demo`} className="btn">Open the live demo</OutLink>
-            <Link to="/work/ajo" className="btn btn-line">How it works <Arrow /></Link>
-          </div>
+    <Part id="ajo">
+      <ChapterHead name="Ajo" status="Live, in test mode" title={["Group savings", "you can check."]} accent="text-ajo-deep" />
+      <div className="mt-5 grid gap-6 md:mt-6 md:grid-cols-12">
+        <p className="lede md:col-span-7">{p.summary}</p>
+        <div className="grid content-start gap-3 sm:grid-cols-3 md:col-span-4 md:col-start-9 md:grid-cols-1">
+          <OutLink href={AJO} className="btn">Visit Ajo</OutLink>
+          <OutLink href={`${AJO}/demo`} className="btn btn-line">Open the live demo</OutLink>
+          <Link to="/work/ajo" className="btn btn-line">How it works <Arrow /></Link>
         </div>
-        <div data-reveal className="mt-12 md:mt-20"><PayTwice /></div>
-        <div className="mt-12 grid items-end gap-5 md:mt-20 md:grid-cols-12 md:gap-6">
-          <figure data-reveal className="frame shot md:col-span-9">
-            <img src="/img/ajo-statement.webp" width={1600} height={1000} loading="lazy" decoding="async" className="block h-auto w-full" alt="Ajo's statement for a circle: in the pool, paid in, paid out, balanced, and every movement from a ledger no one can edit." />
-          </figure>
-          <figure data-reveal className="mx-auto w-[64%] md:col-span-3 md:w-full">
-            <img src="/img/ajo-circle.webp" width={560} height={1127} loading="lazy" decoding="async" className="phone block h-auto w-full" alt="Ajo on a phone: your name is the only one missing, a Pay button, and the ring of members' names." />
-          </figure>
+      </div>
+      <div data-reveal className="mt-9 md:mt-12"><PayTwice /></div>
+      {/* a computer gets the computer screen with the phone in front of it; a phone gets two whole phone screens, side by side */}
+      <div className="duo mt-10 md:mt-14">
+        <MacWindow reveal className="foot-left hidden md:block" src="/img/ajo-statement-window.webp" w={1600} h={981} title="Ajo" status="Statement · balanced" alt="Ajo's statement for a circle: in the pool, paid in, paid out, balanced, and every movement from a ledger no one can edit." />
+        <figure data-reveal className="duo-phone hidden md:block" style={{ "--rd": "110ms" } as CSSProperties}>
+          <img src="/img/ajo-phone-home.webp" width={780} height={1688} loading="lazy" decoding="async" className="phone block h-auto w-full" alt="Ajo on a phone: Efe, you owe ₦10,000 by 10 November, and a Pay button." />
+        </figure>
+        <div className="duo-pair grid grid-cols-2 gap-4 md:hidden">
+          <img data-reveal src="/img/ajo-phone-home.webp" width={780} height={1688} loading="lazy" decoding="async" className="phone block h-auto w-full" alt="Ajo on a phone: Efe, you owe ₦10,000 by 10 November, and a Pay button." />
+          <img data-reveal src="/img/ajo-phone-statement.webp" width={780} height={1688} loading="lazy" decoding="async" className="phone block h-auto w-full" style={{ "--rd": "110ms" } as CSSProperties} alt="Ajo's statement on a phone: the pool balanced, and every movement from a ledger no one can edit." />
         </div>
-        <p className="eyebrow mt-4">Real screens from the live demo, with sample data.</p>
-        <div className="mt-14 md:mt-24"><Stats items={p.results!} /></div>
-      </Container>
-    </section>
+      </div>
+      <p className="eyebrow mt-4">Real screens from the live demo, with sample data.</p>
+      <div className="mt-9 md:mt-12"><Stats items={p.results!} /></div>
+    </Part>
   );
 }
 
 function BookChapter() {
   const p = project("world-book");
   return (
-    <section id="book" data-tone="paper" className="scroll-mt-[60px] py-16 md:py-32">
-      <Container>
-        <ChapterHead name="The World Book" status="Live, by request" title={["631 pages. 1,846 links.", "Not one pixel moved."]} />
-        <div className="mt-10 grid gap-10 md:mt-16 md:grid-cols-12 md:gap-6">
-          <div data-reveal className="md:col-span-6 lg:col-span-5"><BookLinks /></div>
-          <div className="md:col-span-5 md:col-start-8 lg:col-span-5 lg:col-start-8">
-            <div className="md:sticky md:top-28">
-              <p className="lede">A 631-page engineering field guide I wrote, with its own reader. Every link was laid over the finished pages as an invisible area, so the pages themselves never changed.</p>
-              <button type="button" data-book-toggle aria-pressed="false" className="btn mt-8 w-full sm:w-auto">
-                <span data-book-word>Show the {bookLinkCount} links on this page</span>
-              </button>
-              <dl className="rows mt-10 text-[15px]">
-                <div className="flex justify-between gap-6 py-3"><dt className="text-muted">Pixels changed on this page</dt><dd>0</dd></div>
-                <div className="flex justify-between gap-6 py-3"><dt className="text-muted">Pages compared, links on and off</dt><dd>631 of 631</dd></div>
-                <div className="flex justify-between gap-6 py-3"><dt className="text-muted">Checks proven by running them</dt><dd>330 of 448</dd></div>
-              </dl>
-              <p className="mt-4 text-[15px] leading-relaxed text-fg-2">The other 118 checks are marked as not run. A book that claims to be true has to say so.</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link to="/writing/how-i-built-the-world-book" className="btn btn-line">How I built it <Arrow /></Link>
-                <OutLink href={BOOK}>Ask to read it</OutLink>
-              </div>
-              <p className="eyebrow mt-6">{p.note}</p>
-            </div>
-          </div>
+    <Part id="book">
+      <ChapterHead name="The World Book" status="Live, by request" title={["631 pages. 1,846 links.", "Not one pixel moved."]} />
+      <div className="mt-8 grid gap-8 md:mt-10 xl:grid-cols-12 xl:items-start xl:gap-6">
+        <div id="links" className="xl:col-span-7 xl:pr-8">
+          {/* on a wide screen, two whole pages of the book move past while the writing holds still beside them */}
+          <MacWindow reveal className="hidden xl:block" src="/img/worldbook-long.webp" w={1440} h={4074} title="The World Book" status="631 pages" alt="The World Book reader showing its first two pages: what the book is, its contents, and how every check is explained." />
+          <MacWindow reveal className="xl:hidden" src="/img/worldbook-window.webp" w={1440} h={866} title="The World Book" status="Page 1 of 631" alt="The World Book reader in a browser: the contents panel on the left, the book on the right." />
         </div>
-      </Container>
-    </section>
+        <div className="min-w-0 max-w-[680px] xl:sticky xl:top-28 xl:col-span-5 xl:max-w-none">
+          <p className="lede">A 631-page engineering field guide I wrote, with its own reader. Every link was laid over the finished pages as an invisible area, so the pages themselves never changed.</p>
+          <dl className="rows mt-6 text-[14px]">
+            <div className="flex justify-between gap-6 py-2"><dt className="text-muted">Pixels changed on this page</dt><dd className="tabular-nums">0</dd></div>
+            <div className="flex justify-between gap-6 py-2"><dt className="text-muted">Pages compared, links on and off</dt><dd className="tabular-nums">631 of 631</dd></div>
+            <div className="flex justify-between gap-6 py-2"><dt className="text-muted">Checks proven by running them</dt><dd className="tabular-nums">330 of 448</dd></div>
+          </dl>
+          <p className="mt-4 text-fg-2">The other 118 checks are marked as not run. A book that claims to be true has to say so.</p>
+          <div className="mt-5 grid grid-cols-2 gap-3">
+            <Link to="/writing/how-i-built-the-world-book" className="btn btn-line">How I built it <Arrow /></Link>
+            <OutLink href={BOOK} className="btn btn-line">Ask to read it</OutLink>
+          </div>
+          <p className="eyebrow mt-4">{p.note}</p>
+        </div>
+      </div>
+    </Part>
   );
 }
 
 function KyrierChapter() {
   const p = project("kyrier");
   return (
-    <section id="kyrier" data-tone="ink" className="scroll-mt-[60px] py-16 md:py-32">
-      <Container>
-        <ChapterHead name="Kyrier" status="At work, Yuniq Technologies" title={["Email, at volume,", "for serious senders."]} accent="text-kyrier" />
-        <div className="mt-8 grid gap-7 md:mt-11 md:grid-cols-12">
-          <p data-reveal className="lede md:col-span-6">{p.summary}</p>
-          <div data-reveal className="md:col-span-5 md:col-start-8">
-            <p className="border-l-2 border-kyrier pl-5 text-[16.5px] leading-[1.5]">This is the one chapter you can't check for yourself. The code belongs to my employer and stays private, so I'm showing you the product, and the shape of the problem.</p>
-          </div>
-        </div>
-        <figure data-reveal className="frame shot mt-12 md:mt-20">
-          <img src="/img/kyrier-dash.webp" width={1600} height={985} loading="lazy" decoding="async" className="block h-auto w-full" alt="Kyrier's dashboard: emails sent today, deliverability, active accounts, send speed, a performance chart and recent campaigns." />
-        </figure>
-        <p className="eyebrow mt-4">Kyrier's dashboard, from its public website, with sample data.</p>
-        <div data-reveal className="mt-12 md:mt-20"><OneShape /></div>
-        <p className="eyebrow mt-4">Formats from each provider's public documentation. The one shape is an illustration, not Kyrier's code.</p>
-        <div className="mt-14 md:mt-24"><Stats items={p.results!} /></div>
-        <div className="mt-12 md:mt-16"><Link to="/work/kyrier" className="btn">What I built there <Arrow /></Link></div>
-      </Container>
-    </section>
+    <Part id="kyrier">
+      <ChapterHead name="Kyrier" status="At work, Yuniq Technologies" title={["Email, at volume,", "for serious senders."]} accent="text-kyrier-deep" />
+      <div className="mt-5 grid gap-6 md:mt-6 md:grid-cols-12">
+        <p className="lede md:col-span-7">{p.summary}</p>
+        <p className="border-l-2 border-kyrier pl-4 text-fg-2 md:col-span-4 md:col-start-9">This is the one chapter you can't check for yourself. The code belongs to my employer and stays private, so I'm showing you the product, and the shape of the problem.</p>
+      </div>
+      <MacWindow reveal className="mt-9 md:mt-12" src="/img/kyrier-inbox.webp" w={1418} h={855} title="Kyrier Mail" status="Inbox · 6 unread" alt="Kyrier Mail: the accounts down the side, the inbox in the middle and an open email on the right." />
+      <p className="eyebrow mt-4">Kyrier Mail's inbox, with sample mail.</p>
+      <div data-reveal className="mt-9 md:mt-12"><OneShape /></div>
+      <p className="eyebrow mt-4">Formats from each provider's public documentation. The one shape and the inbox are illustrations, not Kyrier's code.</p>
+      <div className="mt-9 md:mt-12"><Stats items={p.results!} /></div>
+      <div className="mt-8 grid gap-3 sm:grid-cols-2 md:max-w-[480px]">
+        <OutLink href={p.url!} className="btn">Visit Kyrier</OutLink>
+        <Link to="/work/kyrier" className="btn btn-line">What I built there <Arrow /></Link>
+      </div>
+    </Part>
   );
 }
 
@@ -188,43 +206,41 @@ const peek: Record<string, string> = { fransunisoft: "/img/fransunisoft.webp", m
 function MoreWork() {
   const rest = projects.filter((p) => !["ajo", "world-book", "kyrier"].includes(p.slug));
   return (
-    <section data-tone="paper" className="py-16 md:py-32">
-      <Container>
-        <h2 className="display sec-title"><Lines lines={["More work"]} /></h2>
-        <div className="rows mt-10 md:mt-14">
-          {rest.map((p) => (
-            <Link key={p.slug} to={`/work/${p.slug}`} className="work-row">
-              <span className="display text-[clamp(28px,2.9vw,46px)] leading-[1.05]!">{p.name}</span>
-              <span className="row-span-2 self-center lg:hidden"><Arrow /></span>
-              <span className="text-[15.5px] leading-snug text-fg-2">{p.line}</span>
-              <span className="mt-1 lg:mt-0"><Status value={p.status} /></span>
-              <span className="nudge hidden justify-self-end lg:block"><Arrow /></span>
-              {peek[p.slug] && <img src={peek[p.slug]} alt="" width={1440} height={900} loading="lazy" decoding="async" className="peek shot" />}
-            </Link>
-          ))}
-        </div>
-      </Container>
-    </section>
+    <Part>
+      <h2 className="display title">More work</h2>
+      <div className="rows isolate mt-7 md:mt-9">
+        {rest.map((p) => (
+          <Link key={p.slug} to={`/work/${p.slug}`} className="work-row">
+            <span className="display sub">{p.name}</span>
+            <span className="row-span-2 self-center lg:hidden"><Arrow /></span>
+            <span className="text-fg-2 leading-snug">{p.line}</span>
+            <span className="mt-1 lg:mt-0"><Status value={p.status} /></span>
+            <span className="nudge hidden justify-self-end lg:block"><Arrow /></span>
+            {peek[p.slug] && <img src={peek[p.slug]} alt="" width={1440} height={900} loading="lazy" decoding="async" className="peek shot" />}
+          </Link>
+        ))}
+      </div>
+    </Part>
   );
 }
 
 function About() {
   return (
-    <section id="about" data-tone="paper" className="scroll-mt-[60px] pb-16 md:pb-32">
-      <Container className="grid gap-8 md:grid-cols-12 md:gap-6">
-        <figure data-reveal className="frame w-[72%] md:col-span-3 md:w-full">
-          <img src="/img/joseph-portrait.webp" width={368} height={460} loading="lazy" decoding="async" alt={`Portrait of ${person.name}`} className="block h-auto w-full" />
+    <Part id="about" nav="about">
+      <div className="grid gap-7 md:grid-cols-12 md:gap-6">
+        <figure data-reveal className="frame w-full md:col-span-3">
+          <img src={person.photo} width={460} height={460} loading="lazy" decoding="async" alt={`Portrait of ${person.name}`} className="block h-auto w-full" />
         </figure>
         <div className="md:col-span-8 md:col-start-5">
           <Label>About</Label>
-          <h2 className="display sec-title mt-5"><Lines lines={["When something breaks,", "I find the first step", "that failed."]} /></h2>
-          <div data-reveal className="mt-8 max-w-[44em] space-y-4 text-[17px] leading-[1.55] text-fg-2 md:mt-11">
+          <h2 className="display title mt-3"><Lines lines={["When something breaks,", "I find the first step", "that failed."]} /></h2>
+          <div className="mt-5 max-w-[62ch] space-y-4 text-fg-2 md:mt-6">
             <p>I'm Joseph Chidubem Okafor, with {person.years} years of building for the web. I studied Electronic Engineering at the University of Nigeria, Nsukka, then trained in software engineering at ALX and in full-stack development at PLP Academy.</p>
             <p>I built for clients at Vivvaa Solutions and web applications at Chemical and Allied Products. Today I build the backend of Kyrier at Yuniq Technologies, and work remotely with Oneway on AI-powered retail.</p>
           </div>
         </div>
-      </Container>
-    </section>
+      </div>
+    </Part>
   );
 }
 
@@ -237,54 +253,50 @@ const rules: [string, string][] = [
 
 function Method() {
   return (
-    <section id="method" data-tone="paper" className="scroll-mt-[60px] pb-16 md:pb-32">
-      <Container>
-        <h2 className="display sec-title"><Lines lines={["How I keep it true"]} /></h2>
-        <ol className="rows mt-10 md:mt-14">
-          {rules.map(([title, text]) => (
-            <li key={title} data-reveal className="grid gap-3 py-7 md:grid-cols-12 md:gap-6 md:py-9">
-              <h3 className="display text-[clamp(28px,2.8vw,46px)] leading-[1.06]! md:col-span-7">{title}</h3>
-              <p className="text-[16.5px] leading-[1.5] text-fg-2 md:col-span-5">{text}</p>
-            </li>
-          ))}
-        </ol>
-      </Container>
-    </section>
+    <Part id="method" nav="about">
+      <h2 className="display title">How I keep it true</h2>
+      <div className="mt-8 grid gap-x-14 gap-y-9 md:mt-10 md:grid-cols-2">
+        {rules.map(([title, text]) => (
+          <div key={title}>
+            <h3 className="display sub">{title}</h3>
+            <p className="mt-2 max-w-[48ch] text-fg-2">{text}</p>
+          </div>
+        ))}
+      </div>
+    </Part>
   );
 }
 
-const tools = ["TypeScript", "Go", "Node.js", "Hono", "React", "Next.js", "Tailwind CSS", "Figma", "PostgreSQL", "Redis", "Drizzle", "Cloudflare Workers", "Docker", "Kubernetes", "Linux", "GitHub Actions"];
+const tools = ["TypeScript", "Go", "Node.js", "Hono", "React", "Next.js", "Tailwind CSS", "PostgreSQL", "Redis", "Drizzle", "Cloudflare Workers", "Docker", "Kubernetes", "Linux", "GitHub Actions", "Vitest"];
 
 function Capabilities() {
   return (
-    <section id="capabilities" data-tone="paper" className="pb-16 md:pb-32">
-      <Container>
-        <div className="grid gap-5 md:grid-cols-12 md:items-end">
-          <h2 className="display sec-title md:col-span-7"><Lines lines={["What I bring"]} /></h2>
-          <p data-reveal className="lede md:col-span-5">Backend first, full-stack when the product needs it: from the first screen to the last row in the database.</p>
-        </div>
-        <ul data-reveal className="mt-10 grid grid-cols-4 gap-y-7 border-y border-line py-8 sm:grid-cols-8 md:mt-14 md:py-10">
-          {tools.map((t) => (
-            <li key={t} className="flex flex-col items-center gap-2.5 text-center">
-              <Mark name={t} size={25} hidden />
-              <span className="text-[11.5px] leading-tight text-muted md:text-[12.5px]">{t}</span>
-            </li>
-          ))}
-        </ul>
-        <div>
-          {capabilities.map((c) => (
-            <details key={c.title} className="cap border-b border-line">
-              <summary>
-                <h3 className="text-[19px] leading-snug font-medium tracking-[-0.015em] md:text-[21px]">{c.title}</h3>
-                <p className="col-start-1 row-start-2 text-[15.5px] leading-[1.45] text-fg-2 md:col-start-2 md:row-start-1">{c.text}</p>
-                <span aria-hidden className="plus row-span-2 md:col-start-3 md:row-span-1" />
-              </summary>
-              <p className="pb-6 text-[14.5px] leading-[1.6] text-muted md:ml-[calc((100%-68px)*5/11+24px)] md:pr-11">{c.tools.join(" · ")}</p>
-            </details>
-          ))}
-        </div>
-      </Container>
-    </section>
+    <Part id="capabilities" nav="about">
+      <div className="grid gap-3 md:grid-cols-12 md:items-baseline md:gap-6">
+        <h2 className="display title md:col-span-5">What I bring</h2>
+        <p className="lede md:col-span-7">Backend first, full-stack when the product needs it: from the first screen to the last row in the database.</p>
+      </div>
+      <ul className="mt-8 grid grid-cols-4 gap-y-7 sm:grid-cols-8 md:mt-10">
+        {tools.map((t) => (
+          <li key={t} className="flex flex-col items-center gap-2 text-center">
+            <Mark name={t} size={22} hidden />
+            <span className="text-[13px] leading-tight text-muted">{t}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="isolate mt-9 border-t border-line md:mt-12">
+        {capabilities.map((c) => (
+          <details key={c.title} className="cap border-b border-line">
+            <summary>
+              <h3 className="font-medium leading-snug tracking-[-0.008em]">{c.title}</h3>
+              <p className="col-start-1 row-start-2 text-fg-2 leading-snug md:col-start-2 md:row-start-1">{c.text}</p>
+              <span aria-hidden className="plus row-span-2 md:col-start-3 md:row-span-1" />
+            </summary>
+            <p className="pb-5 text-[14px] leading-[1.6] text-muted md:ml-[calc((100%-68px)*4/11+24px)] md:pr-11">{c.tools.join(" · ")}</p>
+          </details>
+        ))}
+      </div>
+    </Part>
   );
 }
 
@@ -293,65 +305,67 @@ const logo: Record<string, string> = {
   "University of Nigeria, Nsukka": "unn.png", "ALX Software Engineering": "alx.png", "PLP Academy (Power Learn Project)": "plp.png",
 };
 const Logo = ({ name }: { name: string }) => (
-  <img src={`/img/logos/${logo[name]}`} alt="" width={40} height={40} loading="lazy" className="size-9 object-contain md:size-10" />
+  <img src={`/img/logos/${logo[name]}`} alt="" width={40} height={40} loading="lazy" className="size-9 object-contain" />
 );
 
 function Path() {
   const jobs = experience.filter((e) => !e.todo);
   return (
-    <section id="path" data-tone="paper" className="scroll-mt-[60px] pb-16 md:pb-32">
-      <Container>
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 className="display sec-title"><Lines lines={["Where I've worked"]} /></h2>
-          <a href={person.cv} download className="btn btn-line">Download CV <Arrow down /></a>
-        </div>
-        <ol className="rows mt-10 md:mt-14">
-          {jobs.map((e) => (
-            <li key={e.company} data-reveal className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2 py-7 md:grid-cols-12 md:gap-6 md:py-9">
-              <span className="row-span-3 pt-1 md:col-span-1 md:row-span-1"><Logo name={e.company} /></span>
-              <div className="md:col-span-5">
-                <h3 className="display text-[clamp(28px,2.7vw,44px)] leading-[1.06]!">
-                  {e.url ? <a href={e.url} target="_blank" rel="noopener" className="tlink tlink-in">{e.company}</a> : e.company}
-                </h3>
-                <p className="mt-2 text-[15.5px] font-medium">{e.role}</p>
-              </div>
-              <p className="text-[15.5px] leading-[1.5] text-fg-2 md:col-span-4">{e.text}</p>
-              <p className="text-[14.5px] text-muted tabular-nums md:col-span-2 md:text-right">{e.period}</p>
-            </li>
-          ))}
-        </ol>
-        <h3 className="eyebrow mt-14 md:mt-20">Education</h3>
-        <ul className="rows mt-5">
-          {education.map((ed) => (
-            <li key={ed.name} data-reveal className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 py-5 md:grid-cols-12 md:gap-6">
-              <span className="row-span-2 md:col-span-1 md:row-span-1"><Logo name={ed.name} /></span>
-              <p className="text-[18px] leading-snug font-medium tracking-[-0.012em] md:col-span-5">{ed.name}</p>
-              <p className="text-[15.5px] leading-[1.5] text-fg-2 md:col-span-6">{ed.text}</p>
-            </li>
-          ))}
-        </ul>
-      </Container>
-    </section>
+    <Part id="path" nav="path">
+      <div className="flex flex-wrap items-baseline justify-between gap-4">
+        <h2 className="display title">Where I've worked</h2>
+        <a href={person.cv} download className="btn btn-line w-full sm:w-auto">Download CV <Arrow down /></a>
+      </div>
+      <ol className="rows mt-7 md:mt-9">
+        {jobs.map((e) => (
+          <li key={e.company} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 py-5 md:grid-cols-12 md:gap-6">
+            <span className="row-span-3 pt-0.5 md:col-span-1 md:row-span-1"><Logo name={e.company} /></span>
+            <div className="md:col-span-4">
+              <h3 className="display sub">
+                {e.url ? <a href={e.url} target="_blank" rel="noopener" className="tlink tlink-in">{e.company}</a> : e.company}
+              </h3>
+              <p className="mt-1 text-[14px] font-medium">{e.role}</p>
+            </div>
+            <p className="text-fg-2 md:col-span-5">{e.text}</p>
+            <p className="text-[14px] text-muted tabular-nums md:col-span-2 md:text-right">{e.period}</p>
+          </li>
+        ))}
+      </ol>
+      <h3 className="eyebrow mt-9 md:mt-12">Education</h3>
+      <ul className="rows mt-4">
+        {education.map((ed) => (
+          <li key={ed.name} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 py-3.5 md:grid-cols-12 md:gap-6">
+            <span className="row-span-2 md:col-span-1 md:row-span-1"><Logo name={ed.name} /></span>
+            <p className="font-medium leading-snug md:col-span-4">{ed.name}</p>
+            <p className="text-fg-2 leading-snug md:col-span-7">{ed.text}</p>
+          </li>
+        ))}
+      </ul>
+    </Part>
   );
 }
 
 function Contact() {
   const socials = [["GitHub", person.links.github], ["LinkedIn", person.links.linkedin], ["X", person.links.x]];
   return (
-    <section id="contact" data-tone="ink" className="scroll-mt-[60px] pt-16 pb-16 md:pt-32 md:pb-24">
-      <Container>
-        <Label>Open to collaboration · Lagos, <span data-clock>--:--</span> WAT</Label>
-        <h2 aria-label="Checked? Let's talk." className="display ch-title mt-6 md:mt-9"><span aria-hidden><Lines lines={["Checked?", "Let's talk."]} /></span></h2>
-        <p data-reveal className="lede mt-7 max-w-[34em]">If you're building something that has to be right, I'd like to hear about it.</p>
-        <a href={`mailto:${person.email}`} className="display mt-10 block text-[clamp(30px,8.1vw,150px)] leading-[1.02] [overflow-wrap:anywhere] md:mt-14"><span className="tlink pb-[0.03em] [background-size:100%_2px]">{person.email}</span></a>
-        <div className="mt-10 flex flex-wrap items-center gap-3 md:mt-14">
-          <button type="button" data-copy={person.email} className="btn">Copy the address</button>
-          <Link to="/resume" className="btn btn-line">Read the CV <Arrow /></Link>
-          <span className="ml-1 flex gap-6 text-[15.5px] md:ml-5">
-            {socials.map(([label, href]) => <a key={label} href={href} target="_blank" rel="noopener" className="tlink">{label}</a>)}
-          </span>
+    <Part id="contact" nav="contact">
+      <div className="grid gap-8 md:grid-cols-12 md:items-end md:gap-6">
+        <div className="md:col-span-7">
+          <Label>Open to collaboration · Lagos, <span data-clock>--:--</span> WAT</Label>
+          <h2 className="display hero-title mt-3"><Lines lines={["Checked?", "Let's talk."]} /></h2>
+          <p className="lede mt-5 max-w-[30em]">If you're building something that has to be right, I'd like to hear about it.</p>
         </div>
-      </Container>
-    </section>
+        <div className="md:col-span-5">
+          <a href={`mailto:${person.email}`} className="display sub inline-block [overflow-wrap:anywhere]"><span className="tlink">{person.email}</span></a>
+          <div className="mt-5 grid grid-cols-2 gap-3">
+            <button type="button" data-copy={person.email} className="btn">Copy the address</button>
+            <Link to="/resume" className="btn btn-line">Read the CV <Arrow /></Link>
+          </div>
+          <div className="mt-5 grid grid-cols-3 text-center text-[14px] sm:flex sm:gap-6 sm:text-left">
+            {socials.map(([label, href]) => <a key={label} href={href} target="_blank" rel="noopener" className="justify-self-center"><span className="tlink">{label}</span></a>)}
+          </div>
+        </div>
+      </div>
+    </Part>
   );
 }

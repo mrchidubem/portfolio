@@ -1,7 +1,6 @@
-import type { CSSProperties } from "react";
 import { Link, useParams } from "react-router";
 import { projects } from "../data";
-import { BookLinks, OneShape, OutLink, PayTwice, bookLinkCount } from "../components/proofs";
+import { OneShape, OutLink, PayTwice } from "../components/proofs";
 import { Arrow, Container, Label, Status } from "../components/ui";
 import { KyrierArchitecture, ProjectVisual } from "../components/visuals";
 import NotFound from "./NotFound";
@@ -15,77 +14,71 @@ export default function Project() {
 
   return (
     <>
-      <section className="pt-[84px] pb-10 md:pt-[108px] md:pb-16">
+      <section className="pt-[84px] pb-8 md:pt-[104px] md:pb-12">
         <Container>
-          <div className="flex items-baseline justify-between gap-6">
-            <Link to="/#work" className="inline-flex items-center gap-2 text-[15px]"><Arrow className="rotate-180" /> All work</Link>
-          </div>
-          <h1 className="display ch-title mt-10 md:mt-16"><span className="rise"><span>{p.name}</span></span></h1>
-          <div className="settle mt-7 grid gap-8 md:mt-11 md:grid-cols-12" style={{ "--d": "260ms" } as CSSProperties}>
+          <Link to="/#work" className="nudge inline-flex items-center gap-2 text-[14px]"><Arrow className="rotate-180" /> All work</Link>
+          <h1 className="display hero-title mt-7 md:mt-9">{p.name}</h1>
+          <div className="mt-5 grid gap-7 md:mt-7 md:grid-cols-12 md:gap-6">
             <p className="lede md:col-span-7">{p.summary}</p>
-            <dl className="rows text-[15px] md:col-span-4 md:col-start-9">
-              <div className="grid grid-cols-[5rem_1fr] gap-3 py-3"><dt className="text-muted">Role</dt><dd>{p.role}</dd></div>
-              {/^\d{4}$/.test(p.year) && <div className="grid grid-cols-[5rem_1fr] gap-3 py-3"><dt className="text-muted">Year</dt><dd>{p.year}</dd></div>}
-              <div className="grid grid-cols-[5rem_1fr] gap-3 py-3"><dt className="text-muted">Status</dt><dd><Status value={p.status} /></dd></div>
-              {p.url && <div className="grid grid-cols-[5rem_1fr] gap-3 py-3"><dt className="text-muted">Open</dt><dd><a href={p.url} target="_blank" rel="noopener" className="tlink [overflow-wrap:anywhere]">{p.url.replace("https://", "")}</a></dd></div>}
+            <dl className="rows text-[14px] md:col-span-4 md:col-start-9">
+              <div className="grid grid-cols-[4.5rem_1fr] gap-3 py-2.5"><dt className="text-muted">Role</dt><dd>{p.role}</dd></div>
+              {/^\d{4}$/.test(p.year) && <div className="grid grid-cols-[4.5rem_1fr] gap-3 py-2.5"><dt className="text-muted">Year</dt><dd>{p.year}</dd></div>}
+              <div className="grid grid-cols-[4.5rem_1fr] gap-3 py-2.5"><dt className="text-muted">Status</dt><dd><Status value={p.status} /></dd></div>
+              {p.url && <div className="grid grid-cols-[4.5rem_1fr] gap-3 py-2.5"><dt className="text-muted">Open</dt><dd><a href={p.url} target="_blank" rel="noopener" className="tlink [overflow-wrap:anywhere]">{p.url.replace("https://", "")}</a></dd></div>}
             </dl>
           </div>
         </Container>
       </section>
 
       <Container>
-        <div className="settle" style={{ "--d": "380ms" } as CSSProperties}><ProjectVisual p={p} /></div>
-        {p.status === "In progress" && <p className="eyebrow mt-4">A product screen designed in code while the build is in progress.</p>}
+        <ProjectVisual p={p} />
+        {p.status === "In progress" && <p className="eyebrow mt-4">A product screen drawn in code while the build is in progress.</p>}
       </Container>
 
       {p.slug === "ajo" && (
-        <section className="pt-14 md:pt-24"><Container><PayTwice level={2} /></Container></section>
+        <section className="pt-12 md:pt-16"><Container><PayTwice level={2} /></Container></section>
       )}
       {p.slug === "world-book" && (
-        <section className="pt-14 md:pt-24">
-          <Container className="grid gap-10 md:grid-cols-12 md:gap-6">
-            <div className="md:col-span-5"><BookLinks /></div>
-            <div className="md:col-span-5 md:col-start-8">
-              <h2 className="display sec-title">Not one pixel moved.</h2>
-              <p className="lede mt-6">This is page 12. With its links on and off, not one pixel differs, and the same is true of all 631 pages.</p>
-              <button type="button" data-book-toggle aria-pressed="false" className="btn mt-8 w-full sm:w-auto"><span data-book-word>Show the {bookLinkCount} links on this page</span></button>
-              <div className="mt-3"><Link to="/writing/how-i-built-the-world-book" className="btn btn-line w-full sm:w-auto">How I built it <Arrow /></Link></div>
+        <section className="pt-12 md:pt-16">
+          <Container>
+            <div className="md:max-w-[58%]">
+              <h2 className="display title">Not one pixel moved.</h2>
+              <p className="lede mt-4">With its links on and off, not one pixel differs, and the same is true of all 631 pages.</p>
+              <div className="mt-6"><Link to="/writing/how-i-built-the-world-book" className="btn btn-line w-full sm:w-auto">How I built it <Arrow /></Link></div>
             </div>
           </Container>
         </section>
       )}
       {p.slug === "kyrier" && (
-        <section className="pt-14 md:pt-24">
+        <section className="pt-12 md:pt-16">
           <Container>
-            <div className="ink p-5 sm:p-8 lg:p-11">
-              <h2 className="display sec-title">Five providers, one shape.</h2>
-              <p className="lede mt-5 max-w-[42em]">The code belongs to my employer and stays private, so this shows the shape of the problem. Formats are from each provider's public documentation, and the one shape is an illustration, not Kyrier's code.</p>
-              <div className="mt-8 md:mt-11"><OneShape /></div>
-            </div>
+            <h2 className="display title">Five providers, one shape.</h2>
+            <p className="lede mt-4 max-w-[42em]">The code belongs to my employer and stays private, so this shows the shape of the problem. Formats are from each provider's public documentation, and the one shape and the inbox are illustrations, not Kyrier's code.</p>
+            <div className="mt-7 md:mt-9"><OneShape /></div>
           </Container>
         </section>
       )}
 
       {p.results && (
-        <section className="pt-14 md:pt-24">
+        <section className="pt-12 md:pt-16">
           <Container>
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-9 border-t border-fg pt-9 lg:grid-cols-4">
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 lg:grid-cols-4">
               {p.results.map(([n, label]) => (
-                <div key={label} data-reveal><dd className="big-number">{n}</dd><dt className="mt-3 max-w-[20ch] text-[15px] leading-snug text-fg-2">{label}</dt></div>
+                <div key={label}><dd className="big-number">{n}</dd><dt className="mt-2 max-w-[24ch] text-[14px] leading-snug text-fg-2">{label}</dt></div>
               ))}
             </dl>
           </Container>
         </section>
       )}
 
-      <section className="pt-14 md:pt-24">
+      <section className="pt-12 md:pt-16">
         <Container>
-          <h2 data-reveal className="display sec-title">{p.builtTitle}</h2>
-          <ol className="rows mt-8 md:mt-12">
+          <h2 className="display title">{p.builtTitle}</h2>
+          <ol className="rows mt-7 md:mt-9">
             {p.built.map((b) => (
-              <li key={b.title} data-reveal className="grid gap-2 py-6 md:grid-cols-12 md:gap-6 md:py-8">
-                                <h3 className="text-[20px] leading-snug font-medium tracking-[-0.015em] md:col-span-6 md:text-[22px]">{b.title}</h3>
-                <p className="text-[16px] leading-[1.5] text-fg-2 md:col-span-6">{b.text}</p>
+              <li key={b.title} className="grid gap-2 py-5 md:grid-cols-12 md:gap-6">
+                <h3 className="display sub md:col-span-5">{b.title}</h3>
+                <p className="max-w-[62ch] text-fg-2 md:col-span-7">{b.text}</p>
               </li>
             ))}
           </ol>
@@ -93,23 +86,23 @@ export default function Project() {
       </section>
 
       {p.slug === "kyrier" && (
-        <section className="pt-14 md:pt-24">
+        <section className="pt-12 md:pt-16">
           <Container>
-            <h2 data-reveal className="display sec-title">How the parts fit</h2>
-            <div data-reveal className="mt-8 overflow-x-auto border border-line bg-white p-5 md:mt-12 md:p-12"><KyrierArchitecture /></div>
+            <h2 className="display title">How the parts fit</h2>
+            <div className="panel mt-7 overflow-x-auto bg-white p-5 md:mt-9 md:p-10"><KyrierArchitecture /></div>
           </Container>
         </section>
       )}
 
       {p.hard.length > 0 && (
-        <section className="pt-14 md:pt-24">
+        <section className="pt-12 md:pt-16">
           <Container>
-            <h2 data-reveal className="display sec-title">What was hard</h2>
-            <ul className="rows mt-8 md:mt-12">
+            <h2 className="display title">What was hard</h2>
+            <ul className="rows mt-7 md:mt-9">
               {p.hard.map((h) => (
-                <li key={h.title} data-reveal className="grid gap-2 py-6 md:grid-cols-12 md:gap-6 md:py-8">
-                  <h3 className="text-[20px] leading-snug font-medium tracking-[-0.015em] md:col-span-6 md:text-[22px]">{h.title}</h3>
-                  <p className="text-[16px] leading-[1.5] text-fg-2 md:col-span-6">{h.text}</p>
+                <li key={h.title} className="grid gap-2 py-5 md:grid-cols-12 md:gap-6">
+                  <h3 className="display sub md:col-span-5">{h.title}</h3>
+                  <p className="max-w-[62ch] text-fg-2 md:col-span-7">{h.text}</p>
                 </li>
               ))}
             </ul>
@@ -117,19 +110,24 @@ export default function Project() {
         </section>
       )}
 
-      <section className="pt-10 md:pt-14">
+      <section className="pt-9 md:pt-12">
         <Container className="grid gap-6 md:grid-cols-12">
-          <p className="text-[14.5px] leading-[1.6] text-muted md:col-span-6">{p.stack.join(" · ")}</p>
-          {p.note && <p className="border-l-2 border-fg pl-5 text-[16px] leading-[1.5] text-fg-2 md:col-span-6">{p.note}</p>}
+          <p className="text-[14px] leading-[1.6] text-muted md:col-span-5">{p.stack.join(" · ")}</p>
+          {p.note && <p className="max-w-[62ch] border-l-2 border-fg pl-4 text-fg-2 md:col-span-7">{p.note}</p>}
         </Container>
-        {p.url && <Container className="mt-8"><OutLink href={p.slug === "ajo" ? `${p.url}/demo` : p.url} className="btn">{p.slug === "ajo" ? "Open the live demo" : "Open it"}</OutLink></Container>}
+        {p.url && (
+          <Container className="mt-7 grid gap-3 sm:flex">
+            <OutLink href={p.url} className="btn">{p.slug === "ajo" ? "Visit Ajo" : p.slug === "kyrier" ? "Visit Kyrier" : "Open it"}</OutLink>
+            {p.slug === "ajo" && <OutLink href={`${p.url}/demo`} className="btn btn-line">Open the live demo</OutLink>}
+          </Container>
+        )}
       </section>
 
-      <section className="mt-16 border-t border-fg md:mt-28">
+      <section className="mt-12 md:mt-16">
         <Container>
-          <Link to={`/work/${next.slug}`} className="flex items-end justify-between gap-6 py-10 md:py-16">
-            <span className="min-w-0"><Label>Next</Label><span className="display ch-title mt-4 block">{next.name}</span></span>
-            <Arrow className="mb-[2vw] size-[clamp(24px,3vw,44px)]!" />
+          <Link to={`/work/${next.slug}`} className="group flex items-end justify-between gap-6 border-t border-line py-8 md:py-10">
+            <span className="min-w-0"><Label>Next</Label><span className="display title mt-2 block">{next.name}</span></span>
+            <span className="nudge mb-2"><Arrow className="size-5!" /></span>
           </Link>
         </Container>
       </section>
