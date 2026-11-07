@@ -210,6 +210,12 @@ header { view-transition-name: site-header; }
     .mac-bar span { display: none; }
   }
 
+  /* the World Book's links, drawn (src/graph.ts) */
+  .graph { position: relative; }
+  .graph canvas { display: block; width: 100%; height: clamp(160px, 25vw, 300px); touch-action: pan-y; }
+  .graph-label { position: absolute; top: 0; z-index: 2; translate: -50% 0; padding: 4px 9px; border-radius: 6px; background: var(--color-fg); color: var(--color-bg); font-size: 13px; line-height: 1.35; white-space: nowrap; pointer-events: none; }
+  .graph-label[hidden] { display: none; }
+
   /* a picture of real work */
   .shot { display: block; width: 100%; height: auto; border-radius: var(--r); box-shadow: var(--lift); background: var(--color-raised); }
   .phone { border-radius: 22px; overflow: hidden; box-shadow: var(--lift-high); }

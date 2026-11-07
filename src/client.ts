@@ -462,3 +462,18 @@ if (withMouse) {
     });
   });
 }
+
+// The World Book's links, all 1,846 of them, drawn from the book's own data. Nothing of it loads or runs
+// until the section is close, so the page opens as fast as it did without it.
+const graph = $("[data-graph]");
+if (graph) {
+  const near = new IntersectionObserver(
+    (es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      near.disconnect();
+      void import("./graph").then((m) => m.mount(graph, still, later));
+    },
+    { rootMargin: "700px 0px 700px 0px" },
+  );
+  near.observe(graph);
+}

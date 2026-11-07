@@ -154,20 +154,26 @@ function BookChapter() {
   return (
     <Part id="book">
       <ChapterHead name="The World Book" status="Live, by request" title={["631 pages. 1,846 links.", "Not one pixel moved."]} />
-      <div className="mt-8 grid gap-8 md:mt-10 xl:grid-cols-12 xl:items-start xl:gap-6">
-        <div id="links" className="xl:col-span-7 xl:pr-8">
-          {/* on a wide screen, two whole pages of the book move past while the writing holds still beside them */}
-          <MacWindow reveal className="hidden xl:block" src="/img/worldbook-long.webp" w={1440} h={4074} title="The World Book" status="631 pages" alt="The World Book reader showing its first two pages: what the book is, its contents, and how every check is explained." />
-          <MacWindow reveal className="xl:hidden" src="/img/worldbook-window.webp" w={1440} h={866} title="The World Book" status="Page 1 of 631" alt="The World Book reader in a browser: the contents panel on the left, the book on the right." />
-        </div>
-        <div className="min-w-0 max-w-[680px] xl:sticky xl:top-28 xl:col-span-5 xl:max-w-none">
+      {/* every link in the book, drawn from its own PDF by src/graph.ts */}
+      <figure id="links" data-graph className="graph mt-8 md:mt-12">
+        <canvas role="img" aria-label="Every link in The World Book: its 631 pages along a line, and 1,846 links drawn as arcs from the page each sits on to the page it opens, forward links above the line and back links below." />
+        <span data-graph-label hidden aria-live="polite" className="graph-label" />
+        <figcaption>
+          <span className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 font-mono text-[13px] text-muted tabular-nums"><span>828 forward · 1,006 back · 12 within a page</span><span>631 pages · 26 parts</span></span>
+          <span className="eyebrow mt-3 block max-w-[70ch]">Every link in the book, drawn from the page it sits on to the page it opens: forward above the line, back below. The marks underneath show where each part begins. Point at or tap a page to see its own.</span>
+        </figcaption>
+      </figure>
+      <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-12 md:gap-6">
+        <div className="md:col-span-6">
           <p className="lede">A 631-page engineering field guide I wrote, with its own reader. Every link was laid over the finished pages as an invisible area, so the pages themselves never changed.</p>
-          <dl className="rows mt-6 text-[14px]">
+          <p className="mt-4 text-fg-2">The other 118 checks are marked as not run. A book that claims to be true has to say so.</p>
+        </div>
+        <div className="min-w-0 md:col-span-5 md:col-start-8">
+          <dl className="rows text-[14px]">
             <div className="flex justify-between gap-6 py-2"><dt className="text-muted">Pixels changed on this page</dt><dd className="tabular-nums">0</dd></div>
             <div className="flex justify-between gap-6 py-2"><dt className="text-muted">Pages compared, links on and off</dt><dd className="tabular-nums">631 of 631</dd></div>
             <div className="flex justify-between gap-6 py-2"><dt className="text-muted">Checks proven by running them</dt><dd className="tabular-nums">330 of 448</dd></div>
           </dl>
-          <p className="mt-4 text-fg-2">The other 118 checks are marked as not run. A book that claims to be true has to say so.</p>
           <div className="mt-5 grid grid-cols-2 gap-3">
             <Link to="/writing/how-i-built-the-world-book" className="btn btn-line">How I built it <Arrow /></Link>
             <OutLink href={BOOK} className="btn btn-line">Ask to read it</OutLink>
