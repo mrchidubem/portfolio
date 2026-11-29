@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { capabilities, education, experience, person, type Project, projects } from "../data";
-import { TechMark } from "../components/icons";
 import { Crossfade, Img, SCREENS, Showcase } from "../components/showcase";
 import { Arrow, Container } from "../components/ui";
 
@@ -24,33 +23,7 @@ const RULES: [string, string][] = [
   ["Assume it runs twice.", "Queues deliver at least once, and webhooks arrive twice. Every job checks before it acts, so a repeat does nothing."],
 ];
 
-/** The tools I reach for most, shown with their marks. */
-const MARKS = ["TypeScript", "Go", "Node.js", "Hono", "React", "Next.js", "Tailwind CSS", "PostgreSQL", "Redis", "Drizzle", "Cloudflare Workers", "Docker", "Kubernetes", "Linux", "GitHub Actions", "Vitest"];
 
-
-const LOGO: Record<string, string> = {
-  Oneway: "oneway.png",
-  "Yuniq Technologies": "yuniq.svg",
-  "Chemical and Allied Products Plc (CAP)": "cap.png",
-  "Vivvaa Solutions": "vivvaa.png",
-  "University of Nigeria, Nsukka": "unn.png",
-  ALX: "alx.png",
-  "PLP Academy (Power Learn Project)": "plp.png",
-};
-
-/** A company or school mark on a white tile, so every logo reads on both themes; initials when there is no logo. */
-function Logo({ name, small = false }: { name: string; small?: boolean }) {
-  const file = LOGO[name];
-  return (
-    <span className={`logo-tile ${small ? "sm" : ""}`} aria-hidden>
-      {file ? (
-        <img src={`/img/logos/${file}`} alt="" width={40} height={40} loading="lazy" />
-      ) : (
-        <b>{name.replace(/\(.*\)/, "").trim().slice(0, 4)}</b>
-      )}
-    </span>
-  );
-}
 
 function Section({ id, nav, title, sub, children }: { id: string; nav?: string; title: string; sub?: string; children: ReactNode }) {
   return (
@@ -244,26 +217,21 @@ export default function Home() {
             <h2 className="o-title">What I bring</h2>
             <p>Backend first, full-stack when the product needs it: from the first screen to the last row in the database.</p>
           </div>
-          <ul className="marks">
-            {MARKS.map((t) => (
-              <li key={t}>
-                <TechMark name={t} size={24} />
-                <span>{t}</span>
+          <ol className="ledger">
+            {capabilities.map((c) => (
+              <li key={c.title}>
+                <h3>{c.title}</h3>
+                <div>
+                  <p className="ledger-text">{c.text}</p>
+                  <p className="ledger-proof">
+                    <Link to={`/work/${c.proof.slug}`}>{project(c.proof.slug).name}</Link>
+                    {c.proof.text}
+                  </p>
+                  <p className="ledger-tools">{c.tools.join(" · ")}</p>
+                </div>
               </li>
             ))}
-          </ul>
-          <div className="rows caps">
-            {capabilities.map((c) => (
-              <details key={c.title} className="cap">
-                <summary>
-                  <h3>{c.title}</h3>
-                  <p>{c.text}</p>
-                  <span aria-hidden className="plus" />
-                </summary>
-                <p className="cap-tools">{c.tools.join(" · ")}</p>
-              </details>
-            ))}
-          </div>
+          </ol>
         </Container>
       </section>
 
@@ -276,13 +244,16 @@ export default function Home() {
               Download CV <Arrow down />
             </a>
           </div>
-          <ol className="rows xp">
+          <ol className="ledger ledger-jobs">
             {experience
               .filter((e) => !e.todo)
               .map((e) => (
-                <li key={e.company} className="xp-row">
-                  <Logo name={e.company} />
-                  <div className="xp-who">
+                <li key={e.company}>
+                  <p className="ledger-when">
+                    {e.period === "Now" ? "Current" : e.period}
+                    {e.current && e.period !== "Now" && <span>Current</span>}
+                  </p>
+                  <div>
                     <h3>
                       {e.url ? (
                         <a href={e.url} target="_blank" rel="noopener" className="tlink">
@@ -292,41 +263,40 @@ export default function Home() {
                         e.company
                       )}
                     </h3>
-                    <p>{e.role}</p>
-                  </div>
-                  <div className="xp-what">
-                    <p>{e.text}</p>
+                    <p className="ledger-role">{e.role}</p>
+                    <p className="ledger-text">{e.text}</p>
+                    {e.impact && (
+                      <ul className="ledger-impact">
+                        {e.impact.map((x) => (
+                          <li key={x}>{x}</li>
+                        ))}
+                      </ul>
+                    )}
                     {e.work && (
-                      <Link to={`/work/${e.work}`} className="xp-case">
+                      <Link to={`/work/${e.work}`} className="ledger-link">
                         The {project(e.work as Project["slug"]).name} case study <Arrow />
                       </Link>
-                    )}
-                  </div>
-                  <div className="xp-when">
-                    {e.period !== "Now" && <span>{e.period}</span>}
-                    {e.current && (
-                      <span className="status work">
-                        <span aria-hidden />
-                        Current
-                      </span>
                     )}
                   </div>
                 </li>
               ))}
           </ol>
 
-          <h3 className="edu-title">Education</h3>
-          <ul className="rows xp">
-            {education.map((e) => (
-              <li key={e.name} className="xp-row edu-row">
-                <Logo name={e.name} small />
-                <p className="xp-who">
-                  <strong>{e.name}</strong>
-                </p>
-                <p className="xp-what">{e.text}</p>
-              </li>
-            ))}
-          </ul>
+          <h3 className="ledger-sub">Education</h3>
+          <ol className="ledger ledger-edu">
+            {education.map((e) => {
+              const [what, when] = e.text.split(" · ");
+              return (
+                <li key={e.name}>
+                  <p className="ledger-when">{when}</p>
+                  <div>
+                    <h4>{what}</h4>
+                    <p className="ledger-role">{e.name}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
         </Container>
       </section>
 
