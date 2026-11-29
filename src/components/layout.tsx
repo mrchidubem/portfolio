@@ -7,8 +7,8 @@ import { Arrow, Container, ThemeToggle } from "./ui";
 const nav = [
   ["work", "Work", "/#work"],
   ["about", "About", "/#about"],
-  ["stack", "Skills", "/#capabilities"],
   ["path", "Experience", "/#path"],
+  ["stack", "Skills", "/#capabilities"],
   ["cv", "CV", "/resume"],
   ["contact", "Contact", "/#contact"],
 ] as const;
