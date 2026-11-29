@@ -154,6 +154,17 @@ if (stage && withMouse) {
   );
 }
 
+// A button that shows and hides the panel it controls (the tools behind each skill).
+for (const b of $$<HTMLButtonElement>("[data-toggle]")) {
+  const panel = document.getElementById(b.getAttribute("aria-controls") ?? "");
+  b.addEventListener("click", () => {
+    const open = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", String(open));
+    if (panel) panel.hidden = !open;
+    b.parentElement?.classList.toggle("open", open);
+  });
+}
+
 for (const b of $$<HTMLButtonElement>("[data-copy]")) {
   const label = b.textContent;
   b.addEventListener("click", async () => {
