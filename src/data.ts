@@ -251,8 +251,8 @@ export const projects: Project[] = [
 ];
 
 export const experience = [
-  { period: "Now", role: "Engineer, remote", company: "Oneway", url: "https://tryoneway.com", text: "Working remotely with Oneway on its AI-powered inventory and self-checkout suite for supermarkets and restaurants." },
-  { period: "2026 — Now", role: "Backend Engineer", company: "Yuniq Technologies", text: "Building the backend of Kyrier, an email platform that runs Gmail, Outlook, Yahoo, Zoho and any IMAP or SMTP account from one app.", points: [
+  { period: "Now", current: true, role: "Engineer, remote", company: "Oneway", url: "https://tryoneway.com", text: "Working remotely with Oneway on its AI-powered inventory and self-checkout suite for supermarkets and restaurants." },
+  { period: "2026 — Now", current: true, role: "Backend Engineer", company: "Yuniq Technologies", work: "kyrier", text: "Building the backend of Kyrier, an email platform that runs Gmail, Outlook, Yahoo, Zoho and any IMAP or SMTP account from one app.", points: [
     "Built the Setup service end to end: onboarding state and an event pipeline with retries, contract-tested against its OpenAPI specification; 24 of 24 live checks passed at launch.",
     "Built the Mail service: accounts connected by OAuth or password, then synced and sent across five kinds of provider in one model, with slow work on queues and every job safe to run twice.",
     "Hardened sign-in: tied the OAuth hand-off to the browser that started it, added Cloudflare Turnstile to sign-up, and fixed sign-out so a session truly ends.",
@@ -268,7 +268,7 @@ export const experience = [
     "Cut page load times by 30% by tuning database queries, backend performance and frontend delivery.",
     "Shipped financial applications with product, design, frontend, mobile and QA teams in Agile sprints, with tests and access control for high-volume transactions.",
   ] },
-] as { period: string; role: string; company: string; text: string; points?: string[]; url?: string; todo?: boolean }[];
+] as { period: string; current?: boolean; role: string; company: string; text: string; work?: string; points?: string[]; url?: string; todo?: boolean }[];
 
 export const education = [
   { name: "University of Nigeria, Nsukka", text: "B.Eng. Electronic Engineering · 2022" },

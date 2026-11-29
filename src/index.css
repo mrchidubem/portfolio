@@ -1558,6 +1558,173 @@ header { view-transition-name: site-header; }
   .og-logo-none { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 8px; background: #0b0b0b; color: #fff; font-size: 9.5px; font-weight: 800; letter-spacing: 0.02em; }
   :root[data-theme="dark"] .og-logo-none { background: #fff; color: #0b0b0b; }
 
+  /* One framed grid, not floating cards: the cells share hairlines like a printed spec sheet.
+     Serif titles carry on from the section headlines; small mono labels carry the facts. */
+  .cells {
+    display: grid;
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+    background: var(--color-line);
+  }
+  .cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 26px 24px;
+    background: var(--color-bg);
+    transition: background-color 160ms;
+  }
+  @media (hover: hover) {
+    .cell:hover {
+      background: var(--color-raised);
+    }
+  }
+  .cell-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted);
+  }
+  .cell h3 {
+    font-family: "Newsreader Display", Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.018em;
+    color: var(--color-fg);
+  }
+  .cell p {
+    max-width: 52ch;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--color-fg-2);
+  }
+  .cell-foot {
+    margin-top: auto;
+    padding-top: 16px;
+    font-family: var(--font-mono);
+    font-size: 11.5px !important;
+    line-height: 1.75 !important;
+    letter-spacing: 0.01em;
+    color: var(--color-muted) !important;
+  }
+  .cell p + .cell-foot {
+    margin-top: auto;
+  }
+  .cell-role {
+    margin-top: -4px;
+    font-family: var(--font-mono);
+    font-size: 11.5px !important;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-muted) !important;
+  }
+  .cell-job .og-logo,
+  .cell-job .og-logo-none {
+    width: 44px;
+    height: 44px;
+    padding: 6px;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    background: #fff;
+  }
+  .cell-job .og-logo-none {
+    color: #0b0b0b;
+  }
+  .cell-job .cell-label {
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+  .cell-job .cell-label > span:last-child {
+    display: grid;
+    justify-items: end;
+    gap: 4px;
+  }
+  .cell-now {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-fg);
+  }
+  .cell-now::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #3b82f6;
+  }
+  .cell-job h3 {
+    font-size: 26px;
+  }
+  .cell-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-fg);
+  }
+  @media (hover: hover) {
+    .cell-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+  .cell-edu {
+    gap: 8px;
+    padding: 22px 20px;
+  }
+  .cell-edu h3 {
+    font-size: 19px;
+  }
+  .cell-edu p {
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+  @media (min-width: 640px) {
+    .cells-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 768px) {
+    .cell {
+      padding: 32px 30px;
+    }
+    .cells-2,
+    .cells-bring {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cells-bring > :first-child {
+      grid-column: span 2;
+    }
+    .cell-edu {
+      padding: 24px 22px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .cells-bring {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .cells-bring > :last-child {
+      grid-column: span 2;
+    }
+    .cells-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
   /* experience */
   .timeline {
     margin-top: 32px;

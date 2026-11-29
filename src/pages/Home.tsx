@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { bring, education, experience, person, type Project, projects } from "../data";
-import { Mark } from "../components/icons";
 import { Crossfade, Img, SCREENS, Showcase } from "../components/showcase";
 import { Arrow, Container } from "../components/ui";
 
@@ -17,7 +16,6 @@ const OG_RULES: [string, string][] = [
   ["Never trust the browser.", "The server decides what each member owes. The browser only says who is paying, so nobody can pay ₦1 and be marked as paid."],
   ["Assume it runs twice.", "Queues deliver at least once, and webhooks arrive twice. Every job checks before it acts, so a repeat does nothing."],
 ];
-const OG_TOOLS = ["TypeScript", "Go", "Node.js", "Hono", "React", "Next.js", "Tailwind CSS", "PostgreSQL", "Redis", "Drizzle", "Cloudflare Workers", "Docker", "Kubernetes", "Linux", "GitHub Actions", "Vitest"];
 const OG_LOGO: Record<string, string> = {
   Oneway: "oneway.png",
   "Yuniq Technologies": "yuniq.svg",
@@ -206,52 +204,49 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ---------- How I keep it true: the original ---------- */}
+      {/* ---------- How I keep it true ---------- */}
       <section id="method" data-nav-section="about" className="og part pt-6 pb-16 md:pt-8 md:pb-32">
         <Container>
           <h2 className="display title">How I keep it true</h2>
-          <div className="mt-8 grid gap-x-14 gap-y-9 md:mt-10 md:grid-cols-2">
-            {OG_RULES.map(([title, text]) => (
-              <div key={title}>
-                <h3 className="display sub">{title}</h3>
-                <p className="mt-2 max-w-[48ch] text-fg-2">{text}</p>
-              </div>
+          <ol className="cells cells-2 mt-8 md:mt-10">
+            {OG_RULES.map(([title, text], i) => (
+              <li key={title} className="cell">
+                <span className="cell-label">
+                  <span>Rule {String(i + 1).padStart(2, "0")}</span>
+                </span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </Container>
       </section>
 
-      {/* ---------- Skills: the original "What I bring" ---------- */}
+      {/* ---------- What I bring ---------- */}
       <section id="capabilities" data-nav-section="stack" className="og part pt-6 pb-16 md:pt-8 md:pb-32">
         <Container>
           <div className="grid gap-3 md:grid-cols-12 md:items-baseline md:gap-6">
             <h2 className="display title md:col-span-5">What I bring</h2>
             <p className="lede md:col-span-7">Backend first, full-stack when the product needs it: from the first screen to the last row in the database.</p>
           </div>
-          <ul className="mt-8 grid grid-cols-4 gap-y-7 sm:grid-cols-8 md:mt-10">
-            {OG_TOOLS.map((t) => (
-              <li key={t} className="flex flex-col items-center gap-2 text-center">
-                <Mark name={t} size={22} hidden />
-                <span className="text-[13px] leading-tight text-muted">{t}</span>
+          <ul className="cells cells-bring mt-8 md:mt-10">
+            {bring.map((c, i) => (
+              <li key={c.title} className="cell">
+                <span className="cell-label">
+                  <span>
+                    {String(i + 1).padStart(2, "0")} / {String(bring.length).padStart(2, "0")}
+                  </span>
+                </span>
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+                <p className="cell-foot">{c.tools.join(" · ")}</p>
               </li>
             ))}
           </ul>
-          <div className="isolate mt-9 border-t border-line md:mt-12">
-            {bring.map((c) => (
-              <details key={c.title} className="cap border-b border-line">
-                <summary>
-                  <h3 className="font-medium leading-snug tracking-[-0.008em]">{c.title}</h3>
-                  <p className="col-start-1 row-start-2 text-fg-2 leading-snug md:col-start-2 md:row-start-1">{c.text}</p>
-                  <span aria-hidden className="plus row-span-2 md:col-start-3 md:row-span-1" />
-                </summary>
-                <p className="pb-5 text-[14px] leading-[1.6] text-muted md:ml-[calc((100%-68px)*4/11+24px)] md:pr-11">{c.tools.join(" · ")}</p>
-              </details>
-            ))}
-          </div>
         </Container>
       </section>
 
-      {/* ---------- Experience: the original "Where I've worked" ---------- */}
+      {/* ---------- Where I've worked ---------- */}
       <section id="path" data-nav-section="path" className="og part pt-6 pb-16 md:pt-8 md:pb-32">
         <Container>
           <div className="flex flex-wrap items-baseline justify-between gap-4">
@@ -260,42 +255,51 @@ export default function Home() {
               Download CV <Arrow down />
             </a>
           </div>
-          <ol className="rows mt-7 md:mt-9">
+          <ol className="cells cells-2 mt-8 md:mt-10">
             {experience
               .filter((e) => !e.todo)
               .map((e) => (
-                <li key={e.company} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 py-5 md:grid-cols-12 md:gap-6">
-                  <span className="row-span-3 pt-0.5 md:col-span-1 md:row-span-1">
+                <li key={e.company} className="cell cell-job">
+                  <span className="cell-label">
                     <OgLogo name={e.company} />
+                    <span>
+                      {e.period !== "Now" && <span>{e.period}</span>}
+                      {e.current && <span className="cell-now">Current</span>}
+                    </span>
                   </span>
-                  <div className="md:col-span-4">
-                    <h3 className="display sub">
-                      {e.url ? (
-                        <a href={e.url} target="_blank" rel="noopener" className="tlink tlink-in">
-                          {e.company}
-                        </a>
-                      ) : (
-                        e.company
-                      )}
-                    </h3>
-                    <p className="mt-1 text-[14px] font-medium">{e.role}</p>
-                  </div>
-                  <p className="text-fg-2 md:col-span-5">{e.text}</p>
-                  <p className="text-[14px] text-muted tabular-nums md:col-span-2 md:text-right">{e.period}</p>
+                  <h3>
+                    {e.url ? (
+                      <a href={e.url} target="_blank" rel="noopener" className="tlink tlink-in">
+                        {e.company}
+                      </a>
+                    ) : (
+                      e.company
+                    )}
+                  </h3>
+                  <p className="cell-role">{e.role}</p>
+                  <p>{e.text}</p>
+                  {e.work && (
+                    <Link to={`/work/${e.work}`} className="cell-link">
+                      The {project(e.work as Project["slug"]).name} case study <Arrow />
+                    </Link>
+                  )}
                 </li>
               ))}
           </ol>
-          <h3 className="eyebrow mt-9 md:mt-12">Education</h3>
-          <ul className="rows mt-4">
-            {education.map((ed) => (
-              <li key={ed.name} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 py-3.5 md:grid-cols-12 md:gap-6">
-                <span className="row-span-2 md:col-span-1 md:row-span-1">
-                  <OgLogo name={ed.name} />
-                </span>
-                <p className="font-medium leading-snug md:col-span-4">{ed.name}</p>
-                <p className="text-fg-2 leading-snug md:col-span-7">{ed.text}</p>
-              </li>
-            ))}
+          <h3 className="eyebrow mt-10 md:mt-14">Education</h3>
+          <ul className="cells cells-4 mt-4">
+            {education.map((ed) => {
+              const [what, when] = ed.text.split(" · ");
+              return (
+                <li key={ed.name} className="cell cell-edu">
+                  <span className="cell-label">
+                    <span>{when}</span>
+                  </span>
+                  <h3>{what}</h3>
+                  <p>{ed.name}</p>
+                </li>
+              );
+            })}
           </ul>
         </Container>
       </section>
