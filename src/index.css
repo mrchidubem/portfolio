@@ -1654,44 +1654,287 @@ header { view-transition-name: site-header; }
     }
   }
 
-  /* skills */
-  .skills {
-    display: grid;
-    gap: 12px;
-    margin-top: 32px;
-  }
-  .skill-group {
-    padding: 18px;
-    border: 1px solid var(--color-line);
-    border-radius: 14px;
-    background: var(--color-card);
-  }
-  .skill-group h4 {
+  /* the original About-to-Contact, in the hero's type */
+  .o-kicker {
     font-size: 14px;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+  .o-title {
+    font-size: clamp(30px, 4.2vw, 50px);
     font-weight: 650;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    color: var(--color-fg);
+    text-wrap: balance;
+  }
+  .o-kicker + .o-title {
+    margin-top: 14px;
+  }
+  .o-big {
+    margin-top: 14px;
+    font-size: clamp(40px, 6.4vw, 76px);
+    font-weight: 650;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
     color: var(--color-fg);
   }
-  .skill-group ul {
+  .o-about {
+    display: grid;
+    gap: 32px;
+  }
+  .o-photo {
+    overflow: hidden;
+    max-width: 300px;
+    border: 1px solid var(--color-line);
+    border-radius: 18px;
+  }
+  .o-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .o-body {
+    display: grid;
+    gap: 16px;
+    max-width: 62ch;
+    margin-top: 24px;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--color-fg-2);
+  }
+  .o-rules {
+    display: grid;
+    gap: 36px 56px;
+    margin-top: 44px;
+  }
+  .o-rules li {
+    padding-top: 20px;
+    border-top: 1px solid var(--color-line);
+  }
+  .o-num {
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted);
+  }
+  .o-rules h3 {
+    margin-top: 10px;
+    font-size: clamp(20px, 2vw, 24px);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    color: var(--color-fg);
+  }
+  .o-rules p {
+    max-width: 48ch;
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-fg-2);
+  }
+  .o-head {
+    display: grid;
+    gap: 14px;
+  }
+  .o-head p {
+    max-width: 52ch;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--color-fg-2);
+  }
+  .o-head-btn {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 12px;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px 24px;
   }
-  .skill-group li {
-    padding: 4px 9px;
-    border-radius: 7px;
-    background: var(--color-raised);
-    font-size: 12.5px;
+  .o-contact {
+    display: grid;
+    gap: 36px;
+  }
+  .o-lede {
+    max-width: 30em;
+    margin-top: 20px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--color-fg-2);
+  }
+  .o-mail {
+    display: inline-block;
+    font-size: clamp(20px, 2.2vw, 26px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-fg);
+    overflow-wrap: anywhere;
+  }
+  .o-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .o-social {
+    display: flex;
+    gap: 24px;
+    margin-top: 22px;
+    font-size: 15px;
     color: var(--color-fg-2);
   }
   @media (min-width: 768px) {
-    .skills {
+    .o-about {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+      gap: 56px;
+      align-items: start;
+    }
+    .o-rules {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .o-head:not(.o-head-btn) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: end;
+      gap: 24px;
+    }
+    .o-contact {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+      gap: 48px;
+    }
   }
-  @media (min-width: 1024px) {
-    .skills {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  /* what I bring: the tools I use most, then rows that open to their tools */
+  .marks {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px 8px;
+    margin-top: 44px;
+  }
+  .marks li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    color: var(--color-fg);
+  }
+  .marks li span {
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--color-muted);
+  }
+  .caps {
+    margin-top: 48px;
+  }
+  .cap summary {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20px;
+    gap: 6px 20px;
+    align-items: baseline;
+    padding: 22px 0;
+    list-style: none;
+    cursor: pointer;
+  }
+  .cap summary::-webkit-details-marker {
+    display: none;
+  }
+  .cap summary::before {
+    content: "";
+    position: absolute;
+    inset: 0 -14px;
+    z-index: -1;
+    border-radius: 12px;
+    background: var(--color-raised);
+    opacity: 0;
+    transition: opacity 120ms;
+  }
+  @media (hover: hover) {
+    .cap summary:hover::before {
+      opacity: 1;
+    }
+  }
+  .cap summary h3 {
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--color-fg);
+  }
+  .cap summary p {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--color-fg-2);
+  }
+  .cap .plus {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: relative;
+    width: 14px;
+    height: 14px;
+    align-self: center;
+    justify-self: end;
+    color: var(--color-fg);
+  }
+  .cap .plus::before,
+  .cap .plus::after {
+    content: "";
+    position: absolute;
+    inset: 6.25px 0 auto;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 200ms;
+  }
+  .cap .plus::after {
+    transform: rotate(90deg);
+  }
+  .cap[open] .plus::after {
+    transform: rotate(0deg);
+  }
+  .cap {
+    interpolate-size: allow-keywords;
+  }
+  .cap::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 200ms, content-visibility 200ms allow-discrete;
+  }
+  .cap[open]::details-content {
+    block-size: auto;
+  }
+  .cap-tools {
+    padding: 0 40px 22px 0;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--color-muted);
+  }
+  @media (min-width: 640px) {
+    .marks {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 768px) {
+    .cap summary {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) 20px;
+      gap: 24px;
+    }
+    .cap summary p {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .cap .plus {
+      grid-column: 3;
+      grid-row: 1;
+    }
+    .cap-tools {
+      margin-left: calc((100% - 68px) * 4 / 11 + 24px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cap::details-content,
+    .cap .plus::after {
+      transition: none;
     }
   }
 

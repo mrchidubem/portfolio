@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { capabilities, education, experience, person, type Project, projects } from "../data";
+import { TechMark } from "../components/icons";
 import { Crossfade, Img, SCREENS, Showcase } from "../components/showcase";
 import { Arrow, Container } from "../components/ui";
 
@@ -8,6 +9,23 @@ const project = (slug: Project["slug"]) => projects.find((p) => p.slug === slug)
 
 const FEATURED: Project["slug"][] = ["ajo", "kyrier", "beacon", "enuona", "world-book"];
 const MORE: Project["slug"][] = ["fransunisoft", "movieverse", "hospital"];
+
+const Lines = ({ lines }: { lines: string[] }) => lines.map((l) => (
+  <span key={l} className="block">
+    {l}
+  </span>
+));
+
+/** How I keep it true: four rules, each with where it was proven. */
+const RULES: [string, string][] = [
+  ["Break it on purpose.", "On Ajo, a script breaks each of 41 protections and runs the tests. Every break must make a test fail. Two didn't, so I closed both holes."],
+  ["Say what wasn't proven.", "The World Book marks the 118 checks it never ran. If a claim on this site can't be checked, it says so."],
+  ["Never trust the browser.", "The server decides what each member owes. The browser only says who is paying, so nobody can pay ₦1 and be marked as paid."],
+  ["Assume it runs twice.", "Queues deliver at least once, and webhooks arrive twice. Every job checks before it acts, so a repeat does nothing."],
+];
+
+/** The tools I reach for most, shown with their marks. */
+const MARKS = ["TypeScript", "Go", "Node.js", "Hono", "React", "Next.js", "Tailwind CSS", "PostgreSQL", "Redis", "Drizzle", "Cloudflare Workers", "Docker", "Kubernetes", "Linux", "GitHub Actions", "Vitest"];
 
 
 const LOGO: Record<string, string> = {
@@ -176,45 +194,88 @@ export default function Home() {
       </Section>
 
       {/* ---------- About ---------- */}
-      <Section id="about" nav="about" title="About">
-        <div className="about-grid">
-          <img src={person.photo} alt={person.name} width={460} height={460} loading="lazy" className="about-photo" />
-          <div className="about-copy">
-            <p className="about-lede">
-              I'm {person.first}, an engineer from Lagos with a degree in Electronic Engineering. I build the whole product:
-              the design, the screens, and the backend that keeps people's money and messages safe.
-            </p>
-            <p>
-              {person.now}. Before that I built web and financial applications at Chemical and Allied Products and Vivvaa
-              Solutions.
-            </p>
-            <div className="principles">
-              {(
-                [
-                  ["Trust is the product", "Money and messages only work when people believe them. I design so the record can be checked, not just claimed."],
-                  ["Fast is a feature", "A message should arrive before you look up, and a payment confirm before you worry."],
-                  ["Proof over promises", "I test what I ship, and I measure before I call anything fast."],
-                ] as const
-              ).map(([title, text]) => (
-                <div key={title} className="principle">
-                  <h4>{title}</h4>
-                  <p>{text}</p>
-                </div>
-              ))}
+      <section id="about" data-nav-section="about" className="sec">
+        <Container>
+          <div className="o-about">
+            <figure className="o-photo">
+              <img src={person.photo} width={460} height={460} loading="lazy" decoding="async" alt={`Portrait of ${person.name}`} />
+            </figure>
+            <div>
+              <p className="o-kicker">About</p>
+              <h2 className="o-title">
+                <Lines lines={["When something breaks,", "I find the first step", "that failed."]} />
+              </h2>
+              <div className="o-body">
+                <p>
+                  I'm {person.name}, with {person.years} years of building for the web. I studied Electronic Engineering at
+                  the University of Nigeria, Nsukka, then trained in software engineering at ALX and in full-stack
+                  development at PLP Academy.
+                </p>
+                <p>
+                  I built for clients at Vivvaa Solutions and web applications at Chemical and Allied Products. Today I
+                  build the backend of Kyrier at Yuniq Technologies, and work remotely with Oneway on AI-powered retail.
+                </p>
+              </div>
             </div>
           </div>
-        </div>
-      </Section>
+        </Container>
+      </section>
 
-      {/* ---------- Experience ---------- */}
+      {/* ---------- How I keep it true ---------- */}
+      <section id="method" data-nav-section="about" className="sec">
+        <Container>
+          <h2 className="o-title">How I keep it true</h2>
+          <ol className="o-rules">
+            {RULES.map(([title, text], i) => (
+              <li key={title}>
+                <span className="o-num">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
+      {/* ---------- What I bring ---------- */}
+      <section id="capabilities" data-nav-section="stack" className="sec">
+        <Container>
+          <div className="o-head">
+            <h2 className="o-title">What I bring</h2>
+            <p>Backend first, full-stack when the product needs it: from the first screen to the last row in the database.</p>
+          </div>
+          <ul className="marks">
+            {MARKS.map((t) => (
+              <li key={t}>
+                <TechMark name={t} size={24} />
+                <span>{t}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="rows caps">
+            {capabilities.map((c) => (
+              <details key={c.title} className="cap">
+                <summary>
+                  <h3>{c.title}</h3>
+                  <p>{c.text}</p>
+                  <span aria-hidden className="plus" />
+                </summary>
+                <p className="cap-tools">{c.tools.join(" · ")}</p>
+              </details>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* ---------- Where I've worked ---------- */}
       <section id="path" data-nav-section="path" className="sec">
         <Container>
-          <header className="sec-head sec-head-row">
-            <h2>Experience</h2>
+          <div className="o-head o-head-btn">
+            <h2 className="o-title">Where I've worked</h2>
             <a href={person.cv} download className="btn btn-line">
               Download CV <Arrow down />
             </a>
-          </header>
+          </div>
           <ol className="rows xp">
             {experience
               .filter((e) => !e.todo)
@@ -269,46 +330,43 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ---------- Skills ---------- */}
-      <Section id="capabilities" nav="stack" title="Skills" sub="What I reach for, grouped by the job it does.">
-        <div className="skills">
-          {capabilities.map((c) => (
-            <div key={c.title} className="skill-group">
-              <h4>{c.title}</h4>
-              <ul>
-                {c.tools.map((tool) => (
-                  <li key={tool}>{tool}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </Section>
-
       {/* ---------- Contact ---------- */}
       <section id="contact" data-nav-section="contact" className="sec">
         <Container>
-          <div className="contact-card">
+          <div className="o-contact">
             <div>
-              <h2>Let's build something people trust.</h2>
-              <p>
-                Open to full-time roles and selected projects. Email is the quickest way to reach me.
+              <p className="o-kicker">
+                Open to collaboration · Lagos, <span data-clock>--:--</span> WAT
               </p>
+              <h2 className="o-big">
+                <Lines lines={["Checked?", "Let's talk."]} />
+              </h2>
+              <p className="o-lede">If you're building something that has to be right, I'd like to hear about it.</p>
             </div>
-            <div className="contact-actions">
-              <a href={`mailto:${person.email}`} className="btn">
-                {person.email}
+            <div>
+              <a href={`mailto:${person.email}`} className="o-mail">
+                <span className="tlink">{person.email}</span>
               </a>
-              <div className="contact-links">
-                <a href={person.links.linkedin} target="_blank" rel="noopener" className="btn btn-line btn-sm">
-                  LinkedIn <Arrow out />
-                </a>
-                <a href={person.links.github} target="_blank" rel="noopener" className="btn btn-line btn-sm">
-                  GitHub <Arrow out />
-                </a>
-                <Link to="/resume" className="btn btn-line btn-sm">
-                  CV <Arrow />
+              <div className="o-actions">
+                <button type="button" data-copy={person.email} className="btn">
+                  Copy the address
+                </button>
+                <Link to="/resume" className="btn btn-line">
+                  Read the CV <Arrow />
                 </Link>
+              </div>
+              <div className="o-social">
+                {(
+                  [
+                    ["GitHub", person.links.github],
+                    ["LinkedIn", person.links.linkedin],
+                    ["X", person.links.x],
+                  ] as const
+                ).map(([label, href]) => (
+                  <a key={label} href={href} target="_blank" rel="noopener" className="tlink">
+                    {label}
+                  </a>
+                ))}
               </div>
             </div>
           </div>

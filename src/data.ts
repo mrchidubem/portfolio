@@ -291,17 +291,14 @@ export const education = [
   { name: "PLP Academy (Power Learn Project)", text: "MERN Stack and Python Engineering · 2025" },
 ];
 
-export const capabilities: { title: string; tools: string[] }[] = [
-  { title: "Languages", tools: ["TypeScript", "JavaScript", "Python", "SQL", "Go"] },
-  { title: "Backend", tools: ["Node.js", "Hono", "Express", "REST", "OpenAPI", "Zod", "OAuth 2.0", "Webhooks", "NestJS", "Django"] },
-  { title: "Data", tools: ["PostgreSQL", "Drizzle", "Redis", "MongoDB", "Prisma", "MySQL", "Supabase", "Neon", "Row-level security"] },
-  { title: "Async and real-time", tools: ["Cloudflare Queues", "BullMQ", "Durable Objects", "Server-Sent Events", "Cron jobs"] },
-  { title: "Cloud", tools: ["Cloudflare Workers", "R2", "Hyperdrive", "Docker", "Vercel", "AWS", "DigitalOcean", "Kubernetes"] },
-  { title: "Delivery", tools: ["Vitest", "Playwright", "Contract tests", "Load tests", "Mutation tests", "GitHub Actions", "CI/CD", "Sentry", "SLOs and runbooks"] },
-  { title: "Security", tools: ["Sessions and CSRF", "Argon2", "Role-based access", "Rate limiting", "Cloudflare Turnstile", "SSRF protection", "Content-Security-Policy", "HMAC-signed webhooks", "AES-GCM"] },
-  { title: "Integrations", tools: ["Paystack", "Resend", "Gmail API", "Microsoft Graph", "IMAP and SMTP", "Slack", "Discord", "Telegram"] },
-  { title: "Frontend", tools: ["React", "Next.js", "Tailwind CSS", "WCAG 2.2", "Design tokens", "Vue"] },
-  { title: "Architecture", tools: ["Outbox pattern", "Idempotent jobs", "Distributed locks", "Double-entry ledgers", "Hash-chained audit logs"] },
+export const capabilities: { title: string; text: string; tools: string[] }[] = [
+  { title: "Backend and APIs", text: "Typed APIs with clear contracts, validated at the edge of the system and safe to call twice.", tools: ["TypeScript", "Go", "Python", "Node.js", "Hono", "Express", "NestJS", "Django", "REST", "OpenAPI", "Zod", "OAuth 2.0", "Webhooks"] },
+  { title: "Data", text: "Schemas, migrations and queries that keep data true, and every user to their own rows.", tools: ["PostgreSQL", "SQL", "Drizzle", "Prisma", "Redis", "MySQL", "MongoDB", "Supabase", "Neon", "Row-level security", "Double-entry ledgers"] },
+  { title: "Background and real-time work", text: "Slow and scheduled work moved off the request, retried safely and run exactly once; live updates pushed the moment they happen.", tools: ["Cloudflare Queues", "BullMQ", "Durable Objects", "WebSockets", "Server-Sent Events", "Cron jobs", "Outbox pattern", "Idempotent jobs", "Distributed locks"] },
+  { title: "Cloud and infrastructure", text: "The same code deployed to the edge or to containers, with the platform chosen per service.", tools: ["Cloudflare Workers", "R2", "Hyperdrive", "Docker", "Kubernetes", "Linux", "Bash", "Vercel", "AWS", "DigitalOcean"] },
+  { title: "Delivery and reliability", text: "Tests on every change, deploys that can be undone in a minute, and errors seen before users report them.", tools: ["Git", "GitHub Actions", "Wrangler", "Vitest", "Playwright", "Contract tests", "Load tests", "Mutation tests", "Sentry", "Structured logs", "Health checks", "SLOs and runbooks"] },
+  { title: "Frontend and product", text: "Interfaces built in React, fast and accessible on any screen, with a say in how they look and feel.", tools: ["React", "Next.js", "Vue", "Vite", "Tailwind CSS", "shadcn/ui", "JavaScript", "WCAG 2.2", "Design tokens"] },
+  { title: "Security and integrations", text: "Sign-in that cannot be forged, secrets kept encrypted, and third parties connected with care.", tools: ["Sessions and CSRF", "Argon2", "Role-based access", "Rate limiting", "Cloudflare Turnstile", "AES-GCM", "SSRF protection", "Content-Security-Policy", "HMAC-signed webhooks", "Hash-chained audit logs", "Paystack", "Resend", "Gmail API", "Microsoft Graph", "IMAP and SMTP", "Slack", "Discord", "Telegram"] },
 ];
 
 export const shownHere = new Set([
