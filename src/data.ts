@@ -3,13 +3,13 @@
 export const person = {
   name: "Joseph Chidubem Okafor",
   first: "Joseph",
-  role: "Full-stack engineer",
+  role: "Full-Stack & Distributed Systems Engineer",
   city: "Lagos, Nigeria",
   years: 4,
   email: "mrchidubem8@gmail.com",
   photo: "/img/joseph.webp",
   cv: "/Joseph-Chidubem-Okafor-CV.pdf",
-  site: "https://portfolio-next.josephokafor.workers.dev",
+  site: "https://portfolio.josephokafor.workers.dev",
   now: "Building Kyrier at Yuniq Technologies, and working remotely with Oneway",
   links: {
     github: "https://github.com/mrchidubem",
@@ -19,20 +19,20 @@ export const person = {
 };
 
 export type Project = {
-  slug: "kyrier" | "world-book" | "fransunisoft" | "movieverse" | "hospital" | "ajo" | "beacon";
+  slug: "kyrier" | "world-book" | "fransunisoft" | "movieverse" | "hospital" | "ajo" | "beacon" | "enuona";
   name: string;
   year: string;
   status: "At work" | "Live" | "In progress";
-  line: string; // one sentence for the work list
+  line: string;
   role: string;
   stack: string[];
   url?: string;
-  summary: string; // the opening of the case page
+  summary: string;
   builtTitle: string;
   built: { title: string; text: string }[];
   hard: { title: string; text: string }[];
   note?: string;
-  results?: [string, string][]; // true numbers only
+  results?: [string, string][];
 };
 
 export const projects: Project[] = [
@@ -156,28 +156,29 @@ export const projects: Project[] = [
     name: "Ajo",
     year: "2026",
     status: "Live",
-    line: "Group savings you can check: fixed contributions, a book every member can read, and a pot that pays out exactly once.",
-    role: "Architecture, frontend and backend",
-    stack: ["React", "TypeScript", "Vite", "Hono", "Zod", "PostgreSQL", "Cloudflare Workers", "Hyperdrive", "Queues", "Node.js", "Redis", "BullMQ", "Paystack", "Vitest", "Playwright"],
+    line: "Group savings people can trust: pay through Paystack in the app, chat live with the circle, and a record every member can check.",
+    role: "Product, design, frontend and backend",
+    stack: ["React", "TypeScript", "Vite", "Hono", "Zod", "PostgreSQL", "Cloudflare Workers", "Durable Objects", "Hyperdrive", "Queues", "Node.js", "Redis", "BullMQ", "Paystack", "Vitest"],
     url: "https://ajo.josephokafor.workers.dev",
     summary:
-      "Members of a group pay a fixed share every cycle and one member receives the whole pot. Trust in a savings circle breaks when nobody can prove who paid, so Ajo keeps a ledger where every naira in and out can be proven, in English, Pidgin, Yorùbá, Igbo and Hausa.",
+      "Members of a savings circle pay a fixed share every cycle, and one member collects the whole pot. Ajo makes that safe to trust: the server sets every amount, Paystack confirms each payment in seconds, a ledger proves every naira, and the circle talks in a live chat with photos, voice notes and private messages. In English, Pidgin, Yorùbá, Igbo and Hausa.",
     builtTitle: "How it works",
     built: [
-      { title: "A member pays their share", text: "By card through Paystack, or in cash. The amount comes from the server, never from the browser, so nobody can pay ₦1 and be marked as paid." },
-      { title: "Cash counts only when the other side agrees", text: "The person who records cash can never confirm it. Nothing enters the book until the other side says yes." },
+      { title: "Pay without leaving the app", text: "Paystack's checkout opens over Ajo. When it says done, the server asks Paystack directly, so the receipt appears in seconds and only Paystack's answer counts." },
+      { title: "A chat that feels instant", text: "Each circle has its own live room, a Cloudflare Durable Object. A message reached the other person in 0.15 seconds in a two-person test, with typing, Seen, photos, PDFs and voice notes." },
+      { title: "Turns are earned by trust", text: "Someone new starts at the back. An owner can ask that early turns go only to members with a checked identity who pay by autopay, and a swap can't get around it." },
       { title: "The ledger records it in pairs", text: "Double-entry: every movement is two entries that must balance, so the pool can be checked to the kobo." },
       { title: "The payout runs exactly once", text: "A queued job claims the cycle under a lock. A retry, or a second copy of the job, can never pay the recipient again." },
-      { title: "One codebase, two runtimes", text: "The same app runs on Cloudflare Workers with Hyperdrive and Queues, and on Node with Redis and BullMQ. The live site runs on Workers." },
+      { title: "One codebase, two runtimes", text: "The same app runs on Cloudflare Workers with Hyperdrive, Queues and Durable Objects, and on Node with Redis, BullMQ and WebSockets. The live site runs on Workers." },
     ],
     hard: [
       { title: "The amount is never trusted", text: "The server decides what each member owes. The browser only says who is paying." },
-      { title: "Webhooks arrive twice", text: "Each Paystack event is stored by its id before it is applied, so a second delivery does nothing." },
+      { title: "Private stays private", text: "A live room only says that something changed, or carries a message to the two people in it. A private message can't reach the rest of the circle." },
       { title: "Tests that bite", text: "A script breaks each of 41 protections on purpose and runs the tests. Every break must make a test fail. Two did not, so I closed both holes." },
     ],
     results: [
-      ["317", "server tests"],
-      ["87", "browser tests, on Workers and on Node"],
+      ["356", "server tests, all passing"],
+      ["5", "languages, 1,055 lines each"],
       ["41 of 41", "deliberate breaks caught"],
       ["1,000", "payments in the load test, books balanced"],
     ],
@@ -187,51 +188,119 @@ export const projects: Project[] = [
     slug: "beacon",
     name: "Beacon",
     year: "2026",
-    status: "In progress",
-    line: "Uptime monitoring and public status pages, with alerts that are sent once and only once.",
+    status: "Live",
+    line: "Uptime monitoring, incidents and status pages that answer the first minute of an outage, not just announce it.",
     role: "Architecture, frontend and backend",
-    stack: ["React", "TypeScript", "Hono", "PostgreSQL", "Redis", "BullMQ"],
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Hono", "Zod", "PostgreSQL", "Cloudflare Workers", "Durable Objects", "Hyperdrive", "Resend", "Vitest", "Playwright"],
+    url: "https://beacon-core.josephbeacon.workers.dev",
     summary:
-      "Teams add the sites and APIs they depend on. Beacon checks them on a schedule, opens an incident when one goes down, alerts the right people once, and keeps a public status page their users can trust.",
+      "Teams add the sites and APIs they depend on, and Beacon checks them from several regions, as often as every 30 seconds. When something breaks it confirms the failure from a second region, answers the first minute's five questions (is it real, is it us or them, what changed, who is affected, have customers been told), pages whoever is on call until someone answers, and keeps a status history nobody can quietly rewrite.",
     builtTitle: "One outage, start to finish",
     built: [
-      { title: "A scheduled check", text: "GET https://shop.example/health with a 10-second timeout." },
-      { title: "Three failures open an incident", text: "Each result is stored. On the third failure in a row, the incident and an outbox entry are written in one transaction." },
-      { title: "The alert goes out once", text: "A worker reads the outbox, sends the email and a signed webhook, records each delivery and retries failures with backoff." },
-      { title: "Two passes close it", text: "The incident resolves, a recovery message goes out and the status page history updates." },
+      { title: "Checked from several regions", text: "A small checker in each Cloudflare region wakes every ten seconds, claims the checks that are due, and reports each result with the city it really ran in." },
+      { title: "Confirmed before anyone is woken", text: "Three failures in a row open an incident, and only once a second region agrees. The incident and its alert are written in one transaction." },
+      { title: "The five answers, at once", text: "The incident names the likely cause from the status pages of the services the monitor depends on, the change that went out just before, and who is affected, and drafts the update for customers." },
+      { title: "Paged until someone answers", text: "Escalation pages whoever is on call, then the next person, on Slack, Discord, Telegram, email or a signed webhook. Each alert goes out once, and one tap on the link inside it stops the rest." },
+      { title: "A history nobody can quietly rewrite", text: "Every incident, acknowledgement and update is sealed into a hash chain. The public sees what was published, and anyone's browser can check the whole chain." },
     ],
     hard: [
-      { title: "No requests into private networks", text: "Users give Beacon URLs to fetch, so private and loopback addresses are refused, checked again after DNS resolves and on every redirect." },
-      { title: "Secrets stay secret", text: "Each webhook is signed with the customer's secret, stored encrypted with AES-GCM, never in plain text." },
-      { title: "One team never sees another", text: "Every query carries the organisation, and a test proves one organisation cannot read another's data." },
+      { title: "No requests into private networks", text: "Users hand Beacon URLs to fetch, so private and internal addresses are refused, checked again after DNS resolves and on every redirect." },
+      { title: "Public, but not exposed", text: "Each sealed entry has a public part and a private part committed by a salted hash. Customers verify the whole history without seeing monitor names, errors or people." },
+      { title: "Honest about where it checks from", text: "Cloudflare decides where each checker runs: the region called Africa runs in Paris today. Beacon records the real city of every check and never claims one it didn't use." },
+      { title: "A free plan, nothing weakened", text: "Hashing a password takes longer than a free Cloudflare request may run, so it happens in a Durable Object, which may. The protection is exactly as strong." },
+    ],
+    results: [
+      ["68", "server tests"],
+      ["8", "tests for the regional checkers"],
+      ["3", "regions, each naming the city it ran in"],
+      ["13 s", "from a broken monitor to a confirmed incident, in the demo"],
+    ],
+    note: "Beacon is in early access and free to use. Checks from inside Africa, and SMS, WhatsApp and voice alerts, come next.",
+  },
+  {
+    slug: "enuona",
+    name: "Enuona",
+    year: "2026",
+    status: "In progress",
+    line: "Security, people and money for estates: the control room, the gate, the patrol and every household on one system.",
+    role: "Product, architecture and build",
+    stack: ["JavaScript", "SVG", "Design tokens (W3C DTCG)", "Playwright", "Cloudflare Workers"],
+    url: "https://enuona.josephokafor.workers.dev",
+    summary:
+      "Enuona puts a residential estate on one system: a security company watches many estates from one control room, guards check passes at the gate with or without data, and households invite visitors, pay dues and power, and raise an alarm that keeps calling, one person after another, until someone answers. Ẹnu ọ̀nà is Yorùbá for the doorway of a compound.",
+    builtTitle: "What exists today",
+    built: [
+      { title: "A clickable prototype of every surface", text: "Seven surfaces on their own platforms: Command for the control room, Admin for the estate office, Gate on a tablet, Patrol on a phone, the resident app on iPhone and Android, a visitor pass and WhatsApp or USSD for people without data. All of them share one live estate, so an alarm raised on a phone appears in the control room." },
+      { title: "Alarms handled the way control rooms handle them", text: "Four priorities coded by colour, shape, number and word. An alarm blinks until someone acknowledges it, one operator owns it at a time, low-priority alarms can be shelved only with a reason and a time limit, and Resolve unlocks only when every step of the written response is done." },
+      { title: "A design specification with its own checks", text: "A 52-page specification with 45 numbered rules, each traced to a published standard, a 59-point readiness scorecard and design tokens in the W3C format that generate every colour, size and font." },
+      { title: "Light and dark on every surface", text: "Each surface works in both, with its own default: the gate follows the time of day, Command starts at night, the phones follow the phone." },
+    ],
+    hard: [
+      { title: "Honest about what is proven", text: "Automated checks cover contrast and target sizes on every screen, and every flow end to end. No usability test with real guards or residents has run yet, and the specification says so on its first page." },
+      { title: "Works without data", text: "The gate keeps checking passes with the internet off, and people without data use USSD or WhatsApp. In the prototype these are whole journeys, not fallbacks." },
+      { title: "Private by default", text: "A guard sees a visitor's name and the house, never a resident's phone number. The specification follows the Nigeria Data Protection Act 2023." },
+    ],
+    note: "In progress. The prototype runs on sample data and no estate uses it yet; the services behind it are being built next.",
+    results: [
+      ["7", "surfaces, each on its own platform"],
+      ["45", "numbered rules, each traced to a standard"],
+      ["23", "screens checked for contrast, in light and dark"],
+      ["59", "criteria in the readiness scorecard"],
     ],
   },
 ];
 
-// `todo: true` entries are not published: they wait for the exact dates and details.
 export const experience = [
   { period: "Now", role: "Engineer, remote", company: "Oneway", url: "https://tryoneway.com", text: "Working remotely with Oneway on its AI-powered inventory and self-checkout suite for supermarkets and restaurants." },
-  { period: "2026 — Now", role: "Backend Engineer", company: "Yuniq Technologies", text: "Building the backend of Kyrier, an email platform for serious senders: the Setup service end to end, the Mail service and sign-in hardening, on Cloudflare Workers and Node from one codebase." },
-  { period: "2024 — 2025", role: "Full-stack Engineer", company: "Chemical and Allied Products Plc (CAP)", text: "Full-stack development of web applications, from the interface to the database, for the Lagos-based maker of Dulux paints." },
-  { period: "2022 — 2024", role: "Software Engineer", company: "Vivvaa Solutions", url: "https://vivvaa.com.ng", text: "Software and business solutions for clients of this Lagos agency, from websites to mobile apps." },
-] as { period: string; role: string; company: string; text: string; url?: string; todo?: boolean }[];
+  { period: "2026 — Now", role: "Backend Engineer", company: "Yuniq Technologies", text: "Building the backend of Kyrier, an email platform that runs Gmail, Outlook, Yahoo, Zoho and any IMAP or SMTP account from one app.", points: [
+    "Built the Setup service end to end: onboarding state and an event pipeline with retries, contract-tested against its OpenAPI specification; 24 of 24 live checks passed at launch.",
+    "Built the Mail service: accounts connected by OAuth or password, then synced and sent across five kinds of provider in one model, with slow work on queues and every job safe to run twice.",
+    "Hardened sign-in: tied the OAuth hand-off to the browser that started it, added Cloudflare Turnstile to sign-up, and fixed sign-out so a session truly ends.",
+    "Run all three services on Cloudflare Workers and on Node in Docker from one TypeScript codebase, with services checking users over direct service bindings, never a public address.",
+  ] },
+  { period: "2024 — 2025", role: "Full-stack Engineer", company: "Chemical and Allied Products Plc (CAP)", text: "Web applications for the Lagos-based maker of Dulux paints, from the interface to the database.", points: [
+    "Built responsive web apps in HTML, CSS and JavaScript with backend frameworks, from interface to database.",
+    "Turned UI designs into accessible applications that work across browsers and follow SEO best practice.",
+    "Worked directly with clients on feature updates and longer-term improvements tied to their business goals.",
+  ] },
+  { period: "2022 — 2024", role: "Software Engineer", company: "Vivvaa Solutions", url: "https://vivvaa.com.ng", text: "A Lagos software agency building websites, mobile apps and financial products for clients.", points: [
+    "Built and maintained Django and Node.js REST APIs for authentication, scan-to-pay, inventory and point-of-sale integrations.",
+    "Cut page load times by 30% by tuning database queries, backend performance and frontend delivery.",
+    "Shipped financial applications with product, design, frontend, mobile and QA teams in Agile sprints, with tests and access control for high-volume transactions.",
+  ] },
+] as { period: string; role: string; company: string; text: string; points?: string[]; url?: string; todo?: boolean }[];
 
 export const education = [
-  { name: "University of Nigeria, Nsukka", text: "B.Eng. Electronic Engineering · 2018" },
-  { name: "ALX Software Engineering", text: "C and memory, Python, Linux, system engineering and DevOps" },
-  { name: "PLP Academy (Power Learn Project)", text: "Full-stack software development" },
+  { name: "University of Nigeria, Nsukka", text: "B.Eng. Electronic Engineering · 2022" },
+  { name: "ALX", text: "Software Engineering Program · 2022 — 2023" },
+  { name: "3MTT (3 Million Technical Talent)", text: "Software Development · 2024" },
+  { name: "PLP Academy (Power Learn Project)", text: "MERN Stack and Python Engineering · 2025" },
 ];
 
-// What I do in each area, said plainly, with the tools as the evidence. `marks` are the logos shown on the card.
-export const capabilities: { title: string; text: string; marks: string[]; tools: string[] }[] = [
-  { title: "Backend and APIs", text: "Typed APIs with clear contracts, validated at the edge of the system and safe to call twice.", marks: ["TypeScript", "Go", "Node.js", "Hono"], tools: ["TypeScript", "Go", "Node.js", "Hono", "Express", "REST", "OpenAPI", "Zod", "OAuth 2.0", "Webhooks"] },
-  { title: "Data", text: "Schemas, migrations and queries that keep data true, and every user to their own rows.", marks: ["PostgreSQL", "Redis", "Drizzle", "Supabase"], tools: ["PostgreSQL", "Drizzle ORM", "Redis", "MySQL", "MongoDB", "Supabase", "Neon", "SQL"] },
-  { title: "Background work", text: "Slow and scheduled work moved off the request, retried safely and run exactly once.", marks: ["Cloudflare", "Redis", "Node.js"], tools: ["Cloudflare Queues", "BullMQ", "Cron jobs", "Outbox pattern", "Idempotent jobs"] },
-  { title: "Cloud and infrastructure", text: "The same code deployed to the edge or to containers, with the platform chosen per service.", marks: ["Cloudflare Workers", "Docker", "Kubernetes", "Linux"], tools: ["Cloudflare Workers", "R2", "Hyperdrive", "Docker", "Kubernetes", "Linux", "Bash"] },
-  { title: "Delivery and reliability", text: "Tests on every change, deploys that can be undone in a minute, and errors seen before users report them.", marks: ["GitHub Actions", "Vitest", "Sentry"], tools: ["Git", "GitHub Actions", "Wrangler", "Vitest", "Playwright", "Contract tests", "Sentry", "Structured logs", "Health checks"] },
-  { title: "Frontend and product", text: "Interfaces built in React, fast and accessible on any screen, with a say in how they look and feel.", marks: ["React", "Next.js", "Tailwind CSS"], tools: ["React", "Next.js", "Vue", "Vite", "Tailwind CSS", "shadcn/ui", "JavaScript"] },
-  { title: "Security and integrations", text: "Sign-in that cannot be forged, secrets kept encrypted, and third parties connected with care.", marks: ["Cloudflare", "Gmail"], tools: ["Sessions and CSRF", "Rate limiting", "Cloudflare Turnstile", "AES-GCM", "SSRF protection", "Content-Security-Policy", "Paystack", "Gmail API", "Microsoft Graph", "IMAP / SMTP"] },
+export const capabilities: { title: string; tools: string[] }[] = [
+  { title: "Languages", tools: ["TypeScript", "JavaScript", "Python", "SQL", "Go"] },
+  { title: "Backend", tools: ["Node.js", "Hono", "Express", "REST", "OpenAPI", "Zod", "OAuth 2.0", "Webhooks", "NestJS", "Django"] },
+  { title: "Data", tools: ["PostgreSQL", "Drizzle", "Redis", "MongoDB", "Prisma", "MySQL", "Supabase", "Neon", "Row-level security"] },
+  { title: "Async and real-time", tools: ["Cloudflare Queues", "BullMQ", "Durable Objects", "Server-Sent Events", "Cron jobs"] },
+  { title: "Cloud", tools: ["Cloudflare Workers", "R2", "Hyperdrive", "Docker", "Vercel", "AWS", "DigitalOcean", "Kubernetes"] },
+  { title: "Delivery", tools: ["Vitest", "Playwright", "Contract tests", "Load tests", "Mutation tests", "GitHub Actions", "CI/CD", "Sentry", "SLOs and runbooks"] },
+  { title: "Security", tools: ["Sessions and CSRF", "Argon2", "Role-based access", "Rate limiting", "Cloudflare Turnstile", "SSRF protection", "Content-Security-Policy", "HMAC-signed webhooks", "AES-GCM"] },
+  { title: "Integrations", tools: ["Paystack", "Resend", "Gmail API", "Microsoft Graph", "IMAP and SMTP", "Slack", "Discord", "Telegram"] },
+  { title: "Frontend", tools: ["React", "Next.js", "Tailwind CSS", "WCAG 2.2", "Design tokens", "Vue"] },
+  { title: "Architecture", tools: ["Outbox pattern", "Idempotent jobs", "Distributed locks", "Double-entry ledgers", "Hash-chained audit logs"] },
 ];
 
-// the CV lists the same tools, one line per area
+export const shownHere = new Set([
+  "TypeScript", "JavaScript", "Python", "SQL",
+  "Node.js", "Hono", "Express", "REST", "OpenAPI", "Zod", "OAuth 2.0", "Webhooks",
+  "PostgreSQL", "Drizzle", "Redis", "MongoDB",
+  "Cloudflare Queues", "BullMQ", "Durable Objects", "Server-Sent Events", "Cron jobs",
+  "Cloudflare Workers", "R2", "Hyperdrive", "Docker", "Vercel",
+  "Vitest", "Playwright", "Contract tests", "Load tests", "Mutation tests",
+  "Sessions and CSRF", "Argon2", "Role-based access", "Rate limiting", "Cloudflare Turnstile", "SSRF protection", "Content-Security-Policy", "HMAC-signed webhooks",
+  "Paystack", "Resend", "Gmail API", "Microsoft Graph", "IMAP and SMTP", "Slack", "Discord", "Telegram",
+  "React", "Next.js", "Tailwind CSS", "WCAG 2.2", "Design tokens",
+  "Outbox pattern", "Idempotent jobs", "Distributed locks", "Double-entry ledgers", "Hash-chained audit logs",
+]);
+
 export const toolbox: [string, string[]][] = capabilities.map((c) => [c.title, c.tools]);

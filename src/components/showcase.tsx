@@ -1,0 +1,127 @@
+/** Real screens of the live products, in quiet frames. Shared by the home page and the case pages. */
+
+/** One screenshot, sharp on every screen: 1x and 2x. */
+export function Img({ src, alt, w, h, eager = false }: { src: string; alt: string; w: number; h: number; eager?: boolean }) {
+  return (
+    <img
+      src={`${src}.webp`}
+      srcSet={`${src}.webp 1x, ${src}@2x.webp 2x`}
+      width={w}
+      height={h}
+      alt={alt}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      className="block h-auto w-full"
+    />
+  );
+}
+
+export type ShotSet = { light: string; dark?: string; w: number; h: number };
+export type Screens = { desk: ShotSet; phone?: ShotSet; alt: string; label?: string };
+
+/** A light screenshot and, when the product has one, its dark twin; the page's theme picks which shows. */
+function Themed({ set, alt, eager }: { set: ShotSet; alt: string; eager?: boolean }) {
+  return (
+    <>
+      <div className={set.dark ? "only-light" : ""}>
+        <Img src={set.light} alt={alt} w={set.w} h={set.h} eager={eager} />
+      </div>
+      {set.dark && (
+        <div className="only-dark">
+          <Img src={set.dark} alt={alt} w={set.w} h={set.h} eager={eager} />
+        </div>
+      )}
+    </>
+  );
+}
+
+const host = (url?: string) => (url ? url.replace(/^https?:\/\//, "").replace(/\/$/, "") : "");
+
+/** A product in a browser frame, with its phone screen beside it when there is one. */
+export function Showcase({ url, screens, eager = false }: { url?: string; screens: Screens; eager?: boolean }) {
+  return (
+    <div className="showcase">
+      <div className="frame">
+        <div className="frame-bar" aria-hidden>
+          <span />
+          <span />
+          <span />
+          <em>{screens.label ?? host(url)}</em>
+        </div>
+        <Themed set={screens.desk} alt={screens.alt} eager={eager} />
+      </div>
+      {screens.phone && (
+        <div className="phone-frame" aria-hidden>
+          <Themed set={screens.phone} alt="" />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Several products, one after another in the same frame, slowly. Without motion, the first one stays. */
+export function Crossfade({ items }: { items: { url?: string; screens: Screens }[] }) {
+  return (
+    <div className="crossfade" style={{ ["--n" as string]: items.length }}>
+      {items.map((it, i) => (
+        <div key={it.screens.desk.light} className="crossfade-item" style={{ ["--i" as string]: i }} aria-hidden={i > 0}>
+          <Showcase url={it.url} screens={it.screens} eager={i === 0} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const S = "/img/shots/";
+const DESK = { w: 800, h: 500 };
+const PHONE = { w: 280, h: 606 };
+
+/** Which screens show each product. Every one is a real screen of the live product. */
+export const SCREENS: Record<string, Screens> = {
+  ajo: {
+    desk: { light: `${S}ajo-home-light`, dark: `${S}ajo-home-dark`, ...DESK },
+    phone: { light: `${S}ajo-chat-light-phone`, dark: `${S}ajo-chat-dark-phone`, ...PHONE },
+    alt: "Ajo's home screen: what you have paid this year, your next pot and what's coming up",
+  },
+  kyrier: {
+    desk: { light: "/img/kyrier-inbox", dark: "/img/kyrier-inbox-dark", w: 1418, h: 855 },
+    alt: "Kyrier Mail: one inbox for Gmail, Outlook, Yahoo, Zoho and any IMAP account",
+    label: "Kyrier Mail",
+  },
+  beacon: {
+    desk: { light: `${S}beacon`, ...DESK },
+    phone: { light: `${S}beacon-phone`, ...PHONE },
+    alt: "Beacon's home page: live checks from three regions",
+  },
+  enuona: {
+    desk: { light: `${S}enuona`, ...DESK },
+    phone: { light: `${S}enuona-phone`, ...PHONE },
+    alt: "Enuona's estate dashboard: today's visitors, alarms and dues",
+  },
+  "world-book": {
+    desk: { light: "/img/worldbook-window", w: 1440, h: 866 },
+    alt: "The World Book reader: 631 pages with every link drawn",
+    label: "The World Book reader",
+  },
+  fransunisoft: { desk: { light: `${S}fransunisoft`, ...DESK }, alt: "Fransunisoft's home page" },
+  movieverse: {
+    desk: { light: `${S}movieverse`, ...DESK },
+    phone: { light: `${S}movieverse-phone`, ...PHONE },
+    alt: "MovieVerse: what's trending, with trailers",
+  },
+  hospital: {
+    desk: { light: `${S}hospital`, ...DESK },
+    phone: { light: `${S}hospital-phone`, ...PHONE },
+    alt: "The hospital system's home page",
+  },
+};
+
+/** More screens for a case page, each with what it shows. */
+export const GALLERY: Record<string, { set: ShotSet; caption: string }[]> = {
+  ajo: [
+    { set: { light: `${S}ajo-chat-light`, dark: `${S}ajo-chat-dark`, ...DESK }, caption: "The circle's chat: everyone, or privately with anyone" },
+    { set: { light: `${S}ajo-pay-light`, dark: `${S}ajo-pay-dark`, ...DESK }, caption: "Paying: three ways, and Paystack opens inside Ajo" },
+    { set: { light: `${S}ajo-circle-light`, dark: `${S}ajo-circle-dark`, ...DESK }, caption: "A circle: who has paid, and who receives the pot" },
+    { set: { light: `${S}ajo-coming-light`, dark: `${S}ajo-coming-dark`, ...DESK }, caption: "What's coming: the next 30 days in two figures" },
+  ],
+};

@@ -1,108 +1,245 @@
 import { Link, useParams } from "react-router";
 import { projects } from "../data";
-import { OneShape, OutLink, PayTwice } from "../components/proofs";
-import { Arrow, Container, Label, Status } from "../components/ui";
-import { KyrierArchitecture, ProjectVisual } from "../components/visuals";
+import { OneShape, OutLink, PayTwice, SealCheck } from "../components/proofs";
+import { GALLERY, Img, SCREENS, Showcase } from "../components/showcase";
+import { Arrow, Container } from "../components/ui";
+import { KyrierArchitecture, Layers, MacWindow, ProjectVisual, architecture } from "../components/visuals";
 import NotFound from "./NotFound";
 
+/** A case page: what it is, real screens, the numbers, how it works, how it's built, the hard parts. */
 export default function Project() {
   const { slug } = useParams();
   const i = projects.findIndex((p) => p.slug === slug);
   if (i < 0) return <NotFound />;
   const p = projects[i];
   const next = projects[(i + 1) % projects.length];
+  const screens = SCREENS[p.slug];
+  const gallery = GALLERY[p.slug];
+  const status = p.status === "Live" ? "live" : p.status === "At work" ? "work" : "soon";
 
   return (
     <>
-      <section className="pt-[84px] pb-8 md:pt-[104px] md:pb-12">
+      <section className="case-hero">
         <Container>
-          <Link to="/#work" className="nudge inline-flex items-center gap-2 text-[14px]"><Arrow className="rotate-180" /> All work</Link>
-          <h1 className="display hero-title mt-7 md:mt-9">{p.name}</h1>
-          <div className="mt-5 grid gap-7 md:mt-7 md:grid-cols-12 md:gap-6">
-            <p className="lede md:col-span-7">{p.summary}</p>
-            <dl className="rows text-[14px] md:col-span-4 md:col-start-9">
-              <div className="grid grid-cols-[4.5rem_1fr] gap-3 py-2.5"><dt className="text-muted">Role</dt><dd>{p.role}</dd></div>
-              {/^\d{4}$/.test(p.year) && <div className="grid grid-cols-[4.5rem_1fr] gap-3 py-2.5"><dt className="text-muted">Year</dt><dd>{p.year}</dd></div>}
-              <div className="grid grid-cols-[4.5rem_1fr] gap-3 py-2.5"><dt className="text-muted">Status</dt><dd><Status value={p.status} /></dd></div>
-              {p.url && <div className="grid grid-cols-[4.5rem_1fr] gap-3 py-2.5"><dt className="text-muted">Open</dt><dd><a href={p.url} target="_blank" rel="noopener" className="tlink [overflow-wrap:anywhere]">{p.url.replace("https://", "")}</a></dd></div>}
+          <Link to="/#work" className="case-back">
+            <Arrow className="rotate-180" /> All work
+          </Link>
+          <div className="case-hero-grid">
+            <div>
+              <div className="work-meta">
+                <span className={`status ${status}`}>
+                  <span aria-hidden />
+                  {p.status}
+                </span>
+                {/^\d{4}$/.test(p.year) && <span>{p.year}</span>}
+              </div>
+              <h1 className="case-title">{p.name}</h1>
+              <p className="case-lede">{p.summary}</p>
+              {p.url && (
+                <div className="work-actions">
+                  <OutLink href={p.slug === "ajo" ? `${p.url}/demo` : p.url} className="btn">
+                    {p.slug === "ajo" ? "Try the demo" : p.slug === "kyrier" ? "Visit Kyrier" : `Open ${p.name}`}
+                  </OutLink>
+                  {p.slug === "ajo" && (
+                    <OutLink href={p.url} className="btn btn-line">
+                      Open Ajo
+                    </OutLink>
+                  )}
+                </div>
+              )}
+            </div>
+            <dl className="glance">
+              <div>
+                <dt>Role</dt>
+                <dd>{p.role}</dd>
+              </div>
+              {/^\d{4}$/.test(p.year) && (
+                <div>
+                  <dt>Year</dt>
+                  <dd>{p.year}</dd>
+                </div>
+              )}
+              {p.url && (
+                <div>
+                  <dt>Website</dt>
+                  <dd>
+                    <a href={p.url} target="_blank" rel="noopener" className="tlink [overflow-wrap:anywhere]">
+                      {p.url.replace("https://", "")}
+                    </a>
+                  </dd>
+                </div>
+              )}
+              <div>
+                <dt>Built with</dt>
+                <dd className="glance-stack">
+                  {p.stack.map((s) => (
+                    <span key={s}>{s}</span>
+                  ))}
+                </dd>
+              </div>
             </dl>
           </div>
         </Container>
       </section>
 
-      <Container>
-        <ProjectVisual p={p} />
-        {p.status === "In progress" && <p className="eyebrow mt-4">A product screen drawn in code while the build is in progress.</p>}
-      </Container>
-
-      {p.slug === "ajo" && (
-        <section className="pt-12 md:pt-16"><Container><PayTwice level={2} /></Container></section>
-      )}
-      {p.slug === "world-book" && (
-        <section className="pt-12 md:pt-16">
-          <Container>
-            <div className="md:max-w-[58%]">
-              <h2 className="display title">Not one pixel moved.</h2>
-              <p className="lede mt-4">With its links on and off, not one pixel differs, and the same is true of all 631 pages.</p>
-              <div className="mt-6"><Link to="/writing/how-i-built-the-world-book" className="btn btn-line w-full sm:w-auto">How I built it <Arrow /></Link></div>
+      <section className="case-block">
+        <Container>
+          {screens ? <Showcase url={p.url} screens={screens} eager /> : <ProjectVisual p={p} />}
+          {p.status === "In progress" && (
+            <p className="case-note">A working prototype on sample data. The services behind it are being built next.</p>
+          )}
+          {gallery && (
+            <div className="gallery">
+              {gallery.map((g) => (
+                <figure key={g.set.light}>
+                  <div className="gallery-frame">
+                    <div className={g.set.dark ? "only-light" : ""}>
+                      <Img src={g.set.light} alt={g.caption} w={g.set.w} h={g.set.h} />
+                    </div>
+                    {g.set.dark && (
+                      <div className="only-dark">
+                        <Img src={g.set.dark} alt={g.caption} w={g.set.w} h={g.set.h} />
+                      </div>
+                    )}
+                  </div>
+                  <figcaption>{g.caption}</figcaption>
+                </figure>
+              ))}
             </div>
-          </Container>
-        </section>
-      )}
-      {p.slug === "kyrier" && (
-        <section className="pt-12 md:pt-16">
-          <Container>
-            <h2 className="display title">Five providers, one shape.</h2>
-            <p className="lede mt-4 max-w-[42em]">The code belongs to my employer and stays private, so this shows the shape of the problem. Formats are from each provider's public documentation, and the one shape and the inbox are illustrations, not Kyrier's code.</p>
-            <div className="mt-7 md:mt-9"><OneShape /></div>
-          </Container>
-        </section>
-      )}
+          )}
+        </Container>
+      </section>
 
       {p.results && (
-        <section className="pt-12 md:pt-16">
+        <section className="case-block">
           <Container>
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 lg:grid-cols-4">
+            <dl className="case-results">
               {p.results.map(([n, label]) => (
-                <div key={label}><dd className="big-number">{n}</dd><dt className="mt-2 max-w-[24ch] text-[14px] leading-snug text-fg-2">{label}</dt></div>
+                <div key={label}>
+                  <dt>{n}</dt>
+                  <dd>{label}</dd>
+                </div>
               ))}
             </dl>
           </Container>
         </section>
       )}
 
-      <section className="pt-12 md:pt-16">
+      <section className="case-block">
         <Container>
-          <h2 className="display title">{p.builtTitle}</h2>
-          <ol className="rows mt-7 md:mt-9">
+          <h2 className="case-h2">{p.builtTitle}</h2>
+          <ul className="case-cards">
             {p.built.map((b) => (
-              <li key={b.title} className="grid gap-2 py-5 md:grid-cols-12 md:gap-6">
-                <h3 className="display sub md:col-span-5">{b.title}</h3>
-                <p className="max-w-[62ch] text-fg-2 md:col-span-7">{b.text}</p>
+              <li key={b.title}>
+                <h3>{b.title}</h3>
+                <p>{b.text}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </Container>
       </section>
 
-      {p.slug === "kyrier" && (
-        <section className="pt-12 md:pt-16">
+      {p.slug === "ajo" && (
+        <section className="case-block">
           <Container>
-            <h2 className="display title">How the parts fit</h2>
-            <div className="panel mt-7 overflow-x-auto bg-white p-5 md:mt-9 md:p-10"><KyrierArchitecture /></div>
+            <h2 className="case-h2">Try it yourself</h2>
+            <p className="case-sub">The pot can only go out once, however many times the payout is asked for at the same moment.</p>
+            <div className="mt-6">
+              <PayTwice level={3} />
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {p.slug === "beacon" && (
+        <section className="case-block">
+          <Container>
+            <h2 className="case-h2">Try it yourself</h2>
+            <p className="case-sub">Every status entry is sealed to the one before it. Change a word and the check fails.</p>
+            <div className="mt-6">
+              <SealCheck level={3} />
+            </div>
+            <h2 className="case-h2 mt-16">The first minute, played back</h2>
+            <p className="case-sub">
+              Any incident can be replayed from Beacon's log: each region's failed check in order, the confirmation, the page
+              to whoever is on call, their answer, and the note to customers.
+            </p>
+            <div className="mt-6">
+              <MacWindow
+                reveal
+                src="/img/beacon-replay.webp"
+                w={1600}
+                h={1000}
+                title="Beacon · Replay"
+                status="Answered in 21 seconds"
+                alt="Beacon replaying an incident across Paris and Atlanta."
+              />
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {p.slug === "world-book" && (
+        <section className="case-block">
+          <Container>
+            <div className="case-callout">
+              <h2 className="case-h2">Not one pixel moved</h2>
+              <p className="case-sub">
+                With all 1,846 links added, every one of the 631 pages still matches the original, pixel for pixel.
+              </p>
+              <Link to="/writing/how-i-built-the-world-book" className="btn mt-5">
+                How I built it <Arrow />
+              </Link>
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {p.slug === "kyrier" && (
+        <section className="case-block">
+          <Container>
+            <h2 className="case-h2">Five providers, one shape</h2>
+            <p className="case-sub">
+              The code belongs to Yuniq Technologies and stays private. This shows the idea with the providers' public
+              formats: each one's message becomes the same shape inside Kyrier.
+            </p>
+            <div className="mt-6">
+              <OneShape />
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {(architecture[p.slug] || p.slug === "kyrier") && (
+        <section className="case-block">
+          <Container>
+            <h2 className="case-h2">How it's built</h2>
+            {architecture[p.slug] && (
+              <>
+                <div className="case-panel">
+                  <Layers slug={p.slug} />
+                </div>
+                <p className="case-note">{architecture[p.slug].note}</p>
+              </>
+            )}
+            {p.slug === "kyrier" && (
+              <div className="case-panel overflow-x-auto">
+                <KyrierArchitecture />
+              </div>
+            )}
           </Container>
         </section>
       )}
 
       {p.hard.length > 0 && (
-        <section className="pt-12 md:pt-16">
+        <section className="case-block">
           <Container>
-            <h2 className="display title">What was hard</h2>
-            <ul className="rows mt-7 md:mt-9">
+            <h2 className="case-h2">The hard parts</h2>
+            <ul className="case-cards">
               {p.hard.map((h) => (
-                <li key={h.title} className="grid gap-2 py-5 md:grid-cols-12 md:gap-6">
-                  <h3 className="display sub md:col-span-5">{h.title}</h3>
-                  <p className="max-w-[62ch] text-fg-2 md:col-span-7">{h.text}</p>
+                <li key={h.title}>
+                  <h3>{h.title}</h3>
+                  <p>{h.text}</p>
                 </li>
               ))}
             </ul>
@@ -110,24 +247,23 @@ export default function Project() {
         </section>
       )}
 
-      <section className="pt-9 md:pt-12">
-        <Container className="grid gap-6 md:grid-cols-12">
-          <p className="text-[14px] leading-[1.6] text-muted md:col-span-5">{p.stack.join(" · ")}</p>
-          {p.note && <p className="max-w-[62ch] border-l-2 border-fg pl-4 text-fg-2 md:col-span-7">{p.note}</p>}
-        </Container>
-        {p.url && (
-          <Container className="mt-7 grid gap-3 sm:flex">
-            <OutLink href={p.url} className="btn">{p.slug === "ajo" ? "Visit Ajo" : p.slug === "kyrier" ? "Visit Kyrier" : "Open it"}</OutLink>
-            {p.slug === "ajo" && <OutLink href={`${p.url}/demo`} className="btn btn-line">Open the live demo</OutLink>}
+      {p.note && (
+        <section className="case-block">
+          <Container>
+            <p className="case-callout text-[14.5px] text-fg-2">{p.note}</p>
           </Container>
-        )}
-      </section>
+        </section>
+      )}
 
-      <section className="mt-12 md:mt-16">
+      <section className="case-block pb-20">
         <Container>
-          <Link to={`/work/${next.slug}`} className="group flex items-end justify-between gap-6 border-t border-line py-8 md:py-10">
-            <span className="min-w-0"><Label>Next</Label><span className="display title mt-2 block">{next.name}</span></span>
-            <span className="nudge mb-2"><Arrow className="size-5!" /></span>
+          <Link to={`/work/${next.slug}`} className="case-next">
+            <span className="min-w-0">
+              <span className="text-[13px] text-muted">Next project</span>
+              <span className="case-next-name">{next.name}</span>
+              <span className="mt-1 block text-[14px] text-fg-2">{next.line}</span>
+            </span>
+            <Arrow className="size-5! shrink-0" />
           </Link>
         </Container>
       </section>

@@ -1,15 +1,11 @@
-// Every link in The World Book, drawn from the book's own PDF (src/book-graph.json), the way a technical drawing would:
-// 631 pages along a hairline, each link a fine ink arc from the page it sits on to the page it opens. Forward links rise
-// above the line, back links fall below. Along the bottom, a mark where each of the book's 26 parts begins.
-// Point at (or tap) a page and only its own links stay drawn. Loaded only when the section is close.
+// Every link in The World Book (1,846 arcs across 631 pages), drawn from src/book-graph.json.
+// Theme-reactive: adapts ink, axis, and highlight accents cleanly between Light and Dark themes.
 
 type Graph = { pages: number; links: number[]; parts: [string, number][] };
 type Later = (el: Element, arm: () => void, play: () => void, margin?: string) => void;
 
-const INK = "11 11 11";
-const ACCENT = "#b3471f";
-const PAD = 2;
-const AXIS = 26; // room at the bottom for the part marks
+const PAD = 4;
+const AXIS = 26;
 
 export async function mount(fig: HTMLElement, still: boolean, later: Later) {
   const g = (await import("./book-graph.json")).default as unknown as Graph;
@@ -31,9 +27,13 @@ export async function mount(fig: HTMLElement, still: boolean, later: Later) {
     for (let i = 0; i < g.parts.length; i++) if (g.parts[i][1] <= p) k = i;
     return k;
   };
-  // "World 22 · The Git World" is marked 22; "T · The Tools" is marked T
   const code = (title: string) => title.split("·")[0].replace("World", "").trim();
   fig.dataset.links = String(n);
+
+  const isDark = () => document.documentElement.dataset.theme === "dark";
+  const inkRgb = () => (isDark() ? "226 232 240" : "15 23 42");
+  const accent = () => (isDark() ? "#ff784f" : "#c9320f");
+  const tickLabel = () => (isDark() ? "#94a3b8" : "#64748b");
 
   let W = 0;
   let H = 0;
@@ -52,7 +52,6 @@ export async function mount(fig: HTMLElement, still: boolean, later: Later) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
 
-  // one link: it leaves its page straight up (or down) and lands straight on the page it opens; the farther, the higher
   const arc = (i: number) => {
     const a = from(i);
     const z = to(i);
@@ -71,17 +70,18 @@ export async function mount(fig: HTMLElement, still: boolean, later: Later) {
     ctx.stroke();
   };
 
-  // the hairline the pages sit on, and below the drawing the marks where each part begins
   const frameLines = () => {
     const b = mid();
+    const ink = inkRgb();
+    const acc = accent();
     ctx.lineWidth = 1;
-    ctx.strokeStyle = "rgb(11 11 11 / 0.28)";
+    ctx.strokeStyle = `rgb(${ink} / 0.28)`;
     ctx.beginPath();
     ctx.moveTo(x(0) - 1, b);
     ctx.lineTo(x(g.pages - 1) + 1, b);
     ctx.stroke();
     const axis = H - AXIS + 6.5;
-    ctx.strokeStyle = "rgb(11 11 11 / 0.18)";
+    ctx.strokeStyle = `rgb(${ink} / 0.18)`;
     ctx.beginPath();
     ctx.moveTo(x(0) - 1, axis);
     ctx.lineTo(x(g.pages - 1) + 1, axis);
@@ -93,38 +93,38 @@ export async function mount(fig: HTMLElement, still: boolean, later: Later) {
     g.parts.forEach(([title, start], k) => {
       const px = Math.round(x(start) - (W - 2 * PAD) / g.pages / 2) + 0.5;
       const on = hot >= 0 && partOf(hot) === k;
-      ctx.strokeStyle = on ? ACCENT : "rgb(11 11 11 / 0.4)";
+      ctx.strokeStyle = on ? acc : `rgb(${ink} / 0.38)`;
       ctx.beginPath();
       ctx.moveTo(px, axis);
       ctx.lineTo(px, axis + 4);
       ctx.stroke();
       const text = code(title);
       const w = ctx.measureText(text).width;
-      // a mark too close to the last one keeps its tick but not its label, so nothing ever overlaps
       if (on || px - w / 2 > last + 6) {
-        ctx.fillStyle = on ? ACCENT : "#7a7a76";
+        ctx.fillStyle = on ? acc : tickLabel();
         ctx.fillText(text, Math.max(w / 2, Math.min(W - w / 2, px)), axis + 7);
         if (!on) last = px + w / 2;
       }
     });
     if (hot >= 0) {
-      ctx.fillStyle = ACCENT;
+      ctx.fillStyle = acc;
       ctx.fillRect(Math.round(x(hot)) - 1, b - 7, 2, 14);
     }
   };
 
-  const quiet = () => `rgb(${INK} / ${W < 640 ? 0.028 : 0.045})`;
+  const quiet = () => `rgb(${inkRgb()} / ${W < 640 ? 0.038 : 0.058})`;
   const paint = () => {
+    const ink = inkRgb();
     ctx.clearRect(0, 0, W, H);
     ctx.lineWidth = 1;
-    ctx.strokeStyle = hot >= 0 ? `rgb(${INK} / 0.018)` : quiet();
+    ctx.strokeStyle = hot >= 0 ? `rgb(${ink} / 0.022)` : quiet();
     const lit: number[] = [];
     for (const i of order) {
       if (hot >= 0 && (from(i) === hot || to(i) === hot)) lit.push(i);
       else arc(i);
     }
-    ctx.lineWidth = 1.25;
-    ctx.strokeStyle = `rgb(${INK} / 0.88)`;
+    ctx.lineWidth = 1.3;
+    ctx.strokeStyle = accent();
     for (const i of lit) arc(i);
     frameLines();
   };
@@ -154,7 +154,6 @@ export async function mount(fig: HTMLElement, still: boolean, later: Later) {
       });
   };
 
-  // the first time it's reached, the links are laid down through the book, first page to last, in about a second
   const finish = () => {
     if (running) cancelAnimationFrame(running);
     running = 0;
@@ -180,7 +179,6 @@ export async function mount(fig: HTMLElement, still: boolean, later: Later) {
   const pick = (e: PointerEvent) => {
     const r = canvas.getBoundingClientRect();
     const p = Math.max(0, Math.min(g.pages - 1, Math.floor(((e.clientX - r.left - PAD) / (r.width - 2 * PAD)) * g.pages)));
-    // many pages carry no links of their own: settle on the nearest page that does, a few pages either way
     for (let d = 0; d <= 4; d++) for (const q of [p - d, p + d]) if (q >= 0 && q < g.pages && outs[q] + ins[q] > 0) return q;
     return p;
   };
@@ -190,6 +188,10 @@ export async function mount(fig: HTMLElement, still: boolean, later: Later) {
   canvas.addEventListener("pointerdown", (e) => set(pick(e)));
   canvas.addEventListener("pointerleave", (e) => {
     if (e.pointerType === "mouse") set(-1);
+  });
+  window.addEventListener("portfolio:theme", () => {
+    if (running) finish();
+    else paint();
   });
 
   size();

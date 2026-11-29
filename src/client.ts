@@ -1,6 +1,5 @@
 // The only script every visitor runs. React rendered each page at build time and the motion is CSS,
-// so this is just the parts that respond: the top bar, the phone menu, the clock, copying the address, and the things you can test.
-// With a mouse the wheel glides; everything else answers what the visitor does, or plays once when they reach it.
+// so this handles live interactions: theme switching, sliding nav, mobile drawer, WAT clock, clipboard, and the browser invariant labs.
 import "./index.css";
 
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s);
@@ -8,15 +7,30 @@ const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = docum
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const withMouse = matchMedia("(pointer: fine) and (min-width: 1000px)").matches && !still;
 
-// Below the fold when the page opens? Then it waits, and plays once when it's reached. The browser's own first layout
-// decides which (an IntersectionObserver), so nothing here forces an extra layout of the page while it loads.
+// Theme engine: syncs button aria-pressed and switches Light <-> Dark cleanly without page reload.
+const themeButtons = $$<HTMLButtonElement>("[data-theme-toggle]");
+const syncThemeButtons = () => {
+  const dark = document.documentElement.dataset.theme === "dark";
+  for (const b of themeButtons) b.setAttribute("aria-pressed", String(dark));
+};
+syncThemeButtons();
+for (const b of themeButtons) {
+  b.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("portfolio-theme", next);
+    } catch {}
+    syncThemeButtons();
+    window.dispatchEvent(new CustomEvent("portfolio:theme", { detail: next }));
+  });
+}
+
 const later = (el: Element, arm: () => void, play: () => void, margin = "0px 0px -20% 0px") => {
   if (still) return;
   const first = new IntersectionObserver((es) => {
     first.disconnect();
     const r = es[0].boundingClientRect;
-    // on screen, above it, or not shown at all on this screen size: it stays exactly as it is.
-    // (A part far down the page has no size yet because it isn't laid out until it's near; that one waits like the rest.)
     if (es[0].isIntersecting) return;
     if (r.width || r.height ? r.bottom <= 0 : !(el.checkVisibility?.() ?? true)) return;
     arm();
@@ -31,8 +45,6 @@ const later = (el: Element, arm: () => void, play: () => void, margin = "0px 0px
   first.observe(el);
 };
 
-// Parts far down the page aren't laid out until they're near (index.css, .part). A jump to a place on the page lays them
-// all out first, in the same moment, so it lands exactly where it should; so does opening the page at a place.
 const whole = () => document.documentElement.classList.add("whole");
 if (location.hash) whole();
 document.addEventListener(
@@ -44,7 +56,7 @@ document.addEventListener(
   { capture: true },
 );
 
-// Lagos time, wherever the visitor is. Lagos is UTC+1 all year, so plain arithmetic is exact.
+// Lagos time (UTC+1 all year).
 const clocks = $$("[data-clock]");
 const two = (n: number) => String(n).padStart(2, "0");
 const tick = () => {
@@ -59,13 +71,12 @@ if (clocks.length) {
 const header = $("[data-header]");
 const hairline = () => header?.toggleAttribute("data-scrolled", scrollY > 8);
 addEventListener("scroll", hairline, { passive: true });
-// reading the scroll position while the page is still loading would force a layout of the whole page, so wait for its first frame
 requestAnimationFrame(() => requestAnimationFrame(hairline));
 
-// The top bar: one mark slides to the part of the page you're in. Phones have no top-bar links, so they measure nothing.
+// Top bar sliding active mark (desktop lg+).
 const mark = $("[data-nav-mark]");
 const items = $$<HTMLAnchorElement>("[data-nav-item]");
-const wide = matchMedia("(min-width: 768px)");
+const wide = matchMedia("(min-width: 1024px)");
 let here: string | null = null;
 const place = (id: string | null, instantly = false) => {
   here = id;
@@ -88,14 +99,14 @@ else if (sections.length) {
     (entries) => {
       for (const e of entries) if (e.isIntersecting) place((e.target as HTMLElement).dataset.navSection || null);
     },
-    { rootMargin: "-40% 0px -55% 0px" },
+    { rootMargin: "-38% 0px -55% 0px" },
   );
   sections.forEach((s) => seen.observe(s));
 }
 if (wide.matches) document.fonts?.ready.then(() => place(here, true));
 wide.addEventListener("change", () => place(here, true));
 
-// The phone menu.
+// Mobile navigation drawer.
 const menu = $("[data-menu]");
 const menuToggle = $<HTMLButtonElement>("[data-menu-toggle]");
 if (menu && menuToggle) {
@@ -121,7 +132,7 @@ if (menu && menuToggle) {
   });
 }
 
-// The first screen: with a mouse, the layers of real work shift a few pixels as the pointer moves, each by its own depth.
+// Subtle pointer parallax on the hero stage.
 const stage = $("[data-stage]");
 if (stage && withMouse) {
   let frame = 0;
@@ -148,7 +159,7 @@ for (const b of $$<HTMLButtonElement>("[data-copy]")) {
   b.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(b.dataset.copy!);
-      b.textContent = "Copied";
+      b.textContent = "Copied to clipboard";
     } catch {
       b.textContent = b.dataset.copy!;
     }
@@ -156,7 +167,7 @@ for (const b of $$<HTMLButtonElement>("[data-copy]")) {
   });
 }
 
-// The live row. It says "up" only when a real check came back saying so; until then it stays honest.
+// Live Edge Health Check (/status via Cloudflare Worker bindings).
 const lives = $$("[data-live]");
 if (lives.length) {
   fetch("/status")
@@ -170,7 +181,7 @@ if (lives.length) {
         dot.toggleAttribute("data-up", up);
       }
     })
-    .catch(() => {}); // no answer: it keeps saying "Check it yourself"
+    .catch(() => {});
 }
 
 const countTo = (el: HTMLElement, from: number, to: number, ms = 950, fmt = (n: number) => n.toLocaleString("en-US")) =>
@@ -190,7 +201,7 @@ const countTo = (el: HTMLElement, from: number, to: number, ms = 950, fmt = (n: 
     requestAnimationFrame(step);
   });
 
-// Try to pay twice. The same rule as Ajo's, small: whoever claims the cycle first pays, and everyone after is refused.
+// Lab 01: Ajo Idempotent Payout Lock (upright verification badge, zero paper rotation).
 for (const box of $$("[data-pay]")) {
   const asked = $("[data-asked]", box)!;
   const paid = $("[data-paid]", box)!;
@@ -204,7 +215,6 @@ for (const box of $$("[data-pay]")) {
   let claimed = false;
   let times = 0;
   let payments = 0;
-  // the book fills in line by line the first time you reach it, and the pool counts up with it
   const paidRows = $$<HTMLTableRowElement>("tbody tr:not([data-pot-row])", box);
   let filling = false;
   let touched = false;
@@ -229,10 +239,10 @@ for (const box of $$("[data-pay]")) {
         setTimeout(() => {
           if (!filling) return;
           r.style.opacity = "";
-          r.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
+          r.animate([{ opacity: 0, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }], { duration: 240, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
           pool.textContent = `₦${((i + 1) * 10_000).toLocaleString("en-US")}`;
           if (i === paidRows.length - 1) filling = false;
-        }, 150 + i * 150),
+        }, 140 + i * 140),
       );
     },
   );
@@ -254,20 +264,18 @@ for (const box of $$("[data-pay]")) {
     said.textContent = text;
     said.toggleAttribute("data-refused", refused);
   };
-  // the pot goes out once: the stamp lands and the new line in the book lights up
   const landed = () => {
     navigator.vibrate?.(18);
     if (still) return;
-    stamp.animate([{ transform: "rotate(-7deg) scale(1.3)", opacity: 0 }, { transform: "rotate(-7deg) scale(1)", opacity: 1 }], { duration: 220, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
-    for (const n of [paid, pool]) n.animate([{ color: "var(--color-ajo-deep)" }, { color: "var(--color-fg)" }], { duration: 900, easing: "ease-out" });
-    for (const td of $$("td", row)) td.animate([{ backgroundColor: "rgb(255 106 61 / 0.22)" }, { backgroundColor: "transparent" }], { duration: 1100, easing: "ease-out" });
+    stamp.animate([{ transform: "scale(0.95)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], { duration: 200, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
+    for (const n of [paid, pool]) n.animate([{ color: "var(--color-live)" }, { color: "var(--color-fg)" }], { duration: 900, easing: "ease-out" });
+    for (const td of $$("td", row)) td.animate([{ backgroundColor: "rgb(16 185 129 / 0.16)" }, { backgroundColor: "transparent" }], { duration: 1100, easing: "ease-out" });
   };
-  // asked again: the stamp holds its ground
   const refused = () => {
     navigator.vibrate?.([8, 40, 8]);
     if (still) return;
     stamp.animate(
-      [-3, 3, -2, 2, 0].map((x) => ({ transform: `rotate(-7deg) translateX(${x}px)` })),
+      [-3, 3, -2, 2, 0].map((x) => ({ transform: `translateX(${x}px)` })),
       { duration: 220, easing: "ease-out" },
     );
   };
@@ -276,7 +284,7 @@ for (const box of $$("[data-pay]")) {
     const first = claim();
     asked.textContent = times.toLocaleString("en-US");
     show();
-    say(first ? "Paid. ₦50,000 went to Blessing, once." : "Refused. This cycle’s pot has already gone.", !first);
+    say(first ? "Paid. ₦50,000 disbursed to Blessing, once." : "Refused. Cycle lock already held — zero duplicate payout.", !first);
     if (first) landed();
     else refused();
   });
@@ -289,9 +297,9 @@ for (const box of $$("[data-pay]")) {
     const got = answers.filter(Boolean).length;
     show();
     if (got) landed();
-    say("Asking 1,000 times at once…", false);
+    say("Dispatching 1,000 concurrent payout claims…", false);
     await countTo(asked, askedBefore, times);
-    say(`1,000 tries. ${payments - before === 1 ? "1 payment" : "0 more payments"}, and ${(1000 - got).toLocaleString("en-US")} refused.`, !got);
+    say(`1,000 concurrent claims → ${payments - before === 1 ? "1 payout executed" : "0 additional payouts"}, ${(1000 - got).toLocaleString("en-US")} deterministically refused.`, !got);
     if (!got) refused();
     many.disabled = false;
   });
@@ -305,22 +313,22 @@ for (const box of $$("[data-pay]")) {
   });
 }
 
-// The links on the page of the book: invisible until asked for, as they are in the book itself.
+// World Book PDF link overlay toggle.
 for (const toggle of $$<HTMLButtonElement>("[data-book-toggle]")) {
-  const page = $("[data-book]")!;
+  const page = $("[data-book]");
+  if (!page) continue;
   const word = $("[data-book-word]", toggle)!;
   const off = word.textContent!;
   let touched = false;
   const set = (on: boolean) => {
     page.dataset.on = String(on);
     toggle.setAttribute("aria-pressed", String(on));
-    word.textContent = on ? "Hide them again" : off;
+    word.textContent = on ? "Hide link regions" : off;
   };
   toggle.addEventListener("click", () => {
     touched = true;
     set(page.dataset.on !== "true");
   });
-  // the first time the page comes into view, its links sweep across it and away again: invisible, but there
   later(
     page,
     () => {},
@@ -333,18 +341,23 @@ for (const toggle of $$<HTMLButtonElement>("[data-book-toggle]")) {
   );
 }
 
-// One shape from many: tabs that behave like tabs, keyboard included. Point at a fact and it lights up on both sides.
+// Lab 03: Kyrier Protocol Normalization Engine.
 for (const box of $$("[data-shape]")) {
   const buttons = $$<HTMLButtonElement>('[role="tab"]', box);
   const mails = $$("[data-mail]", box);
   const inbox = $("[data-inbox]", box);
   let auto = 0;
   let touched = false;
-  // each provider's facts light up on both sides, and its mail lands in the one inbox
   const flash = (i: number) => {
     if (still) return;
     for (const m of $$(`#shape-${i} mark, pre:not([role]) mark`, box))
-      m.animate([{ backgroundColor: "#c8f135", boxShadow: "0 0 0 3px rgb(200 241 53 / 0.45)" }, { backgroundColor: "rgb(200 241 53 / 0.5)", boxShadow: "0 0 0 0 transparent" }], { duration: 900, easing: "ease-out" });
+      m.animate(
+        [
+          { backgroundColor: "var(--mark-hot)", boxShadow: "0 0 0 2px var(--mark-bg)" },
+          { backgroundColor: "var(--mark-bg)", boxShadow: "0 0 0 0 transparent" },
+        ],
+        { duration: 750, easing: "ease-out" },
+      );
   };
   const select = (i: number, focus = false) => {
     buttons.forEach((b, k) => {
@@ -378,7 +391,6 @@ for (const box of $$("[data-shape]")) {
       if (e.key === "ArrowLeft") select((i - 1 + n) % n, true);
     });
   });
-  // the first time it comes into view, it walks through the providers by itself
   if (inbox)
     later(
       box,
@@ -408,7 +420,7 @@ for (const box of $$("[data-shape]")) {
   box.addEventListener("pointerleave", () => delete box.dataset.hot);
 }
 
-// The numbers count up the first time they're reached: 1,846 links, 317 tests.
+// Animated KPI counters on first scroll.
 for (const dd of $$("[data-count]")) {
   const m = /^([\d,]+)(.*)$/.exec(dd.textContent!.trim());
   if (!m) continue;
@@ -418,7 +430,6 @@ for (const dd of $$("[data-count]")) {
   later(dd, () => (dd.textContent = fmt(0)), () => countTo(dd, 0, to, 1000, fmt), "0px 0px -12% 0px");
 }
 
-// Pictures and panels arrive once, quickly, as they're reached. Anything already on screen just stays.
 for (const el of $$("[data-reveal]"))
   later(
     el,
@@ -430,8 +441,6 @@ for (const el of $$("[data-reveal]"))
     "0px 0px -8% 0px",
   );
 
-// With a mouse, the wheel glides. It loads after the page, so it never holds the first paint up.
-// A link to a place on the page glides there too, and the proof it points at greets you when you land.
 if (withMouse) {
   addEventListener("load", async () => {
     const { default: Lenis } = await import("lenis");
@@ -447,10 +456,9 @@ if (withMouse) {
       const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
       const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
       lenis.scrollTo(target.getBoundingClientRect().top + scrollY - pad - margin, {
-        duration: 1.1,
+        duration: 1.05,
         easing: (x: number) => 1 - (1 - x) ** 3,
         onComplete: () => {
-          // parts on the way were laid out as they came near, so the place may have moved a little: settle exactly on it
           const off = target.getBoundingClientRect().top - pad - margin;
           if (Math.abs(off) > 2) lenis.scrollTo(scrollY + off, { duration: 0.35 });
           target.classList.remove("arrive");
@@ -463,8 +471,6 @@ if (withMouse) {
   });
 }
 
-// The World Book's links, all 1,846 of them, drawn from the book's own data. Nothing of it loads or runs
-// until the section is close, so the page opens as fast as it did without it.
 const graph = $("[data-graph]");
 if (graph) {
   const near = new IntersectionObserver(
@@ -476,4 +482,17 @@ if (graph) {
     { rootMargin: "700px 0px 700px 0px" },
   );
   near.observe(graph);
+}
+
+const seal = $("[data-seal]");
+if (seal) {
+  const near = new IntersectionObserver(
+    (es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      near.disconnect();
+      void import("./seal").then((m) => m.mount(seal, still));
+    },
+    { rootMargin: "600px 0px 600px 0px" },
+  );
+  near.observe(seal);
 }
