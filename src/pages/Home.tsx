@@ -291,8 +291,9 @@ export default function Home() {
             {education.map((ed) => {
               const [what, when] = ed.text.split(" · ");
               return (
-                <li key={ed.name} className="cell cell-edu">
+                <li key={ed.name} className="cell cell-job cell-edu">
                   <span className="cell-label">
+                    <OgLogo name={ed.name} />
                     <span>{when}</span>
                   </span>
                   <h3>{what}</h3>

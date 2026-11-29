@@ -1565,8 +1565,9 @@ header { view-transition-name: site-header; }
     gap: 1px;
     overflow: hidden;
     border: 1px solid var(--color-line);
-    border-radius: 14px;
+    border-radius: 18px;
     background: var(--color-line);
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.03), 0 24px 48px -36px rgb(15 23 42 / 0.18);
   }
   .cell {
     position: relative;
@@ -1576,7 +1577,7 @@ header { view-transition-name: site-header; }
     min-width: 0;
     padding: 26px 24px;
     background: var(--color-bg);
-    transition: background-color 160ms;
+    transition: background-color 200ms;
   }
   @media (hover: hover) {
     .cell:hover {
@@ -1589,8 +1590,8 @@ header { view-transition-name: site-header; }
     justify-content: space-between;
     gap: 12px;
     font-family: var(--font-mono);
-    font-size: 11.5px;
-    letter-spacing: 0.04em;
+    font-size: 11px;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
     font-variant-numeric: tabular-nums;
     color: var(--color-muted);
@@ -1631,12 +1632,23 @@ header { view-transition-name: site-header; }
   }
   .cell-job .og-logo,
   .cell-job .og-logo-none {
-    width: 44px;
-    height: 44px;
-    padding: 6px;
-    border: 1px solid var(--color-line);
-    border-radius: 10px;
+    width: 42px;
+    height: 42px;
+    padding: 7px;
+    border: 0;
+    border-radius: 12px;
     background: #fff;
+    box-shadow: 0 0 0 1px rgb(15 23 42 / 0.08), 0 2px 6px -2px rgb(15 23 42 / 0.12);
+  }
+  .cell-edu .og-logo,
+  .cell-edu .og-logo-none {
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+    border-radius: 10px;
+  }
+  .cell-edu .og-logo-none {
+    font-size: 8.5px;
   }
   .cell-job .og-logo-none {
     color: #0b0b0b;
@@ -1685,6 +1697,10 @@ header { view-transition-name: site-header; }
   .cell-edu {
     gap: 8px;
     padding: 22px 20px;
+  }
+  .cell-edu .cell-label {
+    align-items: center;
+    margin-bottom: 4px;
   }
   .cell-edu h3 {
     font-size: 19px;
