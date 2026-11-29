@@ -5,7 +5,8 @@ export function Img({ src, alt, w, h, eager = false }: { src: string; alt: strin
   return (
     <img
       src={`${src}.webp`}
-      srcSet={`${src}.webp 1x, ${src}@2x.webp 2x`}
+      // only the fresh captures have a sharper copy; the older pictures are already large enough
+      srcSet={src.startsWith("/img/shots/") ? `${src}.webp 1x, ${src}-2x.webp 2x` : undefined}
       width={w}
       height={h}
       alt={alt}
