@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { capabilities, education, experience, person, type Project, projects } from "../data";
-import { TechMark } from "../components/icons";
 import { Crossfade, Img, SCREENS, Showcase } from "../components/showcase";
 import { Arrow, Container } from "../components/ui";
 
@@ -10,8 +9,6 @@ const project = (slug: Project["slug"]) => projects.find((p) => p.slug === slug)
 const FEATURED: Project["slug"][] = ["ajo", "kyrier", "beacon", "enuona", "world-book"];
 const MORE: Project["slug"][] = ["fransunisoft", "movieverse", "hospital"];
 
-/** The tools I reach for most, shown with their marks above the skills. */
-const MARKS = ["TypeScript", "Go", "Node.js", "Hono", "React", "Next.js", "Tailwind CSS", "PostgreSQL", "Redis", "Drizzle", "Cloudflare Workers", "Docker", "Kubernetes", "Linux", "GitHub Actions", "Vitest"];
 
 const LOGO: Record<string, string> = {
   Oneway: "oneway.png",
@@ -273,25 +270,17 @@ export default function Home() {
       </section>
 
       {/* ---------- Skills ---------- */}
-      <Section id="capabilities" nav="stack" title="Skills" sub="Backend first, full-stack when the product needs it: from the first screen to the last row in the database.">
-        <ul className="marks">
-          {MARKS.map((t) => (
-            <li key={t}>
-              <TechMark name={t} size={22} />
-              <span>{t}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="rows caps">
+      <Section id="capabilities" nav="stack" title="Skills" sub="What I reach for, grouped by the job it does.">
+        <div className="skills">
           {capabilities.map((c) => (
-            <details key={c.title} className="cap">
-              <summary>
-                <h3>{c.title}</h3>
-                <p>{c.text}</p>
-                <span aria-hidden className="plus" />
-              </summary>
-              <p className="cap-tools">{c.tools.join(" · ")}</p>
-            </details>
+            <div key={c.title} className="skill-group">
+              <h4>{c.title}</h4>
+              <ul>
+                {c.tools.map((tool) => (
+                  <li key={tool}>{tool}</li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
       </Section>

@@ -86,6 +86,7 @@ export const SCREENS: Record<string, Screens> = {
   },
   kyrier: {
     desk: { light: "/img/kyrier-inbox", dark: "/img/kyrier-inbox-dark", w: 1418, h: 855 },
+    phone: { light: `${S}kyrier-site-phone`, ...PHONE },
     alt: "Kyrier Mail: one inbox for Gmail, Outlook, Yahoo, Zoho and any IMAP account",
     label: "Kyrier Mail",
   },
@@ -101,10 +102,15 @@ export const SCREENS: Record<string, Screens> = {
   },
   "world-book": {
     desk: { light: "/img/worldbook-window", w: 1440, h: 866 },
+    phone: { light: `${S}worldbook-phone`, ...PHONE },
     alt: "The World Book reader: 631 pages with every link drawn",
     label: "The World Book reader",
   },
-  fransunisoft: { desk: { light: `${S}fransunisoft`, ...DESK }, alt: "Fransunisoft's home page" },
+  fransunisoft: {
+    desk: { light: `${S}fransunisoft`, ...DESK },
+    phone: { light: `${S}fransunisoft-phone`, ...PHONE },
+    alt: "Fransunisoft's home page",
+  },
   movieverse: {
     desk: { light: `${S}movieverse`, ...DESK },
     phone: { light: `${S}movieverse-phone`, ...PHONE },
