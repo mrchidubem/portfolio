@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { capabilities, daily, education, experience, person, type Project, projects, strengths } from "../data";
-import { AreaIcon, TechMark } from "../components/icons";
+import { capabilities, education, experience, person, type Project, projects } from "../data";
+import { TechMark } from "../components/icons";
 import { Crossfade, Img, SCREENS, Showcase } from "../components/showcase";
 import { Arrow, Container } from "../components/ui";
 
@@ -9,6 +9,9 @@ const project = (slug: Project["slug"]) => projects.find((p) => p.slug === slug)
 
 const FEATURED: Project["slug"][] = ["ajo", "kyrier", "beacon", "enuona", "world-book"];
 const MORE: Project["slug"][] = ["fransunisoft", "movieverse", "hospital"];
+
+/** The tools I reach for most, shown with their marks above the skills. */
+const MARKS = ["TypeScript", "Go", "Node.js", "Hono", "React", "Next.js", "Tailwind CSS", "PostgreSQL", "Redis", "Drizzle", "Cloudflare Workers", "Docker", "Kubernetes", "Linux", "GitHub Actions", "Vitest"];
 
 const LOGO: Record<string, string> = {
   Oneway: "oneway.png",
@@ -57,44 +60,6 @@ function StatusDot({ status }: { status: Project["status"] }) {
   );
 }
 
-/** One skill: what I do, where it can be seen, and the tools behind it on request (client.ts opens them). */
-function Strength({ s }: { s: (typeof strengths)[number] }) {
-  const id = `tools-${s.title.toLowerCase().replace(/[^a-z]+/g, "-")}`;
-  return (
-    <div className="strength">
-      <span className="strength-icon" aria-hidden>
-        <AreaIcon title={s.icon} className="size-[19px]" />
-      </span>
-      <div className="strength-copy">
-        <h3>{s.title}</h3>
-        <p>{s.text}</p>
-      </div>
-      <p className="strength-seen">
-        <span>Seen in</span>
-        {s.seen.map((slug) => (
-          <Link key={slug} to={`/work/${slug}`}>
-            {project(slug).name}
-          </Link>
-        ))}
-      </p>
-      <button type="button" data-toggle className="strength-toggle" aria-expanded="false" aria-controls={id}>
-        <span className="sr-only">The tools for {s.title.toLowerCase()}</span>
-        <span aria-hidden className="strength-plus" />
-      </button>
-      <div id={id} className="strength-tools" hidden>
-        {s.groups.map((g) => {
-          const c = capabilities.find((x) => x.title === g);
-          return c ? (
-            <p key={g}>
-              <span>{g}</span>
-              {c.tools.join(" · ")}
-            </p>
-          ) : null;
-        })}
-      </div>
-    </div>
-  );
-}
 
 export default function Home() {
   return (
@@ -248,32 +213,18 @@ export default function Home() {
       <section id="path" data-nav-section="path" className="sec">
         <Container>
           <header className="sec-head sec-head-row">
-            <div>
-              <h2>Experience</h2>
-              <p>Four years of shipping, from client products to the backend of an email platform.</p>
-            </div>
+            <h2>Experience</h2>
             <a href={person.cv} download className="btn btn-line">
               Download CV <Arrow down />
             </a>
           </header>
-          <ol className="jobs">
+          <ol className="rows xp">
             {experience
               .filter((e) => !e.todo)
               .map((e) => (
-                <li key={e.company} className="job">
-                  <div className="job-side">
-                    <Logo name={e.company} />
-                    <div className="job-when">
-                      {e.period !== "Now" && <span>{e.period}</span>}
-                      {e.current && (
-                        <span className="status work">
-                          <span aria-hidden />
-                          Current
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                  <div className="job-main">
+                <li key={e.company} className="xp-row">
+                  <Logo name={e.company} />
+                  <div className="xp-who">
                     <h3>
                       {e.url ? (
                         <a href={e.url} target="_blank" rel="noopener" className="tlink">
@@ -283,43 +234,23 @@ export default function Home() {
                         e.company
                       )}
                     </h3>
-                    <p className="job-role">{e.role}</p>
-                    <p className="job-text">{e.text}</p>
-                    {e.results && (
-                      <dl className="job-results">
-                        {e.results.map(([n, label]) => (
-                          <div key={label}>
-                            <dt>{n}</dt>
-                            <dd>{label}</dd>
-                          </div>
-                        ))}
-                      </dl>
+                    <p>{e.role}</p>
+                  </div>
+                  <div className="xp-what">
+                    <p>{e.text}</p>
+                    {e.work && (
+                      <Link to={`/work/${e.work}`} className="xp-case">
+                        The {project(e.work as Project["slug"]).name} case study <Arrow />
+                      </Link>
                     )}
-                    {e.highlights && (
-                      <ul className="job-points">
-                        {e.highlights.map((x) => (
-                          <li key={x}>{x}</li>
-                        ))}
-                      </ul>
-                    )}
-                    {(e.tools || e.work) && (
-                      <div className="job-foot">
-                        {e.tools && (
-                          <ul className="job-tools">
-                            {e.tools.map((t) => (
-                              <li key={t}>
-                                <TechMark name={t} size={14} />
-                                {t}
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                        {e.work && (
-                          <Link to={`/work/${e.work}`} className="job-case tlink">
-                            The {project(e.work as Project["slug"]).name} case study <Arrow />
-                          </Link>
-                        )}
-                      </div>
+                  </div>
+                  <div className="xp-when">
+                    {e.period !== "Now" && <span>{e.period}</span>}
+                    {e.current && (
+                      <span className="status work">
+                        <span aria-hidden />
+                        Current
+                      </span>
                     )}
                   </div>
                 </li>
@@ -327,14 +258,14 @@ export default function Home() {
           </ol>
 
           <h3 className="edu-title">Education</h3>
-          <ul className="edu-list">
+          <ul className="rows xp">
             {education.map((e) => (
-              <li key={e.name}>
+              <li key={e.name} className="xp-row edu-row">
                 <Logo name={e.name} small />
-                <div className="min-w-0">
+                <p className="xp-who">
                   <strong>{e.name}</strong>
-                  <span>{e.text}</span>
-                </div>
+                </p>
+                <p className="xp-what">{e.text}</p>
               </li>
             ))}
           </ul>
@@ -342,21 +273,25 @@ export default function Home() {
       </section>
 
       {/* ---------- Skills ---------- */}
-      <Section id="capabilities" nav="stack" title="Skills" sub="Backend first, full-stack when the product needs it. Every skill below can be seen in a live product.">
-        <div className="daily">
-          <h3>Every day</h3>
-          <ul>
-            {daily.map((t) => (
-              <li key={t}>
-                <TechMark name={t} size={22} />
-                <span>{t}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="strengths">
-          {strengths.map((st) => (
-            <Strength key={st.title} s={st} />
+      <Section id="capabilities" nav="stack" title="Skills" sub="Backend first, full-stack when the product needs it: from the first screen to the last row in the database.">
+        <ul className="marks">
+          {MARKS.map((t) => (
+            <li key={t}>
+              <TechMark name={t} size={22} />
+              <span>{t}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="rows caps">
+          {capabilities.map((c) => (
+            <details key={c.title} className="cap">
+              <summary>
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+                <span aria-hidden className="plus" />
+              </summary>
+              <p className="cap-tools">{c.tools.join(" · ")}</p>
+            </details>
           ))}
         </div>
       </Section>

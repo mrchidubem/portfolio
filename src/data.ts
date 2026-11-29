@@ -253,13 +253,6 @@ export const projects: Project[] = [
 export const experience = [
   { period: "Now", current: true, role: "Engineer, remote", company: "Oneway", url: "https://tryoneway.com", text: "Working remotely with Oneway on its AI-powered inventory and self-checkout suite for supermarkets and restaurants." },
   { period: "2026 — Now", current: true, role: "Backend Engineer", company: "Yuniq Technologies", work: "kyrier", text: "Building the backend of Kyrier, an email platform that runs Gmail, Outlook, Yahoo, Zoho and any IMAP or SMTP account from one app.",
-    results: [["24 of 24", "live checks passed when Setup launched"], ["5", "kinds of email provider in one model"], ["2", "runtimes from one codebase"]],
-    highlights: [
-      "Built the Setup service end to end: onboarding and an event pipeline with retries, tested against its OpenAPI contract.",
-      "Built the Mail service: OAuth and password accounts synced and sent through one model, with slow work on queues and every job safe to run twice.",
-      "Hardened sign-in: the OAuth hand-off is tied to the browser that started it, sign-up has bot protection, and sign-out truly ends a session.",
-    ],
-    tools: ["TypeScript", "Hono", "PostgreSQL", "Cloudflare Workers", "Docker", "Vitest"],
     points: [
     "Built the Setup service end to end: onboarding state and an event pipeline with retries, contract-tested against its OpenAPI specification; 24 of 24 live checks passed at launch.",
     "Built the Mail service: accounts connected by OAuth or password, then synced and sent across five kinds of provider in one model, with slow work on queues and every job safe to run twice.",
@@ -267,24 +260,12 @@ export const experience = [
     "Run all three services on Cloudflare Workers and on Node in Docker from one TypeScript codebase, with services checking users over direct service bindings, never a public address.",
   ] },
   { period: "2024 — 2025", role: "Full-stack Engineer", company: "Chemical and Allied Products Plc (CAP)", text: "Web applications for the Lagos-based maker of Dulux paints, from the interface to the database.",
-    highlights: [
-      "Built responsive web apps from the interface to the database.",
-      "Turned designs into accessible apps that work in every browser and follow SEO best practice.",
-      "Worked directly with the business on new features and longer-term improvements.",
-    ],
-    tools: ["JavaScript", "HTML", "CSS"],
     points: [
     "Built responsive web apps in HTML, CSS and JavaScript with backend frameworks, from interface to database.",
     "Turned UI designs into accessible applications that work across browsers and follow SEO best practice.",
     "Worked directly with clients on feature updates and longer-term improvements tied to their business goals.",
   ] },
   { period: "2022 — 2024", role: "Software Engineer", company: "Vivvaa Solutions", url: "https://vivvaa.com.ng", text: "A Lagos software agency building websites, mobile apps and financial products for clients.",
-    results: [["30%", "faster page loads, from the database to the browser"]],
-    highlights: [
-      "Built and ran Django and Node.js APIs for sign-in, scan-to-pay, inventory and point of sale.",
-      "Shipped financial apps with product, design, mobile and QA teams, with tests and access control for high-volume payments.",
-    ],
-    tools: ["Python", "Django", "Node.js", "JavaScript"],
     points: [
     "Built and maintained Django and Node.js REST APIs for authentication, scan-to-pay, inventory and point-of-sale integrations.",
     "Cut page load times by 30% by tuning database queries, backend performance and frontend delivery.",
@@ -296,10 +277,6 @@ export const experience = [
   role: string;
   company: string;
   text: string;
-  /** the short, scannable version for the home page; `points` stay the CV's full sentences */
-  results?: [string, string][];
-  highlights?: string[];
-  tools?: string[];
   /** the case study of what was built there */
   work?: string;
   points?: string[];
@@ -314,17 +291,14 @@ export const education = [
   { name: "PLP Academy (Power Learn Project)", text: "MERN Stack and Python Engineering · 2025" },
 ];
 
-export const capabilities: { title: string; tools: string[] }[] = [
-  { title: "Languages", tools: ["TypeScript", "JavaScript", "Python", "SQL", "Go"] },
-  { title: "Backend", tools: ["Node.js", "Hono", "Express", "REST", "OpenAPI", "Zod", "OAuth 2.0", "Webhooks", "NestJS", "Django"] },
-  { title: "Data", tools: ["PostgreSQL", "Drizzle", "Redis", "MongoDB", "Prisma", "MySQL", "Supabase", "Neon", "Row-level security"] },
-  { title: "Async and real-time", tools: ["Cloudflare Queues", "BullMQ", "Durable Objects", "Server-Sent Events", "Cron jobs"] },
-  { title: "Cloud", tools: ["Cloudflare Workers", "R2", "Hyperdrive", "Docker", "Vercel", "AWS", "DigitalOcean", "Kubernetes"] },
-  { title: "Delivery", tools: ["Vitest", "Playwright", "Contract tests", "Load tests", "Mutation tests", "GitHub Actions", "CI/CD", "Sentry", "SLOs and runbooks"] },
-  { title: "Security", tools: ["Sessions and CSRF", "Argon2", "Role-based access", "Rate limiting", "Cloudflare Turnstile", "SSRF protection", "Content-Security-Policy", "HMAC-signed webhooks", "AES-GCM"] },
-  { title: "Integrations", tools: ["Paystack", "Resend", "Gmail API", "Microsoft Graph", "IMAP and SMTP", "Slack", "Discord", "Telegram"] },
-  { title: "Frontend", tools: ["React", "Next.js", "Tailwind CSS", "WCAG 2.2", "Design tokens", "Vue"] },
-  { title: "Architecture", tools: ["Outbox pattern", "Idempotent jobs", "Distributed locks", "Double-entry ledgers", "Hash-chained audit logs"] },
+export const capabilities: { title: string; text: string; tools: string[] }[] = [
+  { title: "Backend and APIs", text: "Typed APIs with clear contracts, validated at the edge of the system and safe to call twice.", tools: ["TypeScript", "Go", "Python", "Node.js", "Hono", "Express", "NestJS", "Django", "REST", "OpenAPI", "Zod", "OAuth 2.0", "Webhooks"] },
+  { title: "Data", text: "Schemas, migrations and queries that keep data true, and every user to their own rows.", tools: ["PostgreSQL", "SQL", "Drizzle", "Prisma", "Redis", "MySQL", "MongoDB", "Supabase", "Neon", "Row-level security", "Double-entry ledgers"] },
+  { title: "Background and real-time work", text: "Slow and scheduled work moved off the request, retried safely and run exactly once; live updates pushed the moment they happen.", tools: ["Cloudflare Queues", "BullMQ", "Durable Objects", "WebSockets", "Server-Sent Events", "Cron jobs", "Outbox pattern", "Idempotent jobs", "Distributed locks"] },
+  { title: "Cloud and infrastructure", text: "The same code deployed to the edge or to containers, with the platform chosen per service.", tools: ["Cloudflare Workers", "R2", "Hyperdrive", "Docker", "Kubernetes", "Linux", "Bash", "Vercel", "AWS", "DigitalOcean"] },
+  { title: "Delivery and reliability", text: "Tests on every change, deploys that can be undone in a minute, and errors seen before users report them.", tools: ["Git", "GitHub Actions", "Wrangler", "Vitest", "Playwright", "Contract tests", "Load tests", "Mutation tests", "Sentry", "Structured logs", "Health checks", "SLOs and runbooks"] },
+  { title: "Frontend and product", text: "Interfaces built in React, fast and accessible on any screen, with a say in how they look and feel.", tools: ["React", "Next.js", "Vue", "Vite", "Tailwind CSS", "shadcn/ui", "JavaScript", "WCAG 2.2", "Design tokens"] },
+  { title: "Security and integrations", text: "Sign-in that cannot be forged, secrets kept encrypted, and third parties connected with care.", tools: ["Sessions and CSRF", "Argon2", "Role-based access", "Rate limiting", "Cloudflare Turnstile", "AES-GCM", "SSRF protection", "Content-Security-Policy", "HMAC-signed webhooks", "Hash-chained audit logs", "Paystack", "Resend", "Gmail API", "Microsoft Graph", "IMAP and SMTP", "Slack", "Discord", "Telegram"] },
 ];
 
 export const shownHere = new Set([
@@ -342,44 +316,3 @@ export const shownHere = new Set([
 
 export const toolbox: [string, string[]][] = capabilities.map((c) => [c.title, c.tools]);
 
-/** The tools in every day's work, shown with their marks on the home page. */
-export const daily = ["TypeScript", "Node.js", "Hono", "PostgreSQL", "Redis", "Drizzle", "Cloudflare Workers", "Docker", "React", "Tailwind CSS", "Vitest", "GitHub Actions"];
-
-/** What I do with the tools: five skills, each with where it can be seen, and the tool groups behind it. */
-export const strengths: { title: string; icon: string; text: string; seen: Project["slug"][]; groups: string[] }[] = [
-  {
-    title: "Backend and data",
-    icon: "Data",
-    text: "Typed APIs and Postgres schemas that keep money and messages right: a double-entry ledger in Ajo, five email providers in one model in Kyrier.",
-    seen: ["ajo", "kyrier"],
-    groups: ["Languages", "Backend", "Data", "Integrations", "Architecture"],
-  },
-  {
-    title: "Real-time and queues",
-    icon: "Async and real-time",
-    text: "Work that may run twice is made safe: a payout runs exactly once under a lock, and a chat message reaches the other person in 0.15 seconds.",
-    seen: ["ajo", "beacon"],
-    groups: ["Async and real-time"],
-  },
-  {
-    title: "Security",
-    icon: "Security",
-    text: "The server never trusts the browser: it decides every amount, ties each sign-in to the browser that started it, and keeps bots off sign-up.",
-    seen: ["ajo", "kyrier"],
-    groups: ["Security"],
-  },
-  {
-    title: "Cloud and delivery",
-    icon: "Cloud",
-    text: "One codebase on Cloudflare Workers and on Node in Docker, with tests that must fail when any of 41 protections is broken.",
-    seen: ["ajo", "kyrier", "beacon"],
-    groups: ["Cloud", "Delivery"],
-  },
-  {
-    title: "Frontend",
-    icon: "Frontend",
-    text: "Calm, fast screens in React that work on any phone, in light and dark, and in five languages.",
-    seen: ["ajo", "enuona"],
-    groups: ["Frontend"],
-  },
-];
