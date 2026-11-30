@@ -1713,93 +1713,138 @@ header { view-transition-name: site-header; }
   }
 
   /* more work */
-  .more-head {
+  /* More work: a project index, one quiet row each; the whole row answers the pointer */
+  .idx-head {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-end;
+    align-items: baseline;
     justify-content: space-between;
-    gap: 12px;
-    margin-top: 72px;
-    padding-top: 40px;
-    border-top: 1px solid var(--color-line);
+    gap: 6px 24px;
+    margin-top: 80px;
   }
-  .more-title {
-    font-size: clamp(20px, 2.2vw, 24px);
-    font-weight: 650;
-    letter-spacing: -0.025em;
-    color: var(--color-fg);
-  }
-  .more-sub {
-    font-size: 14.5px;
-    color: var(--color-muted);
-  }
-  .more-grid {
-    display: grid;
-    gap: 16px;
-    margin-top: 20px;
-  }
-  .more-card {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border: 1px solid var(--color-line);
-    border-radius: 14px;
-    background: var(--color-card);
-    box-shadow: var(--lift);
-    transition:
-      transform 0.2s var(--ease),
-      box-shadow 0.2s var(--ease),
-      border-color 0.2s var(--ease);
-  }
-  .more-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--color-line-strong);
-    box-shadow: var(--lift-high);
-  }
-  .more-shot {
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border-bottom: 1px solid var(--color-line);
-    background: var(--color-raised);
-  }
-  .more-shot img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-  }
-  .more-body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    padding: 18px 20px 20px;
-  }
-  .more-body h4 {
-    margin-top: 12px;
-    font-size: 17.5px;
+  .idx-title {
+    font-size: 20px;
     font-weight: 650;
     letter-spacing: -0.02em;
     color: var(--color-fg);
   }
-  .more-body p {
-    margin-top: 6px;
-    font-size: 14px;
-    line-height: 1.58;
-    color: var(--color-fg-2);
+  .idx-head p {
+    font-size: 14.5px;
+    color: var(--color-muted);
   }
-  .more-link {
-    display: inline-flex;
+  .idx {
+    margin-top: 16px;
+    border-top: 1px solid var(--color-line);
+  }
+  .idx > li {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .idx-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+    grid-template-areas: "thumb name go" "thumb line go";
     align-items: center;
-    gap: 6px;
-    margin-top: auto;
-    padding-top: 16px;
-    font-size: 13px;
-    font-weight: 600;
+    gap: 2px 16px;
+    padding: 16px 0;
+  }
+  .idx-row::before {
+    content: "";
+    position: absolute;
+    inset: 0 -16px;
+    z-index: -1;
+    border-radius: 14px;
+    background: var(--color-raised);
+    opacity: 0;
+    transition: opacity 160ms;
+  }
+  .idx-thumb {
+    grid-area: thumb;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    background: var(--color-raised);
+  }
+  .idx-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .idx-name {
+    grid-area: name;
+    align-self: end;
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -0.015em;
     color: var(--color-fg);
   }
+  .idx-line {
+    grid-area: line;
+    align-self: start;
+    overflow: hidden;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--color-fg-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .idx-year {
+    display: none;
+  }
+  .idx-go {
+    grid-area: go;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    color: var(--color-fg);
+    transition: transform 200ms, background-color 160ms, border-color 160ms, color 160ms;
+  }
+  @media (hover: hover) {
+    .idx-row:hover::before {
+      opacity: 1;
+    }
+    .idx-row:hover .idx-thumb img {
+      transform: scale(1.04);
+    }
+    .idx-row:hover .idx-go {
+      transform: translateX(3px);
+      border-color: var(--color-fg);
+      background: var(--color-fg);
+      color: var(--color-bg);
+    }
+  }
   @media (min-width: 768px) {
-    .more-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .idx-head {
+      margin-top: 96px;
+    }
+    .idx-row {
+      grid-template-columns: 128px minmax(0, 3fr) minmax(0, 6fr) 64px 40px;
+      grid-template-areas: "thumb name line year go";
+      gap: 28px;
+      padding: 20px 0;
+    }
+    .idx-name {
+      align-self: center;
+      font-size: 19px;
+    }
+    .idx-line {
+      align-self: center;
+      font-size: 15.5px;
+    }
+    .idx-year {
+      display: block;
+      grid-area: year;
+      font-size: 14.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-muted);
+      text-align: right;
     }
   }
 

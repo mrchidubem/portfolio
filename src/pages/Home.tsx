@@ -252,37 +252,31 @@ export default function Home() {
           })}
         </div>
 
-        <div className="more-head">
-          <div>
-            <p className="sec-eyebrow">Earlier &amp; Client Builds</p>
-            <h3 className="more-title">More work</h3>
-          </div>
-          <p className="more-sub">Venture studios, consumer discovery apps and healthcare platforms.</p>
+        <div className="idx-head">
+          <h3 className="idx-title">More work</h3>
+          <p>Client sites and earlier builds.</p>
         </div>
-        <div className="more-grid">
+        <ul className="idx">
           {MORE.map((slug) => {
             const p = project(slug);
             const shot = SCREENS[slug]!;
             return (
-              <Link key={slug} to={`/work/${slug}`} className="more-card">
-                <div className="more-shot">
-                  <Img src={shot.desk.light} alt={shot.alt} w={shot.desk.w} h={shot.desk.h} />
-                </div>
-                <div className="more-body">
-                  <div className="work-meta">
-                    <StatusDot status={p.status} />
-                    <span className="work-year">{p.year}</span>
-                  </div>
-                  <h4>{p.name}</h4>
-                  <p>{p.line}</p>
-                  <span className="more-link">
-                    Read case study <Arrow />
+              <li key={slug}>
+                <Link to={`/work/${slug}`} className="idx-row">
+                  <span className="idx-thumb" aria-hidden>
+                    <Img src={shot.desk.light} alt="" w={shot.desk.w} h={shot.desk.h} />
                   </span>
-                </div>
-              </Link>
+                  <span className="idx-name">{p.name}</span>
+                  <span className="idx-line">{p.line}</span>
+                  <span className="idx-year">{/^\d{4}$/.test(p.year) ? p.year : ""}</span>
+                  <span className="idx-go" aria-hidden>
+                    <Arrow />
+                  </span>
+                </Link>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </Section>
 
       {/* ---------- 02 · About ---------- */}
