@@ -285,155 +285,150 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* ---------- About ---------- */}
-      <section id="about" data-nav-section="about" className="sec ed">
-        <Container>
-          <div className="ed-about">
-            <figure className="ed-photo">
-              <img src={person.photo} width={460} height={460} loading="lazy" decoding="async" alt={`Portrait of ${person.name}`} />
-            </figure>
-            <div>
-              <p className="ed-kicker">About</p>
-              <h2 className="ed-title">When something breaks, I find the first step that failed.</h2>
-              <div className="ed-body">
-                <p>
-                  I build backend services and full-stack products where being right matters: money that moves in balanced
-                  ledgers, email from five providers in one model, and live systems people rely on every day.
-                </p>
-                <p>
-                  I studied Electronic Engineering at the University of Nigeria, Nsukka, then trained at ALX, 3MTT and PLP
-                  Academy. I built fintech and point-of-sale APIs at Vivvaa Solutions and web applications at Chemical and
-                  Allied Products. Today I build the backend of Kyrier at Yuniq Technologies, and work remotely with Oneway
-                  on AI-powered retail.
-                </p>
+      {/* ---------- 02 · About ---------- */}
+      <Section id="about" nav="about" eyebrow="02 · About" title="When something breaks, I find the first step that failed.">
+        <div className="ed-about">
+          <figure className="ed-photo">
+            <img src={person.photo} width={460} height={460} loading="lazy" decoding="async" alt={`Portrait of ${person.name}`} />
+          </figure>
+          <div className="ed-about-copy">
+            <p className="ed-lead">
+              I build backend services and full-stack products where being right matters: money that moves in balanced
+              ledgers, email from five providers in one model, and live systems people rely on every day.
+            </p>
+            <p>
+              I studied Electronic Engineering at the University of Nigeria, Nsukka, then trained at ALX, 3MTT and PLP
+              Academy. I built fintech and point-of-sale APIs at Vivvaa Solutions and web applications at Chemical and
+              Allied Products. Today I build the backend of Kyrier at Yuniq Technologies, and work remotely with Oneway on
+              AI-powered retail.
+            </p>
+            <dl className="ed-facts">
+              <div>
+                <dt>Based in</dt>
+                <dd>{person.city}</dd>
               </div>
-              <p className="ed-facts">
-                <span>{person.city}</span>
-                <span>{person.years}+ years</span>
-                <span>B.Eng. Electronic Engineering</span>
-                <Link to="/resume" className="ed-link">
-                  Read the CV <Arrow />
-                </Link>
-              </p>
-            </div>
+              <div>
+                <dt>Building for</dt>
+                <dd>{person.years}+ years</dd>
+              </div>
+              <div>
+                <dt>Degree</dt>
+                <dd>B.Eng. Electronic Engineering</dd>
+              </div>
+            </dl>
+            <Link to="/resume" className="ed-link">
+              Read the CV <Arrow />
+            </Link>
           </div>
-        </Container>
-      </section>
+        </div>
+      </Section>
 
-      {/* ---------- How I keep it true ---------- */}
-      <section id="method" data-nav-section="about" className="sec ed">
-        <Container>
-          <div className="ed-head">
-            <h2 className="ed-title ed-title-md">How I keep it true</h2>
-            <p>Four rules behind everything above.</p>
-          </div>
-          <ol className="ed-rules">
-            {RULES.map((r) => (
-              <li key={r.title} className="ed-rule">
-                <h3>{r.title}</h3>
-                <p>{r.text}</p>
-                <Link to={`/work/${r.slug}`} className="ed-link">
-                  See it in {project(r.slug).name.replace(/^The /, "the ")} <Arrow />
-                </Link>
+      {/* ---------- 03 · How I keep it true ---------- */}
+      <Section id="method" nav="about" eyebrow="03 · Principles" title="How I keep it true">
+        <ol className="ed-rules">
+          {RULES.map((r) => (
+            <li key={r.title}>
+              <h3>{r.title}</h3>
+              <p>{r.text}</p>
+              <Link to={`/work/${r.slug}`} className="ed-link">
+                See it in {project(r.slug).name.replace(/^The /, "the ")} <Arrow />
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {/* ---------- 04 · Where I've worked ---------- */}
+      <Section
+        id="path"
+        nav="path"
+        eyebrow="04 · Experience"
+        title="Where I've worked"
+        action={
+          <a href={person.cv} download className="btn btn-line btn-sm">
+            Download CV <Arrow down />
+          </a>
+        }
+      >
+        <ol className="ed-jobs">
+          {experience
+            .filter((e) => !e.todo)
+            .map((e) => (
+              <li key={e.company}>
+                <div className="ed-job-who">
+                  <BrandLogo name={e.company} size="sm" />
+                  <div className="min-w-0">
+                    <h3>
+                      {e.url ? (
+                        <a href={e.url} target="_blank" rel="noopener">
+                          {e.company}
+                        </a>
+                      ) : (
+                        e.company
+                      )}
+                    </h3>
+                    <p>{e.role}</p>
+                    <p className="ed-when">
+                      {e.period === "Now" ? "Now" : e.period}
+                      {e.current && <span>Current</span>}
+                    </p>
+                  </div>
+                </div>
+                <div className="ed-job-what">
+                  <p>{e.text}</p>
+                  {RESULTS[e.company] && (
+                    <ul>
+                      {RESULTS[e.company]?.map((x) => (
+                        <li key={x}>{x}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {e.work && (
+                    <Link to={`/work/${e.work}`} className="ed-link">
+                      The {project(e.work as Project["slug"]).name} case study <Arrow />
+                    </Link>
+                  )}
+                </div>
               </li>
             ))}
-          </ol>
-        </Container>
-      </section>
+        </ol>
 
-      {/* ---------- Where I've worked ---------- */}
-      <section id="path" data-nav-section="path" className="sec ed">
-        <Container>
-          <div className="ed-head ed-head-row">
-            <h2 className="ed-title ed-title-md">Where I've worked</h2>
-            <a href={person.cv} download className="ed-link">
-              Download the CV <Arrow down />
-            </a>
-          </div>
-          <ol className="ed-jobs">
-            {experience
-              .filter((e) => !e.todo)
-              .map((e) => (
-                <li key={e.company} className="ed-job">
-                  <p className="ed-when">
-                    <span>{e.period === "Now" ? "Now" : e.period}</span>
-                    {e.current && <em>Current</em>}
-                  </p>
-                  <div>
-                    <div className="ed-co">
-                      <BrandLogo name={e.company} size="sm" />
-                      <h3>
-                        {e.url ? (
-                          <a href={e.url} target="_blank" rel="noopener">
-                            {e.company}
-                          </a>
-                        ) : (
-                          e.company
-                        )}
-                      </h3>
-                    </div>
-                    <p className="ed-role">{e.role}</p>
-                    <p className="ed-line">{e.text}</p>
-                    {RESULTS[e.company] && (
-                      <ul className="ed-results">
-                        {RESULTS[e.company]?.map((x) => (
-                          <li key={x}>{x}</li>
-                        ))}
-                      </ul>
-                    )}
-                    {e.work && (
-                      <Link to={`/work/${e.work}`} className="ed-link ed-job-link">
-                        The {project(e.work as Project["slug"]).name} case study <Arrow />
-                      </Link>
-                    )}
-                  </div>
-                </li>
-              ))}
-          </ol>
-
-          <h3 className="ed-sub">Education</h3>
-          <ul className="ed-edu">
-            {education.map((ed) => {
-              const [what, when] = ed.text.split(" · ");
-              return (
-                <li key={ed.name}>
-                  <span className="ed-when">
-                    <span>{when}</span>
+        <h3 className="ed-sub">Education</h3>
+        <ul className="ed-edu">
+          {education.map((ed) => {
+            const [what, when] = ed.text.split(" · ");
+            return (
+              <li key={ed.name}>
+                <BrandLogo name={ed.name} size="sm" />
+                <div className="min-w-0">
+                  <strong>{what}</strong>
+                  <span>
+                    {ed.name} · {when}
                   </span>
-                  <p>
-                    <strong>{what}</strong>
-                    <span>{ed.name}</span>
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
-        </Container>
-      </section>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </Section>
 
-      {/* ---------- What I bring ---------- */}
-      <section id="capabilities" data-nav-section="stack" className="sec ed">
-        <Container>
-          <div className="ed-head">
-            <h2 className="ed-title ed-title-md">What I bring</h2>
-            <p>Backend first, full-stack when the product needs it.</p>
-          </div>
-          <div className="ed-bring">
-            {BRING.map(([title, text]) => (
-              <div key={title}>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
-            ))}
-          </div>
-          <p className="ed-tools">
-            <span>TypeScript · Node.js · Hono · PostgreSQL · Redis · Cloudflare Workers · Docker · React · Tailwind CSS · Vitest</span>
-            <Link to="/resume" className="ed-link">
-              Every tool, in the CV <Arrow />
-            </Link>
-          </p>
-        </Container>
-      </section>
+      {/* ---------- 05 · What I bring ---------- */}
+      <Section id="capabilities" nav="stack" eyebrow="05 · Skills" title="What I bring">
+        <div className="ed-bring">
+          {BRING.map(([title, text]) => (
+            <div key={title}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          ))}
+        </div>
+        <p className="ed-tools">
+          <span>TypeScript · Node.js · Hono · PostgreSQL · Redis · Cloudflare Workers · Docker · React · Tailwind CSS · Vitest</span>
+          <Link to="/resume" className="ed-link">
+            Every tool, in the CV <Arrow />
+          </Link>
+        </p>
+      </Section>
 
       {/* ---------- 06 · Contact ---------- */}
       <section id="contact" data-nav-section="contact" className="sec">
