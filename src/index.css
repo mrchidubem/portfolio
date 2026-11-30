@@ -55,19 +55,19 @@
 }
 
 /* Native 4-Tier Calm Obsidian Dark Theme:
-   #0a0c10 deep obsidian canvas -> #0e1117 section band -> #12161f surface cards -> #181d28 raised wells */
+   #16171a soft graphite canvas -> #191a1e section band -> #1d1e23 surface cards -> #24252b raised wells: calm, gently warm */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #0a0c10;
-  --color-band: #0e1117;
-  --color-card: #12161f;
-  --color-raised: #181d28;
-  --color-stage: #11151d;
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-line-strong: rgb(255 255 255 / 0.15);
-  --color-fg: #f8fafc;
-  --color-fg-2: #cbd5e1;
-  --color-muted: #94a3b8;
+  --color-bg: #16171a;
+  --color-band: #191a1e;
+  --color-card: #1d1e23;
+  --color-raised: #24252b;
+  --color-stage: #1b1c21;
+  --color-line: rgb(255 255 255 / 0.07);
+  --color-line-strong: rgb(255 255 255 / 0.13);
+  --color-fg: #ecebe6;
+  --color-fg-2: #c6c5bf;
+  --color-muted: #94938d;
   --color-live: #34d399;
   --color-live-tint: rgb(16 185 129 / 0.12);
   --color-ajo: #ff784f;
@@ -82,12 +82,12 @@
   --color-enuona: #93c5fd;
   --color-enuona-deep: #93c5fd;
   --color-enuona-tint: rgb(147 197 253 / 0.13);
-  --bar-bg: rgb(10 12 16 / 0.9);
-  --lift: inset 0 1px 0 rgb(255 255 255 / 0.03), 0 4px 16px -6px rgb(0 0 0 / 0.45);
-  --lift-high: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 22px 48px -22px rgb(0 0 0 / 0.65);
-  --btn-bg: #f8fafc;
-  --btn-fg: #0a0c10;
-  --btn-hover: #e2e8f0;
+  --bar-bg: rgb(22 23 26 / 0.88);
+  --lift: inset 0 1px 0 rgb(255 255 255 / 0.03), 0 4px 16px -8px rgb(0 0 0 / 0.3);
+  --lift-high: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 22px 48px -24px rgb(0 0 0 / 0.45);
+  --btn-bg: #ecebe6;
+  --btn-fg: #16171a;
+  --btn-hover: #dcdbd5;
   --mark-bg: rgb(163 230 53 / 0.18);
   --mark-hot: rgb(163 230 53 / 0.34);
   --stage-grid: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.065) 1px, transparent 0);
