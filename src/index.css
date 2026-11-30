@@ -1435,6 +1435,183 @@ header { view-transition-name: site-header; }
     }
   }
 
+  /* Where I've worked, Education, What I bring: the same big type and space as About */
+  .ed-head-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 32px;
+  }
+  .ed-jobs {
+    margin-top: 56px;
+  }
+  .ed-job,
+  .ed-edu li {
+    display: grid;
+    gap: 12px;
+    padding: 36px 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .ed-job:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .ed-when {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    font-size: 15px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-fg);
+  }
+  .ed-when em {
+    font-style: normal;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+  .ed-co {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .ed-co h3 {
+    font-size: clamp(22px, 2.3vw, 28px);
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--color-fg);
+  }
+  @media (hover: hover) {
+    .ed-co h3 a:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 5px;
+    }
+  }
+  .ed-role {
+    margin-top: 6px;
+    font-size: 15.5px;
+    color: var(--color-muted);
+  }
+  .ed-line {
+    max-width: 60ch;
+    margin-top: 14px;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--color-fg-2);
+  }
+  .ed-results {
+    display: grid;
+    gap: 8px;
+    max-width: 60ch;
+    margin-top: 14px;
+  }
+  .ed-results li {
+    position: relative;
+    padding-left: 20px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-fg-2);
+  }
+  .ed-results li::before {
+    content: "";
+    position: absolute;
+    top: 0.8em;
+    left: 2px;
+    width: 8px;
+    height: 1.5px;
+    background: var(--color-muted);
+  }
+  .ed-job-link {
+    margin-top: 18px;
+  }
+  .ed-sub {
+    margin-top: 88px;
+    font-size: clamp(22px, 2.3vw, 28px);
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    color: var(--color-fg);
+  }
+  .ed-edu {
+    margin-top: 20px;
+  }
+  .ed-edu li {
+    gap: 6px;
+    padding: 20px 0;
+  }
+  .ed-edu li:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .ed-edu p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+  }
+  .ed-edu strong {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--color-fg);
+  }
+  .ed-edu p span {
+    font-size: 15.5px;
+    color: var(--color-muted);
+  }
+  .ed-bring {
+    display: grid;
+    gap: 40px 64px;
+    margin-top: 56px;
+  }
+  .ed-bring h3 {
+    font-size: clamp(22px, 2.3vw, 28px);
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    color: var(--color-fg);
+  }
+  .ed-bring p {
+    max-width: 40ch;
+    margin-top: 12px;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--color-fg-2);
+  }
+  .ed-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px 32px;
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-line);
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: var(--color-fg-2);
+  }
+  @media (min-width: 768px) {
+    .ed-job,
+    .ed-edu li {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+      gap: 48px;
+    }
+    .ed-job {
+      padding: 44px 0;
+    }
+    .ed-when {
+      flex-direction: column;
+      padding-top: 6px;
+    }
+    .ed-edu .ed-when {
+      padding-top: 2px;
+    }
+    .ed-bring {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
   .sec {
     padding: 64px 0;
     border-top: 1px solid var(--color-line);
