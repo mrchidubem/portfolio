@@ -1413,8 +1413,14 @@ header { view-transition-name: site-header; }
     margin-top: 14px;
   }
   /* Where I've worked: one career on one line. Each company's logo sits on the line; current roles carry a blue ring. */
-  .tl {
+  /* one card holds the whole career, like Ajo's main panels */
+  .tl-card {
     margin-top: 40px;
+    padding: 28px 22px;
+    border: 1px solid var(--color-line);
+    border-radius: 22px;
+    background: var(--color-card);
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 24px 48px -32px rgb(15 23 42 / 0.18);
   }
   .tl-item {
     position: relative;
@@ -1444,7 +1450,7 @@ header { view-transition-name: site-header; }
   }
   .tl-item.now .tl-node .brand-logo {
     border-color: transparent;
-    box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px #3b63d1;
+    box-shadow: 0 0 0 2px var(--color-card), 0 0 0 4px #3b63d1;
   }
   .tl-body {
     min-width: 0;
@@ -1532,12 +1538,15 @@ header { view-transition-name: site-header; }
     margin-top: 16px;
   }
   :root[data-theme="dark"] .tl-item.now .tl-node .brand-logo {
-    box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px #7d9bf0;
+    box-shadow: 0 0 0 2px var(--color-card), 0 0 0 4px #7d9bf0;
   }
   :root[data-theme="dark"] .tl-now::before {
     background: #7d9bf0;
   }
   @media (min-width: 768px) {
+    .tl-card {
+      padding: 44px 48px;
+    }
     .tl-item {
       grid-template-columns: 48px minmax(0, 1fr);
       gap: 28px;
@@ -1563,7 +1572,11 @@ header { view-transition-name: site-header; }
   .ed-edu {
     display: grid;
     margin-top: 16px;
-    border-top: 1px solid var(--color-line);
+    padding: 6px 22px;
+    border: 1px solid var(--color-line);
+    border-radius: 22px;
+    background: var(--color-card);
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 24px 48px -32px rgb(15 23 42 / 0.18);
   }
   .ed-edu > li {
     display: flex;
@@ -1571,6 +1584,9 @@ header { view-transition-name: site-header; }
     gap: 14px;
     padding: 18px 0;
     border-bottom: 1px solid var(--color-line);
+  }
+  .ed-edu > li:last-child {
+    border-bottom: 0;
   }
   .ed-edu strong {
     display: block;
@@ -1618,6 +1634,10 @@ header { view-transition-name: site-header; }
     .ed-edu {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: 48px;
+      padding: 10px 48px;
+    }
+    .ed-edu > li:nth-last-child(2):nth-child(odd) {
+      border-bottom: 0;
     }
     .ed-bring {
       grid-template-columns: repeat(3, minmax(0, 1fr));

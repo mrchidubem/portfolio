@@ -344,50 +344,52 @@ export default function Home() {
           </a>
         }
       >
-        <ol className="tl">
-          {experience
-            .filter((e) => !e.todo)
-            // where you are now first (a dated current role before an undated one), then back in time
-            .sort((x, y) => Number(!!y.current) - Number(!!x.current) || Number(x.period === "Now") - Number(y.period === "Now"))
-            .map((e) => (
-              <li key={e.company} className={`tl-item ${e.current ? "now" : ""}`}>
-                <span className="tl-node">
-                  <BrandLogo name={e.company} />
-                </span>
-                <div className="tl-body">
-                  <div className="tl-top">
-                    <h3>
-                      {e.url ? (
-                        <a href={e.url} target="_blank" rel="noopener">
-                          {e.company}
-                        </a>
-                      ) : (
-                        e.company
-                      )}
-                    </h3>
-                    <p className="tl-when">
-                      {e.period !== "Now" && <span>{e.period}</span>}
-                      {e.current && <span className="tl-now">Current</span>}
-                    </p>
+        <div className="tl-card">
+          <ol className="tl">
+            {experience
+              .filter((e) => !e.todo)
+              // where you are now first (a dated current role before an undated one), then back in time
+              .sort((x, y) => Number(!!y.current) - Number(!!x.current) || Number(x.period === "Now") - Number(y.period === "Now"))
+              .map((e) => (
+                <li key={e.company} className={`tl-item ${e.current ? "now" : ""}`}>
+                  <span className="tl-node">
+                    <BrandLogo name={e.company} />
+                  </span>
+                  <div className="tl-body">
+                    <div className="tl-top">
+                      <h3>
+                        {e.url ? (
+                          <a href={e.url} target="_blank" rel="noopener">
+                            {e.company}
+                          </a>
+                        ) : (
+                          e.company
+                        )}
+                      </h3>
+                      <p className="tl-when">
+                        {e.period !== "Now" && <span>{e.period}</span>}
+                        {e.current && <span className="tl-now">Current</span>}
+                      </p>
+                    </div>
+                    <p className="tl-role">{e.role}</p>
+                    <p className="tl-line">{e.text}</p>
+                    {RESULTS[e.company] && (
+                      <ul className="tl-results">
+                        {RESULTS[e.company]?.map((x) => (
+                          <li key={x}>{x}</li>
+                        ))}
+                      </ul>
+                    )}
+                    {e.work && (
+                      <Link to={`/work/${e.work}`} className="ed-link tl-link">
+                        The {project(e.work as Project["slug"]).name} case study <Arrow />
+                      </Link>
+                    )}
                   </div>
-                  <p className="tl-role">{e.role}</p>
-                  <p className="tl-line">{e.text}</p>
-                  {RESULTS[e.company] && (
-                    <ul className="tl-results">
-                      {RESULTS[e.company]?.map((x) => (
-                        <li key={x}>{x}</li>
-                      ))}
-                    </ul>
-                  )}
-                  {e.work && (
-                    <Link to={`/work/${e.work}`} className="ed-link tl-link">
-                      The {project(e.work as Project["slug"]).name} case study <Arrow />
-                    </Link>
-                  )}
-                </div>
-              </li>
-            ))}
-        </ol>
+                </li>
+              ))}
+          </ol>
+        </div>
 
         <h3 className="ed-sub">Education</h3>
         <ul className="ed-edu">
