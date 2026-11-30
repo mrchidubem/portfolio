@@ -5,7 +5,7 @@ export const person = {
   first: "Joseph",
   role: "Full-Stack & Distributed Systems Engineer",
   city: "Lagos, Nigeria",
-  years: 4,
+  years: 5,
   email: "mrchidubem8@gmail.com",
   photo: "/img/joseph.webp",
   cv: "/Joseph-Chidubem-Okafor-CV.pdf",
@@ -252,21 +252,18 @@ export const projects: Project[] = [
 
 export const experience = [
   { period: "Now", current: true, role: "Engineer, remote", company: "Oneway", url: "https://tryoneway.com", text: "Working remotely with Oneway on its AI-powered inventory and self-checkout suite for supermarkets and restaurants." },
-  { period: "2026 — Now", current: true, role: "Backend Engineer", company: "Yuniq Technologies", work: "kyrier", text: "Building the backend of Kyrier, an email platform that runs Gmail, Outlook, Yahoo, Zoho and any IMAP or SMTP account from one app.", points: [
-    "Built the Setup service end to end: onboarding state and an event pipeline with retries, contract-tested against its OpenAPI specification; 24 of 24 live checks passed at launch.",
-    "Built the Mail service: accounts connected by OAuth or password, then synced and sent across five kinds of provider in one model, with slow work on queues and every job safe to run twice.",
-    "Hardened sign-in: tied the OAuth hand-off to the browser that started it, added Cloudflare Turnstile to sign-up, and fixed sign-out so a session truly ends.",
-    "Run all three services on Cloudflare Workers and on Node in Docker from one TypeScript codebase, with services checking users over direct service bindings, never a public address.",
+  { period: "2026 — Now", current: true, role: "Backend Engineer", company: "Yuniq Technologies", work: "kyrier", text: "Building the backend of Kyrier, a unified email platform for Gmail, Outlook, Yahoo, Zoho and IMAP/SMTP.", points: [
+    "Built the Setup and Mail services across five provider protocols with idempotent background queues; 24 of 24 live checks passed at launch.",
+    "Hardened OAuth browser binding, Cloudflare Turnstile sign-up protection and end-to-end session revocation.",
+    "Run all services on Cloudflare Workers and on Node in Docker from one TypeScript codebase over direct service bindings.",
   ] },
   { period: "2024 — 2025", role: "Full-stack Engineer", company: "Chemical and Allied Products Plc (CAP)", text: "Web applications for the Lagos-based maker of Dulux paints, from the interface to the database.", points: [
-    "Built responsive web apps in HTML, CSS and JavaScript with backend frameworks, from interface to database.",
-    "Turned UI designs into accessible applications that work across browsers and follow SEO best practice.",
-    "Worked directly with clients on feature updates and longer-term improvements tied to their business goals.",
+    "Built responsive web applications from frontend interfaces to backend APIs and relational databases.",
+    "Delivered accessible, cross-browser user interfaces aligned with WCAG and technical SEO standards.",
   ] },
   { period: "2022 — 2024", role: "Software Engineer", company: "Vivvaa Solutions", url: "https://vivvaa.com.ng", text: "A Lagos software agency building websites, mobile apps and financial products for clients.", points: [
-    "Built and maintained Django and Node.js REST APIs for authentication, scan-to-pay, inventory and point-of-sale integrations.",
+    "Built Django and Node.js REST APIs for authentication, scan-to-pay, inventory and point-of-sale integrations.",
     "Cut page load times by 30% by tuning database queries, backend performance and frontend delivery.",
-    "Shipped financial applications with product, design, frontend, mobile and QA teams in Agile sprints, with tests and access control for high-volume transactions.",
   ] },
 ] as { period: string; current?: boolean; role: string; company: string; text: string; work?: string; points?: string[]; url?: string; todo?: boolean }[];
 
