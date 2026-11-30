@@ -116,26 +116,18 @@ function Footer() {
   return (
     <footer className="site-footer">
       <Container>
-        <div className="footer-main">
-          <div className="footer-brand">
-            <div className="footer-id">
-              <span aria-hidden className="footer-monogram">
-                JO
-              </span>
-              <div>
-                <strong className="footer-name">{person.name}</strong>
-                <span className="footer-role">{person.role}</span>
-              </div>
-            </div>
-            <p className="footer-desc">
-              Full-stack and backend engineer in Lagos. I build products people trust with their money and their work.
-            </p>
+        <div className="ft-top">
+          <div className="ft-brand">
+            <p className="ft-name">{person.name}</p>
+            <p className="ft-line">Full-stack engineer in Lagos. I build software people trust with their money and their work.</p>
+            <a href={`mailto:${person.email}`} className="ft-mail">
+              {person.email}
+            </a>
           </div>
-
-          <div className="footer-cols">
-            <div className="footer-col">
-              <p className="footer-heading">Work</p>
-              <ul className="footer-list">
+          <nav className="ft-cols" aria-label="Footer">
+            <div>
+              <p className="ft-head">Work</p>
+              <ul>
                 <li><Link to="/work/ajo">Ajo</Link></li>
                 <li><Link to="/work/kyrier">Kyrier</Link></li>
                 <li><Link to="/work/beacon">Beacon</Link></li>
@@ -143,22 +135,18 @@ function Footer() {
                 <li><Link to="/work/world-book">The World Book</Link></li>
               </ul>
             </div>
-
-            <div className="footer-col">
-              <p className="footer-heading">Navigate</p>
-              <ul className="footer-list">
-                <li><a href="/#work">Selected work</a></li>
+            <div>
+              <p className="ft-head">This site</p>
+              <ul>
                 <li><a href="/#about">About</a></li>
-                <li><a href="/#path">Experience</a></li>
                 <li><a href="/#capabilities">Skills</a></li>
-                <li><Link to="/resume">Interactive CV</Link></li>
+                <li><a href="/#path">Experience</a></li>
+                <li><Link to="/resume">CV</Link></li>
               </ul>
             </div>
-
-            <div className="footer-col">
-              <p className="footer-heading">Connect</p>
-              <ul className="footer-list">
-                <li><a href={`mailto:${person.email}`}>Email</a></li>
+            <div>
+              <p className="ft-head">Elsewhere</p>
+              <ul>
                 <li>
                   <a href={person.links.github} target="_blank" rel="noopener">
                     GitHub <Arrow out />
@@ -176,24 +164,25 @@ function Footer() {
                 </li>
                 <li>
                   <a href={person.cv} download>
-                    PDF CV <Arrow down />
+                    Download the CV <Arrow down />
                   </a>
                 </li>
               </ul>
             </div>
-          </div>
+          </nav>
         </div>
-
-        <div className="footer-colophon">
-          <span>© {new Date().getFullYear()} {person.name}</span>
-          <div className="footer-telemetry">
+        <div className="ft-bottom">
+          <span>
+            © {new Date().getFullYear()} {person.name}
+          </span>
+          <span className="ft-meta">
             <span>
               Lagos · <span data-clock>--:--</span> WAT
             </span>
-            <a href="#main" className="footer-top-btn">
-              Top ↑
+            <a href="#main" className="ft-up">
+              Back to top ↑
             </a>
-          </div>
+          </span>
         </div>
       </Container>
     </footer>
