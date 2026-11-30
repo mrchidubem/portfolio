@@ -201,7 +201,8 @@ export const projects: Project[] = [
       { title: "Confirmed before anyone is woken", text: "Three failures in a row open an incident, and only once a second region agrees. The incident and its alert are written in one transaction." },
       { title: "The five answers, at once", text: "The incident names the likely cause from the status pages of the services the monitor depends on, the change that went out just before, and who is affected, and drafts the update for customers." },
       { title: "Paged until someone answers", text: "Escalation pages whoever is on call, then the next person, on Slack, Discord, Telegram, email or a signed webhook. Each alert goes out once, and one tap on the link inside it stops the rest." },
-      { title: "A history nobody can quietly rewrite", text: "Every incident, acknowledgement and update is sealed into a hash chain. The public sees what was published, and anyone's browser can check the whole chain." },
+      { title: "A history nobody can quietly rewrite", text: "Every incident, acknowledgement and update is sealed into a hash chain. The public sees what was published, over the web or RSS and Atom, and anyone's browser can check the whole chain." },
+      { title: "Monitors as code and SRE error budgets", text: "Import checks from a curl command or an OpenAPI specification, assert JSON paths and headers, sync rotas into Google or Apple Calendar, and track 30-day Google SRE error-budget burn rates." },
     ],
     hard: [
       { title: "No requests into private networks", text: "Users hand Beacon URLs to fetch, so private and internal addresses are refused, checked again after DNS resolves and on every redirect." },
@@ -210,9 +211,9 @@ export const projects: Project[] = [
       { title: "A free plan, nothing weakened", text: "Hashing a password takes longer than a free Cloudflare request may run, so it happens in a Durable Object, which may. The protection is exactly as strong." },
     ],
     results: [
-      ["70", "server tests, all passing"],
+      ["73", "server tests, all passing"],
       ["8", "tests for the regional checkers"],
-      ["3", "regions, each naming the city it ran in"],
+      ["6", "global regions, each naming the city it ran in"],
       ["13 s", "from a broken monitor to a confirmed incident, in the demo"],
     ],
     note: "Beacon is in early access and free to use. Checks from inside Africa, and SMS, WhatsApp and voice alerts, come next.",
