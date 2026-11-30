@@ -1310,7 +1310,6 @@ header { view-transition-name: site-header; }
      content, and content that fills its columns. Type sizes: 20 (item titles), 16.5 (body), 14.5 (quiet details). */
   .ed-about,
   .ed-rules,
-  .ed-jobs,
   .ed-bring {
     margin-top: 40px;
   }
@@ -1396,7 +1395,6 @@ header { view-transition-name: site-header; }
     border-top: 1px solid var(--color-line);
   }
   .ed-rules h3,
-  .ed-jobs h3,
   .ed-bring h3 {
     font-size: 20px;
     font-weight: 650;
@@ -1414,53 +1412,114 @@ header { view-transition-name: site-header; }
   .ed-rules .ed-link {
     margin-top: 14px;
   }
-  .ed-jobs > li {
+  /* Where I've worked: one career on one line. Each company's logo sits on the line; current roles carry a blue ring. */
+  .tl {
+    margin-top: 40px;
+  }
+  .tl-item {
+    position: relative;
     display: grid;
-    gap: 16px;
-    padding: 28px 0;
-    border-top: 1px solid var(--color-line);
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 20px;
+    padding-bottom: 44px;
   }
-  .ed-jobs > li:last-child {
-    border-bottom: 1px solid var(--color-line);
+  .tl-item:last-child {
+    padding-bottom: 0;
   }
-  .ed-job-who {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
+  /* the line runs from under this logo to the next one */
+  .tl-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 52px;
+    bottom: 8px;
+    left: 21px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--color-line-strong);
   }
-  .ed-job-who p {
-    margin-top: 2px;
-    font-size: 14.5px;
-    color: var(--color-muted);
+  .tl-node .brand-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
   }
-  .ed-when {
+  .tl-item.now .tl-node .brand-logo {
+    border-color: transparent;
+    box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px #3b63d1;
+  }
+  .tl-body {
+    min-width: 0;
+    padding-top: 2px;
+  }
+  .tl-top {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 10px;
-    font-variant-numeric: tabular-nums;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 20px;
   }
-  .ed-when span::before {
-    content: "·";
-    margin-right: 10px;
+  .tl-top h3 {
+    font-size: clamp(20px, 2.1vw, 24px);
+    font-weight: 650;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    color: var(--color-fg);
   }
-  .ed-job-what {
+  @media (hover: hover) {
+    .tl-top h3 a:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 5px;
+    }
+  }
+  .tl-when {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    font-size: 14.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted);
+  }
+  .tl-now {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    color: var(--color-fg);
+  }
+  .tl-now::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #3b63d1;
+  }
+  .tl-role {
+    margin-top: 2px;
+    font-size: 15px;
+    color: var(--color-muted);
+  }
+  .tl-line {
+    max-width: 68ch;
+    margin-top: 12px;
     font-size: 16.5px;
     line-height: 1.65;
     color: var(--color-fg-2);
   }
-  .ed-job-what ul {
+  .tl-results {
     display: grid;
     gap: 6px;
+    max-width: 68ch;
+    margin-top: 12px;
   }
-  .ed-job-what li {
+  .tl-results li {
     position: relative;
     padding-left: 18px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-fg-2);
   }
-  .ed-job-what li::before {
+  .tl-results li::before {
     content: "";
     position: absolute;
     top: 0.8em;
@@ -1469,6 +1528,31 @@ header { view-transition-name: site-header; }
     height: 1.5px;
     background: var(--color-muted);
   }
+  .tl-link {
+    margin-top: 16px;
+  }
+  :root[data-theme="dark"] .tl-item.now .tl-node .brand-logo {
+    box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px #7d9bf0;
+  }
+  :root[data-theme="dark"] .tl-now::before {
+    background: #7d9bf0;
+  }
+  @media (min-width: 768px) {
+    .tl-item {
+      grid-template-columns: 48px minmax(0, 1fr);
+      gap: 28px;
+      padding-bottom: 52px;
+    }
+    .tl-node .brand-logo {
+      width: 48px;
+      height: 48px;
+    }
+    .tl-item:not(:last-child)::before {
+      top: 58px;
+      left: 23px;
+    }
+  }
+
   .ed-sub {
     margin-top: 56px;
     font-size: 20px;
@@ -1530,10 +1614,6 @@ header { view-transition-name: site-header; }
     }
     .ed-rules {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .ed-jobs > li {
-      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-      gap: 48px;
     }
     .ed-edu {
       grid-template-columns: repeat(2, minmax(0, 1fr));

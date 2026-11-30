@@ -344,14 +344,18 @@ export default function Home() {
           </a>
         }
       >
-        <ol className="ed-jobs">
+        <ol className="tl">
           {experience
             .filter((e) => !e.todo)
+            // where you are now first (a dated current role before an undated one), then back in time
+            .sort((x, y) => Number(!!y.current) - Number(!!x.current) || Number(x.period === "Now") - Number(y.period === "Now"))
             .map((e) => (
-              <li key={e.company}>
-                <div className="ed-job-who">
-                  <BrandLogo name={e.company} size="sm" />
-                  <div className="min-w-0">
+              <li key={e.company} className={`tl-item ${e.current ? "now" : ""}`}>
+                <span className="tl-node">
+                  <BrandLogo name={e.company} />
+                </span>
+                <div className="tl-body">
+                  <div className="tl-top">
                     <h3>
                       {e.url ? (
                         <a href={e.url} target="_blank" rel="noopener">
@@ -361,24 +365,22 @@ export default function Home() {
                         e.company
                       )}
                     </h3>
-                    <p>{e.role}</p>
-                    <p className="ed-when">
-                      {e.period === "Now" ? "Now" : e.period}
-                      {e.current && <span>Current</span>}
+                    <p className="tl-when">
+                      {e.period !== "Now" && <span>{e.period}</span>}
+                      {e.current && <span className="tl-now">Current</span>}
                     </p>
                   </div>
-                </div>
-                <div className="ed-job-what">
-                  <p>{e.text}</p>
+                  <p className="tl-role">{e.role}</p>
+                  <p className="tl-line">{e.text}</p>
                   {RESULTS[e.company] && (
-                    <ul>
+                    <ul className="tl-results">
                       {RESULTS[e.company]?.map((x) => (
                         <li key={x}>{x}</li>
                       ))}
                     </ul>
                   )}
                   {e.work && (
-                    <Link to={`/work/${e.work}`} className="ed-link">
+                    <Link to={`/work/${e.work}`} className="ed-link tl-link">
                       The {project(e.work as Project["slug"]).name} case study <Arrow />
                     </Link>
                   )}
