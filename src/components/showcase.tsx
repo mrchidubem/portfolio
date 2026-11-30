@@ -93,7 +93,7 @@ export const SCREENS: Record<string, Screens> = {
   beacon: {
     desk: { light: `${S}beacon-home-light`, dark: `${S}beacon-home-dark`, ...DESK },
     phone: { light: `${S}beacon-inc-light-phone`, dark: `${S}beacon-inc-dark-phone`, ...PHONE },
-    alt: "Beacon's workspace for Kola Foods: three healthy monitors across three regions, 24-hour latency traces, and live status telemetry",
+    alt: "Beacon's workspace for Kola Foods: seven healthy monitors across six global regions, 24-hour latency traces, and live status telemetry",
   },
   enuona: {
     desk: { light: `${S}enuona`, ...DESK },

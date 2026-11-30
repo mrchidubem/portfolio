@@ -70,8 +70,8 @@ const BEACON_BOARD = {
   w: 1600,
   h: 1000,
   title: "beacon-core.josephbeacon.workers.dev",
-  status: "3 Regions · SHA-256 Sealed",
-  alt: "Beacon's board for Kola Foods: one incident open on the Checkout API, three monitors, five numbers, and the incident's five answers on the right.",
+  status: "6 Regions · SHA-256 Sealed",
+  alt: "Beacon's board for Kola Foods: seven monitors across six global regions, 24-hour latency traces, and live status telemetry.",
 };
 
 /** Dual-theme Principal Systems Topology Diagram for Kyrier. */
@@ -169,8 +169,8 @@ export const architecture: Record<string, { title: string; layers: [string, Box[
     title: "How it's built",
     layers: [
       ["01 Surfaces", [["Incident Command & Replay", "React workspace: multi-region timeline, on-call schedules, root-cause hints"], ["Public Tamper-Evident Status", "Browser-side SHA-256 verification of every published event"]]],
-      ["02 Edge Core", [["beacon-core Worker", "Hono + Zod API, SSRF-hardened URL validator with post-DNS re-checks", true], ["Crypto Offload", "Argon2id password hashing isolated inside Durable Objects"]]],
-      ["03 Probes", [["Regional Durable Object Checkers", "10-second tick across Europe & North America; records actual PoP city", true]]],
+      ["02 Edge Core", [["beacon-core Worker", "Hono + Zod API, SSRF-hardened HTTP/TCP validator & Sentry/Grafana inbound webhooks", true], ["Crypto Offload", "Argon2id password hashing isolated inside Durable Objects"]]],
+      ["03 Probes", [["Regional Durable Object Checkers", "10-second tick across 6 global regions (Paris, Atlanta, Los Angeles, Singapore); HTTP, API, TCP/TLS & DNS", true]]],
       ["04 Persistence", [["PostgreSQL via Hyperdrive", "Least-privilege role; atomic incident + outbox alert transactions", true], ["Salted v2 Seal Chain", "Public metadata + private hash commitment per event"]]],
       ["05 Escalation", [["Slack · Discord · Telegram", "Single-tap acknowledgement links"], ["Resend & HMAC Webhooks", "Signed delivery with automatic escalation ladder"]]],
     ],
