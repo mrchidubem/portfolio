@@ -114,55 +114,141 @@ function Header() {
 
 function Footer() {
   return (
-    <footer className="border-t border-line bg-band pt-10 pb-[max(28px,env(safe-area-inset-bottom))]">
+    <footer className="site-footer">
       <Container>
-        <div className="grid gap-8 pb-8 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <div className="flex items-center gap-2.5 font-semibold text-[14.5px]">
-              <span aria-hidden className="grid size-6 place-items-center rounded-[5px] border border-line-strong bg-card font-mono text-[10.5px] font-semibold">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <div className="footer-id">
+              <span aria-hidden className="footer-monogram">
                 JO
               </span>
-              <span>{person.name}</span>
+              <div>
+                <strong className="footer-name">{person.name}</strong>
+                <span className="footer-role">Full-Stack &amp; Distributed Systems Engineer</span>
+              </div>
             </div>
-            <p className="mt-2.5 max-w-[40ch] text-[13.5px] text-muted leading-relaxed">
-              Full-stack engineer in Lagos. I build products people trust with their money and their work.
+            <p className="footer-desc">
+              Building software people trust with their money and their work — from PostgreSQL ledgers and idempotent
+              queues to accessible React interfaces.
             </p>
+            <div className="footer-status">
+              <span aria-hidden className="footer-status-dot" />
+              <span>All production systems operational · Lagos, NG</span>
+            </div>
           </div>
-          <div className="grid grid-cols-2 gap-6 text-[13.5px] sm:grid-cols-3 md:col-span-7">
-            <div>
-              <p className="font-semibold text-fg">Work</p>
-              <ul className="mt-2.5 space-y-1.5 text-fg-2">
-                <li><Link to="/work/ajo" className="hover:text-fg">Ajo</Link></li>
-                <li><Link to="/work/beacon" className="hover:text-fg">Beacon</Link></li>
-                <li><Link to="/work/kyrier" className="hover:text-fg">Kyrier</Link></li>
-                <li><Link to="/work/enuona" className="hover:text-fg">Enuona</Link></li>
-                <li><Link to="/work/world-book" className="hover:text-fg">The World Book</Link></li>
-              </ul>
-            </div>
-            <div>
-              <p className="font-semibold text-fg">More</p>
-              <ul className="mt-2.5 space-y-1.5 text-fg-2">
-                <li><Link to="/resume" className="hover:text-fg">CV</Link></li>
-                <li><a href={person.cv} download className="hover:text-fg">Download the CV</a></li>
-                <li><Link to="/writing/how-i-built-the-world-book" className="hover:text-fg">How I built the World Book</Link></li>
-              </ul>
-            </div>
-            <div>
-              <p className="font-semibold text-fg">Elsewhere</p>
-              <ul className="mt-2.5 space-y-1.5 text-fg-2">
-                <li><a href={person.links.github} target="_blank" rel="noopener" className="hover:text-fg">GitHub</a></li>
-                <li><a href={person.links.linkedin} target="_blank" rel="noopener" className="hover:text-fg">LinkedIn</a></li>
-                <li><a href={person.links.x} target="_blank" rel="noopener" className="hover:text-fg">X (Twitter)</a></li>
-              </ul>
-            </div>
+
+          <div className="footer-col">
+            <p className="footer-heading">01 · Shipped Systems</p>
+            <ul className="footer-list">
+              <li>
+                <Link to="/work/ajo">
+                  <span>Ajo</span>
+                  <span className="footer-tag footer-tag-live">Live</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/work/kyrier">
+                  <span>Kyrier</span>
+                  <span className="footer-tag footer-tag-work">At work</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/work/beacon">
+                  <span>Beacon</span>
+                  <span className="footer-tag footer-tag-live">Live</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/work/enuona">
+                  <span>Enuona</span>
+                  <span className="footer-tag">Prototype</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/work/world-book">
+                  <span>The World Book</span>
+                  <span className="footer-tag footer-tag-live">Live</span>
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="footer-col">
+            <p className="footer-heading">02 · Architecture &amp; Dossier</p>
+            <ul className="footer-list">
+              <li>
+                <Link to="/resume">
+                  <span>Interactive CV</span>
+                  <Arrow />
+                </Link>
+              </li>
+              <li>
+                <a href={person.cv} download>
+                  <span>Download CV (PDF)</span>
+                  <Arrow down />
+                </a>
+              </li>
+              <li>
+                <a href="/#method">
+                  <span>How I keep it true</span>
+                </a>
+              </li>
+              <li>
+                <a href="/#capabilities">
+                  <span>Capabilities &amp; stack</span>
+                </a>
+              </li>
+              <li>
+                <Link to="/writing/how-i-built-the-world-book">
+                  <span>Building The World Book</span>
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="footer-col">
+            <p className="footer-heading">03 · Direct Channels</p>
+            <ul className="footer-list">
+              <li>
+                <a href={`mailto:${person.email}`}>
+                  <span>{person.email}</span>
+                </a>
+              </li>
+              <li>
+                <a href={person.links.github} target="_blank" rel="noopener">
+                  <span>GitHub · @mrchidubem</span>
+                  <Arrow out />
+                </a>
+              </li>
+              <li>
+                <a href={person.links.linkedin} target="_blank" rel="noopener">
+                  <span>LinkedIn · /in/dubicventures</span>
+                  <Arrow out />
+                </a>
+              </li>
+              <li>
+                <a href={person.links.x} target="_blank" rel="noopener">
+                  <span>X · @ChidubemOkafo17</span>
+                  <Arrow out />
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
-        <div className="flex flex-col gap-2 border-t border-line pt-5 text-[12.5px] text-muted sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} {person.name}</span>
-          <span className="flex flex-wrap gap-x-5 gap-y-1">
-            <span>Lagos · <span data-clock>--:--</span> WAT</span>
-            <span>Updated {new Date().toLocaleDateString("en-GB", { month: "short", year: "numeric" })}</span>
+
+        <div className="footer-colophon">
+          <span>
+            © {new Date().getFullYear()} {person.name} · Engineered in Lagos, Nigeria
           </span>
+          <span className="footer-stack-note">React 19 · TypeScript · Tailwind v4 · Cloudflare Workers Edge</span>
+          <div className="footer-telemetry">
+            <span>
+              Lagos · <span data-clock>--:--</span> WAT (UTC+1)
+            </span>
+            <a href="#main" className="footer-top-btn">
+              Top ↑
+            </a>
+          </div>
         </div>
       </Container>
     </footer>
