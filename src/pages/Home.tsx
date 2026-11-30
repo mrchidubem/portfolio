@@ -144,7 +144,10 @@ export default function Home() {
                 <span aria-hidden className="hero2-dot" />
                 <span>Full-Stack &amp; Systems Engineer · Lagos</span>
               </div>
-              <h1 className="hero2-title">I build software people trust with their money and their work.</h1>
+              <h1 className="hero2-title">
+                <span className="hl">I build software</span> <span className="hl hl-key">people trust</span>{" "}
+                <span className="hl">with their money</span> <span className="hl">and their work.</span>
+              </h1>
               <p className="hero2-lede">
                 {person.years}+ years shipping payments, real-time apps and the backends behind them, from the database to
                 the screen. Building Kyrier at Yuniq Technologies and working remotely with Oneway.
@@ -284,6 +287,10 @@ export default function Home() {
         <div className="ed-about">
           <figure className="ed-photo">
             <img src={person.photo} width={460} height={460} loading="lazy" decoding="async" alt={`Portrait of ${person.name}`} />
+            <figcaption className="ed-photo-cap">
+              <strong>{person.name}</strong>
+              <span>Full-stack engineer · {person.city.split(",")[0]}</span>
+            </figcaption>
           </figure>
           <div className="ed-about-copy">
             <p className="ed-lead">
@@ -320,8 +327,9 @@ export default function Home() {
       {/* ---------- 03 · How I keep it true ---------- */}
       <Section id="method" nav="about" eyebrow="03 · Principles" title="How I keep it true">
         <ol className="ed-rules">
-          {RULES.map((r) => (
+          {RULES.map((r, i) => (
             <li key={r.title}>
+              <span className="ed-rule-n">{String(i + 1).padStart(2, "0")}</span>
               <h3>{r.title}</h3>
               <p>{r.text}</p>
               <Link to={`/work/${r.slug}`} className="ed-link">
