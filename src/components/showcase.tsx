@@ -96,9 +96,9 @@ export const SCREENS: Record<string, Screens> = {
     alt: "Beacon's workspace for Kola Foods: seven healthy monitors across six global regions, 24-hour latency traces, and live status telemetry",
   },
   enuona: {
-    desk: { light: `${S}enuona`, ...DESK },
-    phone: { light: `${S}enuona-phone`, ...PHONE },
-    alt: "Enuona's estate dashboard: today's visitors, alarms and dues",
+    desk: { light: `${S}enuona-home-light`, dark: `${S}enuona-home-dark`, ...DESK },
+    phone: { light: `${S}enuona-phone-light`, dark: `${S}enuona-phone-dark`, ...PHONE },
+    alt: "Enuona's estate console: today's visitors, priority-coded alarms, live site plan, and service-charge collection",
   },
   "world-book": {
     desk: { light: "/img/worldbook-window", w: 1440, h: 866 },
@@ -136,5 +136,11 @@ export const GALLERY: Record<string, { set: ShotSet; caption: string }[]> = {
     { set: { light: `${S}beacon-status-light`, dark: `${S}beacon-status-dark`, ...DESK }, caption: "The public status page: 90-day component history and a SHA-256 seal anyone can verify" },
     { set: { light: `${S}beacon-alerts-light`, dark: `${S}beacon-alerts-dark`, ...DESK }, caption: "Alert & Payload Studio: exact email, Slack, Telegram and HMAC-signed webhook payloads" },
     { set: { light: `${S}beacon-audit-light`, dark: `${S}beacon-audit-dark`, ...DESK }, caption: "The sealed audit log: every incident and update chained by SHA-256" },
+  ],
+  enuona: [
+    { set: { light: `${S}enuona-map-light`, dark: `${S}enuona-map-dark`, ...DESK }, caption: "Live estate: the compound drawn as an interactive spatial plan, with street filters and live alarms" },
+    { set: { light: `${S}enuona-command-light`, dark: `${S}enuona-command-dark`, ...DESK }, caption: "The control room: four alarm priorities by colour, shape, number and word, with written step-by-step response" },
+    { set: { light: `${S}enuona-gate-light`, dark: `${S}enuona-gate-dark`, ...DESK }, caption: "The gate kiosk: offline-capable pass verification, camera plate match, and private resident lookup" },
+    { set: { light: `${S}enuona-resident-light`, dark: `${S}enuona-resident-dark`, ...DESK }, caption: "Every household: iPhone and Android visitor passes with an Adire doorway band, QR code, and WhatsApp bot" },
   ],
 };
