@@ -6,9 +6,10 @@
   "account_id": "55944c4c30368e3f8622f9aead13c421",
   "main": "worker/index.js",
   "compatibility_date": "2026-07-01",
-  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/status"] },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/status", "/beacon/*"] },
   "services": [
     { "binding": "AJO", "service": "ajo" },
-    { "binding": "BOOK", "service": "worldbook" }
+    { "binding": "BOOK", "service": "worldbook" },
+    { "binding": "ENUONA", "service": "enuona" }
   ]
 }

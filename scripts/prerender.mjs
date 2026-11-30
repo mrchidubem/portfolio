@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 
 const { render, pages } = await import(pathToFileURL("dist-ssr/entry-server.js").href);
 const template = readFileSync("dist/index.html", "utf8");
-const site = "https://portfolio-next.josephokafor.workers.dev";
+const site = "https://portfolio.josephokafor.workers.dev";
 const attr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 // real apostrophes and quotes in the words people read; code samples and scripts stay exactly as written
 const curly = (t) => t.replace(/(^|[\s(\[])&quot;/g, "$1\u201c").replace(/&quot;/g, "\u201d").replace(/&#x27;/g, "\u2019");
