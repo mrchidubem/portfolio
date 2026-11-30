@@ -10,84 +10,27 @@ const project = (slug: Project["slug"]) => projects.find((p) => p.slug === slug)
 const FEATURED: Project["slug"][] = ["ajo", "kyrier", "beacon", "enuona", "world-book"];
 const MORE: Project["slug"][] = ["fransunisoft", "movieverse", "hospital"];
 
-const ABOUT_PILLARS: {
-  label: string;
-  title: string;
-  text: string;
-}[] = [
+/** How I keep it true: four rules, each with the product where it can be seen. */
+const RULES: { title: string; text: string; slug: Project["slug"] }[] = [
   {
-    label: "01 · Ownership",
-    title: "Database to screen",
-    text: "From PostgreSQL schemas, queues and Durable Objects to the React interface, design tokens and WCAG 2.2 accessibility.",
-  },
-  {
-    label: "02 · Portability",
-    title: "One codebase, two runtimes",
-    text: "Services written in TypeScript to run at the Cloudflare edge and on Node.js in Docker without rewriting business logic.",
-  },
-  {
-    label: "03 · Evidence",
-    title: "Proven before launch",
-    text: "OpenAPI contract gates, fault-injection suites and concurrency load tests that verify invariants before code ships.",
-  },
-];
-
-const METHOD_ITEMS: {
-  num: string;
-  domain: string;
-  title: string;
-  text: string;
-  metrics: [string, string][];
-  slug: Project["slug"];
-  linkLabel: string;
-}[] = [
-  {
-    num: "01",
-    domain: "Ajo · Payments & Ledger",
     title: "Never trust the browser.",
-    text: "The server computes what each member owes and verifies every payment directly with Paystack before writing two balanced double-entry ledger rows. The browser only says who is paying.",
-    metrics: [
-      ["1,000", "concurrent payments balanced"],
-      ["0 kobo", "ledger drift across cycles"],
-    ],
+    text: "The server decides what each member owes and checks every payment with Paystack before it writes two balanced ledger entries. The browser only says who is paying.",
     slug: "ajo",
-    linkLabel: "Ajo case study",
   },
   {
-    num: "02",
-    domain: "Kyrier & Ajo · Queues",
     title: "Assume it runs twice.",
-    text: "Queues deliver at least once, and webhooks arrive twice. Every background job claims an idempotency key under a lock before acting, so a retry never sends an email or pays a recipient twice.",
-    metrics: [
-      ["1× only", "execution under cycle lock"],
-      ["2 runtimes", "Edge & Node.js queue parity"],
-    ],
+    text: "Queues deliver at least once and webhooks arrive twice. Every job takes a lock and checks its key before it acts, so a retry never sends an email or pays anyone twice.",
     slug: "kyrier",
-    linkLabel: "Kyrier case study",
   },
   {
-    num: "03",
-    domain: "Ajo · Fault Injection",
     title: "Break it on purpose.",
-    text: "Passing tests only count if a broken rule makes them fail. A mutation script breaks each of 41 security and ledger protections on purpose and runs the suite. Two slipped through, so I closed both.",
-    metrics: [
-      ["41 / 41", "deliberate breaks caught"],
-      ["356", "passing server tests"],
-    ],
+    text: "A test only counts if breaking a rule makes it fail. A script breaks each of Ajo's 41 protections on purpose; two slipped through, so I closed both.",
     slug: "ajo",
-    linkLabel: "Inspect test proof",
   },
   {
-    num: "04",
-    domain: "The World Book · Build Gates",
     title: "Say what wasn't proven.",
-    text: "The World Book runs 330 of its 448 checks live on a real machine and clearly marks the 118 that are documentation or rules. Every linked PDF page is compared pixel for pixel against the original.",
-    metrics: [
-      ["330 / 448", "checks proven live"],
-      ["631 / 631", "PDF pages pixel-identical"],
-    ],
+    text: "The World Book runs 330 of its 448 checks on a real machine and clearly marks the 118 it didn't. If a claim can't be checked, it says so.",
     slug: "world-book",
-    linkLabel: "World Book case study",
   },
 ];
 
@@ -322,124 +265,61 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* ---------- 02 · About ---------- */}
-      <Section
-        id="about"
-        nav="about"
-        eyebrow="02 · About"
-        title="When something breaks, I find the first step that failed."
-        sub="Trained in electronic engineering and systems architecture, focused on software that handles money, identity and high-volume state cleanly."
-      >
-        <div className="about-shell">
-          <aside className="about-card">
-            <div className="about-person">
-              <div className="about-portrait-wrap">
-                <img
-                  src={person.photo}
-                  width={460}
-                  height={460}
-                  loading="lazy"
-                  decoding="async"
-                  alt={`Portrait of ${person.name}`}
-                  className="about-portrait"
-                />
+      {/* ---------- About ---------- */}
+      <section id="about" data-nav-section="about" className="sec ed">
+        <Container>
+          <div className="ed-about">
+            <figure className="ed-photo">
+              <img src={person.photo} width={460} height={460} loading="lazy" decoding="async" alt={`Portrait of ${person.name}`} />
+            </figure>
+            <div>
+              <p className="ed-kicker">About</p>
+              <h2 className="ed-title">When something breaks, I find the first step that failed.</h2>
+              <div className="ed-body">
+                <p>
+                  I build backend services and full-stack products where being right matters: money that moves in balanced
+                  ledgers, email from five providers in one model, and live systems people rely on every day.
+                </p>
+                <p>
+                  I studied Electronic Engineering at the University of Nigeria, Nsukka, then trained at ALX, 3MTT and PLP
+                  Academy. I built fintech and point-of-sale APIs at Vivvaa Solutions and web applications at Chemical and
+                  Allied Products. Today I build the backend of Kyrier at Yuniq Technologies, and work remotely with Oneway
+                  on AI-powered retail.
+                </p>
               </div>
-              <div className="about-id">
-                <strong>{person.name}</strong>
-                <span>{person.role}</span>
-              </div>
-            </div>
-            <dl className="about-specs">
-              <div>
-                <dt>Location</dt>
-                <dd>{person.city}</dd>
-              </div>
-              <div>
-                <dt>Experience</dt>
-                <dd>{person.years}+ years in production</dd>
-              </div>
-              <div>
-                <dt>Current</dt>
-                <dd>Yuniq Technologies &amp; Oneway</dd>
-              </div>
-              <div>
-                <dt>Education</dt>
-                <dd>B.Eng. Electronic Engineering</dd>
-              </div>
-            </dl>
-          </aside>
-
-          <div className="about-main">
-            <div className="about-prose">
-              <p className="about-lead">
-                I build backend services and full-stack products where correctness matters: double-entry money movement,
-                multi-provider email sync, and real-time operational systems.
-              </p>
-              <p>
-                I'm Joseph Chidubem Okafor, with {person.years}+ years of building production web systems. I studied
-                Electronic Engineering (B.Eng.) at the University of Nigeria, Nsukka, then completed software engineering
-                fellowships at ALX, the Federal Government's 3MTT programme, and PLP Academy.
-              </p>
-              <p>
-                Earlier, I built fintech, scan-to-pay and point-of-sale APIs for clients at Vivvaa Solutions and
-                enterprise web applications at Chemical and Allied Products Plc (CAP). Today I build the core backend of
-                Kyrier at Yuniq Technologies and work remotely with Oneway on AI-powered retail.
-              </p>
-              <div className="about-prose-foot">
-                <span>TypeScript · Node.js · Hono · PostgreSQL · Redis · Cloudflare Workers · React</span>
-                <Link to="/resume" className="about-cv-link">
-                  View full CV <Arrow />
+              <p className="ed-facts">
+                <span>{person.city}</span>
+                <span>{person.years}+ years</span>
+                <span>B.Eng. Electronic Engineering</span>
+                <Link to="/resume" className="ed-link">
+                  Read the CV <Arrow />
                 </Link>
-              </div>
-            </div>
-
-            <div className="about-pillars">
-              {ABOUT_PILLARS.map((item) => (
-                <div key={item.title} className="about-pillar">
-                  <span className="about-pillar-tag">{item.label}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </div>
-              ))}
+              </p>
             </div>
           </div>
-        </div>
-      </Section>
+        </Container>
+      </section>
 
-      {/* ---------- 03 · How I keep it true ---------- */}
-      <Section
-        id="method"
-        nav="about"
-        eyebrow="03 · Engineering Principles"
-        title="How I keep it true"
-        sub="The engineering invariants behind the products above: how money, background jobs, audit history and tests stay honest when a network or a server misbehaves."
-      >
-        <ol className="method-grid">
-          {METHOD_ITEMS.map((item) => (
-            <li key={item.num} className="method-card">
-              <div className="method-top">
-                <span className="method-code">{item.num}</span>
-                <span className="method-domain">{item.domain}</span>
-              </div>
-              <h3>{item.title}</h3>
-              <p className="method-text">{item.text}</p>
-              <dl className="method-metrics">
-                {item.metrics.map(([val, label]) => (
-                  <div key={label}>
-                    <dt>{val}</dt>
-                    <dd>{label}</dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="method-foot">
-                <Link to={`/work/${item.slug}`} className="method-link">
-                  {item.linkLabel} <Arrow />
+      {/* ---------- How I keep it true ---------- */}
+      <section id="method" data-nav-section="about" className="sec ed">
+        <Container>
+          <div className="ed-head">
+            <h2 className="ed-title ed-title-md">How I keep it true</h2>
+            <p>Four rules behind everything above.</p>
+          </div>
+          <ol className="ed-rules">
+            {RULES.map((r) => (
+              <li key={r.title} className="ed-rule">
+                <h3>{r.title}</h3>
+                <p>{r.text}</p>
+                <Link to={`/work/${r.slug}`} className="ed-link">
+                  See it in {project(r.slug).name.replace(/^The /, "the ")} <Arrow />
                 </Link>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </Section>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
 
       {/* ---------- 04 · Where I've worked & Education (Matched 1:1 with Header Nav Order) ---------- */}
       <Section
