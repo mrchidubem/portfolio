@@ -91,9 +91,9 @@ export const SCREENS: Record<string, Screens> = {
     label: "Kyrier Mail",
   },
   beacon: {
-    desk: { light: `${S}beacon`, ...DESK },
-    phone: { light: `${S}beacon-phone`, ...PHONE },
-    alt: "Beacon's home page: live checks from three regions",
+    desk: { light: `${S}beacon-home-light`, dark: `${S}beacon-home-dark`, ...DESK },
+    phone: { light: `${S}beacon-inc-light-phone`, dark: `${S}beacon-inc-dark-phone`, ...PHONE },
+    alt: "Beacon's workspace for Kola Foods: three healthy monitors across three regions, 24-hour latency traces, and live status telemetry",
   },
   enuona: {
     desk: { light: `${S}enuona`, ...DESK },
@@ -130,5 +130,11 @@ export const GALLERY: Record<string, { set: ShotSet; caption: string }[]> = {
     { set: { light: `${S}ajo-pay-light`, dark: `${S}ajo-pay-dark`, ...DESK }, caption: "Paying: three ways, and Paystack opens inside Ajo" },
     { set: { light: `${S}ajo-circle-light`, dark: `${S}ajo-circle-dark`, ...DESK }, caption: "A circle: who has paid, and who receives the pot" },
     { set: { light: `${S}ajo-coming-light`, dark: `${S}ajo-coming-dark`, ...DESK }, caption: "What's coming: the next 30 days in two figures" },
+  ],
+  beacon: [
+    { set: { light: `${S}beacon-monitor-light`, dark: `${S}beacon-monitor-dark`, ...DESK }, caption: "A monitor in detail: 24-hour regional latency, assertion checks, and p95 response times" },
+    { set: { light: `${S}beacon-status-light`, dark: `${S}beacon-status-dark`, ...DESK }, caption: "The public status page: 90-day component history and a SHA-256 seal anyone can verify" },
+    { set: { light: `${S}beacon-alerts-light`, dark: `${S}beacon-alerts-dark`, ...DESK }, caption: "Alert & Payload Studio: exact email, Slack, Telegram and HMAC-signed webhook payloads" },
+    { set: { light: `${S}beacon-audit-light`, dark: `${S}beacon-audit-dark`, ...DESK }, caption: "The sealed audit log: every incident and update chained by SHA-256" },
   ],
 };

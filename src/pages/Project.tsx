@@ -37,12 +37,12 @@ export default function Project() {
               <p className="case-lede">{p.summary}</p>
               {p.url && (
                 <div className="work-actions">
-                  <OutLink href={p.slug === "ajo" ? `${p.url}/demo` : p.url} className="btn">
-                    {p.slug === "ajo" ? "Try the demo" : p.slug === "kyrier" ? "Visit Kyrier" : `Open ${p.name}`}
+                  <OutLink href={p.slug === "ajo" || p.slug === "beacon" ? `${p.url}/demo` : p.url} className="btn">
+                    {p.slug === "ajo" || p.slug === "beacon" ? "Try the demo" : p.slug === "kyrier" ? "Visit Kyrier" : `Open ${p.name}`}
                   </OutLink>
-                  {p.slug === "ajo" && (
+                  {(p.slug === "ajo" || p.slug === "beacon") && (
                     <OutLink href={p.url} className="btn btn-line">
-                      Open Ajo
+                      {`Open ${p.name}`}
                     </OutLink>
                   )}
                 </div>
@@ -165,15 +165,28 @@ export default function Project() {
               to whoever is on call, their answer, and the note to customers.
             </p>
             <div className="mt-6">
-              <MacWindow
-                reveal
-                src="/img/beacon-replay.webp"
-                w={1600}
-                h={1000}
-                title="Beacon · Replay"
-                status="Answered in 21 seconds"
-                alt="Beacon replaying an incident across Paris and Atlanta."
-              />
+              <div className="only-light">
+                <MacWindow
+                  reveal
+                  src="/img/beacon-replay.webp"
+                  w={1600}
+                  h={1000}
+                  title="Beacon · Replay"
+                  status="Answered in 21 seconds"
+                  alt="Beacon replaying an incident across Paris and Atlanta."
+                />
+              </div>
+              <div className="only-dark">
+                <MacWindow
+                  reveal
+                  src="/img/beacon-replay-dark.webp"
+                  w={1600}
+                  h={1000}
+                  title="Beacon · Replay"
+                  status="Answered in 21 seconds"
+                  alt="Beacon replaying an incident across Paris and Atlanta."
+                />
+              </div>
             </div>
           </Container>
         </section>

@@ -210,7 +210,7 @@ export const projects: Project[] = [
       { title: "A free plan, nothing weakened", text: "Hashing a password takes longer than a free Cloudflare request may run, so it happens in a Durable Object, which may. The protection is exactly as strong." },
     ],
     results: [
-      ["68", "server tests"],
+      ["70", "server tests, all passing"],
       ["8", "tests for the regional checkers"],
       ["3", "regions, each naming the city it ran in"],
       ["13 s", "from a broken monitor to a confirmed incident, in the demo"],
