@@ -144,9 +144,9 @@ export const GALLERY: Record<string, { set: ShotSet; caption: string }[]> = {
     { set: { light: `${S}enuona-resident-light`, dark: `${S}enuona-resident-dark`, ...DESK }, caption: "Every household: iPhone and Android visitor passes with an Adire doorway band, QR code, and WhatsApp bot" },
   ],
   movieverse: [
-    { set: { light: `${S}movieverse-dossier-light`, dark: `${S}movieverse-dossier-dark`, ...DESK }, caption: "A film dossier: half-star diary badge, privacy-enhanced trailer, principal cast, and regional streaming availability" },
-    { set: { light: `${S}movieverse-journal-light`, dark: `${S}movieverse-journal-dark`, ...DESK }, caption: "The film journal: viewing hours, rating histogram, genre affinity vectors, recurring auteurs, and CSV export" },
-    { set: { light: `${S}movieverse-explore-light`, dark: `${S}movieverse-explore-dark`, ...DESK }, caption: "Multi-facet catalog studio: search and filter across genre, release decade, rating floor, and popularity" },
-    { set: { light: `${S}movieverse-collections-light`, dark: `${S}movieverse-collections-dark`, ...DESK }, caption: "Editorial repertory collections: West African cinema, speculative sci-fi, and modern Palme d'Or winners" },
+    { set: { light: `${S}movieverse-dossier-light`, dark: `${S}movieverse-dossier-dark`, ...DESK }, caption: "A film page: widescreen cinema stage, trailer lightbox, 6-country streaming availability, cast, and spoiler-shielded reviews" },
+    { set: { light: `${S}movieverse-journal-light`, dark: `${S}movieverse-journal-dark`, ...DESK }, caption: "Taste profile: 6-axis SVG genre signature, 16-week viewing rhythm, half-star rating curve, and tailored recommendations" },
+    { set: { light: `${S}movieverse-explore-light`, dark: `${S}movieverse-explore-dark`, ...DESK }, caption: "Where to watch: live streaming subscription, rental, and cinema availability across Nigeria, US, UK, Canada, France and South Africa" },
+    { set: { light: `${S}movieverse-collections-light`, dark: `${S}movieverse-collections-dark`, ...DESK }, caption: "Curated film lists: ranked watch-orders with live search and a browser-verifiable SHA-256 integrity check" },
   ],
 };
