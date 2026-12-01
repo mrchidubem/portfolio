@@ -186,6 +186,16 @@ export const architecture: Record<string, { title: string; layers: [string, Box[
     ],
     note: "All 7 screens and 45 design rules are live in the prototype; the services behind them come next.",
   },
+  movieverse: {
+    title: "How it's built",
+    layers: [
+      ["01 Editorial UI", [["React 19 + W3C Tokens", "Archival Paper light & Screening Room dark, Ctrl+K palette & 5-tab mobile bar"]]],
+      ["02 Security Gate", [["Hono + Zod Ingress", "HttpOnly sessions, PBKDF2-SHA256, constant-time CSRF, CSP & rate limiter", true]]],
+      ["03 Domain & Proxy", [["TMDB Edge Gateway", "Server-held API secret + 2-tier stale-while-revalidate cache & archival fallback", true], ["Taste-Vector Engine", "Normalized genre, decade & director cosine similarity with match provenance"]]],
+      ["04 Dual Storage", [["Cloudflare D1 / node:sqlite", "One DatabasePort running identically on Workers edge and Node 22 containers", true]]],
+    ],
+    note: "Served from one origin on Cloudflare Workers so session cookies work natively and zero API keys reach the browser.",
+  },
 };
 
 export function Layers({ slug }: { slug: string }) {

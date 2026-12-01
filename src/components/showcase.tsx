@@ -112,9 +112,9 @@ export const SCREENS: Record<string, Screens> = {
     alt: "Fransunisoft's home page",
   },
   movieverse: {
-    desk: { light: `${S}movieverse`, ...DESK },
-    phone: { light: `${S}movieverse-phone`, ...PHONE },
-    alt: "MovieVerse: what's trending, with trailers",
+    desk: { light: `${S}movieverse-home-light`, dark: `${S}movieverse-home-dark`, ...DESK },
+    phone: { light: `${S}movieverse-phone-light`, dark: `${S}movieverse-phone-dark`, ...PHONE },
+    alt: "MovieVerse: editorial spotlight, regional availability, and explainable cosine-vector film recommendations",
   },
   hospital: {
     desk: { light: `${S}hospital`, ...DESK },
@@ -142,5 +142,11 @@ export const GALLERY: Record<string, { set: ShotSet; caption: string }[]> = {
     { set: { light: `${S}enuona-command-light`, dark: `${S}enuona-command-dark`, ...DESK }, caption: "The control room: four alarm priorities by colour, shape, number and word, with written step-by-step response" },
     { set: { light: `${S}enuona-gate-light`, dark: `${S}enuona-gate-dark`, ...DESK }, caption: "The gate kiosk: offline-capable pass verification, camera plate match, and private resident lookup" },
     { set: { light: `${S}enuona-resident-light`, dark: `${S}enuona-resident-dark`, ...DESK }, caption: "Every household: iPhone and Android visitor passes with an Adire doorway band, QR code, and WhatsApp bot" },
+  ],
+  movieverse: [
+    { set: { light: `${S}movieverse-dossier-light`, dark: `${S}movieverse-dossier-dark`, ...DESK }, caption: "A film dossier: half-star diary badge, privacy-enhanced trailer, principal cast, and regional streaming availability" },
+    { set: { light: `${S}movieverse-journal-light`, dark: `${S}movieverse-journal-dark`, ...DESK }, caption: "The film journal: viewing hours, rating histogram, genre affinity vectors, recurring auteurs, and CSV export" },
+    { set: { light: `${S}movieverse-explore-light`, dark: `${S}movieverse-explore-dark`, ...DESK }, caption: "Multi-facet catalog studio: search and filter across genre, release decade, rating floor, and popularity" },
+    { set: { light: `${S}movieverse-collections-light`, dark: `${S}movieverse-collections-dark`, ...DESK }, caption: "Editorial repertory collections: West African cinema, speculative sci-fi, and modern Palme d'Or winners" },
   ],
 };
