@@ -60,7 +60,7 @@ const shots: Record<Exclude<Project["slug"], "beacon" | "enuona">, [string, numb
   kyrier: ["/img/kyrier-dash.webp", 1600, 985, "Kyrier's dashboard: emails sent today, deliverability, active accounts, send speed, a performance chart and recent campaigns.", "Workers + Node"],
   "world-book": ["/img/worldbook-reader-1440.webp", 1440, 900, "The World Book reader in a browser: the contents panel on the left, the book on the right.", "631 pages"],
   fransunisoft: ["/img/fransunisoft.webp", 1440, 900, "Fransunisoft home page: Helping African Organizations Transform With AI.", "Next.js · Production"],
-  movieverse: ["/img/movieverse.webp", 1440, 900, "MovieVerse home page: a trending film with View Details and Watch Trailer, then new releases.", "React · Express · MongoDB"],
+  movieverse: ["/img/movieverse.webp", 1440, 900, "MovieVerse home page: featured cinema stage, Just Dropped feed across 25 countries and 15 languages, and release notifications.", "Cloudflare Workers · D1"],
   hospital: ["/img/hospital.webp", 1440, 900, "Hospital Management System home page: One Platform for all Your Healthcare Needs.", "Team Delivery"],
   ajo: ["/img/ajo.webp", 1600, 1000, "Ajo flagship landing page: Group savings you can verify, with live desktop ledger workspace and five-language support.", "Cloudflare Workers · Hyperdrive"],
 };
@@ -189,12 +189,12 @@ export const architecture: Record<string, { title: string; layers: [string, Box[
   movieverse: {
     title: "How it's built",
     layers: [
-      ["01 Editorial UI", [["React 19 + W3C Tokens", "Archival Paper light & Screening Room dark, Ctrl+K palette & 5-tab mobile bar"]]],
+      ["01 Calm Cinema UI", [["React 19 + Semantic Tokens", "Gallery Stone light & Velvet Screening Room dark, ⌘K global search, notification popover & 5-tab mobile dock"]]],
       ["02 Security Gate", [["Hono + Zod Ingress", "HttpOnly sessions, PBKDF2-SHA256, constant-time CSRF, CSP & rate limiter", true]]],
-      ["03 Domain & Proxy", [["TMDB Edge Gateway", "Server-held API secret + 2-tier stale-while-revalidate cache & archival fallback", true], ["Taste-Vector Engine", "Normalized genre, decade & director cosine similarity with match provenance"]]],
+      ["03 Domain & Proxy", [["TMDB Drops & Watch Gateway", "Server-held key, live daily drops across 25 countries & 15 languages, direct provider links & 2-tier SWR cache", true], ["Alerts & Taste Engine", "Deduplicated release notifications, per-film Notify Me alerts & cosine-similarity recommendations"]]],
       ["04 Dual Storage", [["Cloudflare D1 / node:sqlite", "One DatabasePort running identically on Workers edge and Node 22 containers", true]]],
     ],
-    note: "Served from one origin on Cloudflare Workers so session cookies work natively and zero API keys reach the browser.",
+    note: "Served from one origin on Cloudflare Workers (with no-cache HTML headers) so session cookies work natively, deploys take effect immediately, and zero API keys reach the browser.",
   },
 };
 

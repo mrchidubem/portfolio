@@ -114,7 +114,7 @@ export const SCREENS: Record<string, Screens> = {
   movieverse: {
     desk: { light: `${S}movieverse-home-light`, dark: `${S}movieverse-home-dark`, ...DESK },
     phone: { light: `${S}movieverse-phone-light`, dark: `${S}movieverse-phone-dark`, ...PHONE },
-    alt: "MovieVerse: editorial spotlight, regional availability, and explainable cosine-vector film recommendations",
+    alt: "MovieVerse: featured release, live Just Dropped feed by country and language, and release notifications",
   },
   hospital: {
     desk: { light: `${S}hospital`, ...DESK },
@@ -144,9 +144,9 @@ export const GALLERY: Record<string, { set: ShotSet; caption: string }[]> = {
     { set: { light: `${S}enuona-resident-light`, dark: `${S}enuona-resident-dark`, ...DESK }, caption: "Every household: iPhone and Android visitor passes with an Adire doorway band, QR code, and WhatsApp bot" },
   ],
   movieverse: [
-    { set: { light: `${S}movieverse-dossier-light`, dark: `${S}movieverse-dossier-dark`, ...DESK }, caption: "A film page: widescreen cinema stage, trailer lightbox, 6-country streaming availability, cast, and spoiler-shielded reviews" },
+    { set: { light: `${S}movieverse-dossier-light`, dark: `${S}movieverse-dossier-dark`, ...DESK }, caption: "A film page: watch directly on the right platform, trailers and clips, how-to-watch in 25 countries, and a Notify Me release alert" },
     { set: { light: `${S}movieverse-journal-light`, dark: `${S}movieverse-journal-dark`, ...DESK }, caption: "Taste profile: 6-axis SVG genre signature, 16-week viewing rhythm, half-star rating curve, and tailored recommendations" },
-    { set: { light: `${S}movieverse-explore-light`, dark: `${S}movieverse-explore-dark`, ...DESK }, caption: "Where to watch: live streaming subscription, rental, and cinema availability across Nigeria, US, UK, Canada, France and South Africa" },
+    { set: { light: `${S}movieverse-explore-light`, dark: `${S}movieverse-explore-dark`, ...DESK }, caption: "Where to watch: subscription, free, rental and cinema availability compared across countries, each provider one click away" },
     { set: { light: `${S}movieverse-collections-light`, dark: `${S}movieverse-collections-dark`, ...DESK }, caption: "Curated film lists: ranked watch-orders with live search and a browser-verifiable SHA-256 integrity check" },
   ],
 };
