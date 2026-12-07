@@ -2,7 +2,7 @@
 
 **[portfolio.josephokafor.workers.dev](https://portfolio.josephokafor.workers.dev)** · **[Résumé (PDF)](https://portfolio.josephokafor.workers.dev/Joseph-Chidubem-Okafor-CV.pdf)**
 
-Backend engineer in Lagos. I build software people trust with their money and their work: payments, real-time apps and the services behind them.
+Software engineer in Lagos. I build software people trust with their money and their work: payments, real-time apps and the services behind them.
 
 <img alt="The portfolio's first screen: the headline, the work and the numbers" src="docs/screens/portfolio-home.png" width="100%">
 
